@@ -274,7 +274,9 @@ footer .sp { margin-left: auto; }
       <a class="btn primary" id="dl1" href="https://github.com/Aqiro/DINAM/releases/latest">
         <svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7.1H3zm8.3 1.1L21 21v-8.6h-9.7zm0-15.2v7.1H21V3z"/></svg>
         <span data-i18n="download">Скачать бесплатно</span></a>
-      <a class="btn ghost soon" id="store" data-i18n="storeSoon">Скоро в Microsoft Store</a>
+      <a class="btn ghost" id="store" href="https://apps.microsoft.com/detail/9NT95Z8RB85J" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path fill="#f25022" d="M4 8h7.5v6.5H4z"/><path fill="#7fba00" d="M12.5 8H20v6.5h-7.5z"/><path fill="#00a4ef" d="M4 15.5h7.5V22H4z"/><path fill="#ffb900" d="M12.5 15.5H20V22h-7.5z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M8.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+        <span data-i18n="storeBtn">Microsoft Store</span></a>
     </div>
     <div class="meta" id="meta1" data-i18n="metaDefault">Windows 10 и 11 · бесплатно · без рекламы</div>
   </div>
@@ -335,6 +337,7 @@ footer .sp { margin-left: auto; }
         <a class="btn primary" id="dl2" href="https://github.com/Aqiro/DINAM/releases/latest">
           <svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7.1H3zm8.3 1.1L21 21v-8.6h-9.7zm0-15.2v7.1H21V3z"/></svg>
           <span data-i18n="downloadExe">Скачать установщик</span></a>
+        <a class="btn ghost" href="https://apps.microsoft.com/detail/9NT95Z8RB85J" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#f25022" d="M4 8h7.5v6.5H4z"/><path fill="#7fba00" d="M12.5 8H20v6.5h-7.5z"/><path fill="#00a4ef" d="M4 15.5h7.5V22H4z"/><path fill="#ffb900" d="M12.5 15.5H20V22h-7.5z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M8.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-i18n="storeBtn">Microsoft Store</span></a>
       </div>
       <p class="req" data-i18n="req">Windows 10 (версия 2004 и новее) или Windows 11, 64-бит. Установка без прав администратора.</p>
     </div>
@@ -345,7 +348,7 @@ footer .sp { margin-left: auto; }
     <h2 class="reveal" data-i18n="qTitle">Вопросы</h2>
     <div class="faq">
       <details class="reveal"><summary data-i18n="q1">Windows пишет «Неизвестный издатель». Это нормально?</summary>
-        <p data-i18n="a1">Да. У установщика пока нет платной цифровой подписи, поэтому SmartScreen предупреждает. Нажмите «Подробнее» → «Выполнить в любом случае». Версия из Microsoft Store будет подписана магазином.</p></details>
+        <p data-i18n="a1">Да. У установщика пока нет платной цифровой подписи, поэтому SmartScreen предупреждает. Нажмите «Подробнее» → «Выполнить в любом случае». Или установите DINAM из Microsoft Store — эта версия подписана, предупреждения не будет.</p></details>
       <details class="reveal"><summary data-i18n="q2">Это бесплатно?</summary>
         <p data-i18n="a2">Да, DINAM бесплатный, без рекламы и без аккаунтов.</p></details>
       <details class="reveal"><summary data-i18n="q3">Какие данные собирает DINAM?</summary>
@@ -379,7 +382,7 @@ const T = {
     cloudy: "☁ −3° cloudy",
     h1a: "A living island", h1b: "for your Windows",
     lead: "Music, lyrics, notifications, volume, downloads, timers and weather — in a smooth island at the top of your screen. It changes shape to match what's happening on your PC.",
-    download: "Download for free", storeSoon: "Coming to Microsoft Store", metaDefault: "Windows 10 & 11 · free · no ads",
+    download: "Download for free", storeBtn: "Microsoft Store", metaDefault: "Windows 10 & 11 · free · no ads",
     fTitle: "Everything that matters, in one place",
     fSub: "Hover over it and the island smoothly expands. Move away and it's a tidy little pill again.",
     c1t: "Music and video", c1p: "Artwork, track and controls from any player or browser. Seeking and a glow in the artwork's colour.",
@@ -400,7 +403,7 @@ const T = {
     req: "Windows 10 (version 2004 or newer) or Windows 11, 64-bit. Installs without admin rights.",
     qTitle: "FAQ",
     q1: "Windows says \"Unknown publisher\". Is that OK?",
-    a1: "Yes. The installer doesn't have a paid code-signing certificate yet, so SmartScreen shows a warning. Click \"More info\" → \"Run anyway\". The Microsoft Store version will be signed by the Store.",
+    a1: "Yes. The installer doesn't have a paid code-signing certificate yet, so SmartScreen shows a warning. Click \"More info\" → \"Run anyway\". Or install DINAM from Microsoft Store — that version is signed and shows no warning.",
     q2: "Is it free?", a2: "Yes, DINAM is free, with no ads and no accounts.",
     q3: "What data does DINAM collect?",
     a3: "No personal data. Everything runs on your PC. The only network requests are weather for your city, your calendar link if you add one, the track name to look up lyrics, and the update check. Error reports are sent only if you turn them on.",
