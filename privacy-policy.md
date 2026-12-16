@@ -1,6 +1,6 @@
 # DINAM — Privacy Policy / Политика конфиденциальности
 
-*Last updated / Обновлено: December 10, 2026*
+*Last updated / Обновлено: December 16, 2026*
 
 [English](#english) · [Русский](#русский)
 
@@ -20,7 +20,11 @@ To show live activities, the app reads information from Windows. It is processed
 | Clipboard contents at the moment you copy | Show a short "Copied" preview. Content marked by password managers as private is ignored | No |
 | Which apps use the camera or microphone (from the Windows privacy log) | Show the camera/microphone indicator. The app never accesses the camera or microphone itself | No |
 | Volume, battery, audio devices, downloads folder progress, file copy progress | Show the corresponding activities | No |
-| Volume media keys | Show the volume indicator. No other keystrokes are read or recorded | No |
+| Volume media keys; the PrtScn key and the Win key if you turn those features on | Show the volume indicator, take a screenshot, open DINAM Start. No other keystrokes are read or recorded | No |
+| Screenshots and screen recordings you take | Save them where you expect | Locally (`Pictures\Screenshots`, `Videos\Screen Recordings`) |
+| Photos you open in the photo editor | Edit them; background removal also runs on your computer | Only the copies you save |
+| Steam game sessions (which Steam game is running, from the Steam registry keys) | Show your play time | Totals per day, locally (`%APPDATA%\DINAM\playtime.json`) |
+| To-dos and note you type | Show them under the clock | Locally (`settings.json`) |
 | Files you drop on the shelf | Remember the shelf between launches | Paths only, locally (`%APPDATA%\DINAM\shelf.json`) |
 | Settings (city, calendar link, preferences) | Remember your choices | Locally (`%APPDATA%\DINAM\settings.json`) |
 
@@ -28,8 +32,12 @@ To show live activities, the app reads information from Windows. It is processed
 The app connects to the internet only for features you use:
 - **Weather** — the city name you enter (to find coordinates) and the coordinates are sent to [Open-Meteo](https://open-meteo.com/) to get the forecast. No personal identifiers are sent.
 - **Calendar** — if you add an iCal link, the app downloads it directly from the address you provided (e.g. Google, Outlook, Yandex, iCloud).
-- **Lyrics** — when music is playing and "Lyrics" is on (Settings → Activities), the app looks up synced lyrics in the open [LRCLIB](https://lrclib.net/) database: only the track title, artist name and track length are sent. Nothing about you is sent.
+- **Lyrics** — when music is playing and "Lyrics" is on (Settings → Content → Player), the app looks up synced lyrics in the open [LRCLIB](https://lrclib.net/) database: only the track title, artist name and track length are sent. Nothing about you is sent.
 - **Updates** — the version downloaded from our website checks [GitHub](https://github.com/Aqiro/DINAM/releases) for a newer version (can be turned off in Settings → About). The Microsoft Store version checks for updates through the Store. Nothing about you is sent.
+- **Exchange rates and crypto** — for the clipboard converter and the clock widgets the app downloads public rates from [open.er-api.com](https://www.exchangerate-api.com/) (hourly) and [CoinGecko](https://www.coingecko.com/) (every 5 minutes, only if the crypto widget is on). Nothing about you or your clipboard is sent.
+- **Translation (optional, off by default)** — if you turn on "Translate copied text", the copied text is sent to the [MyMemory](https://mymemory.translated.net/) translation service to get the translation.
+- **Background removal model (Pro)** — the first time you remove a background, the app downloads the open IS-Net model (about 180 MB) from GitHub. Your photos are never uploaded; the work is done on your computer.
+- **Phone link (optional, off by default)** — when you turn it on, the app runs a small server **inside your home network only** so your phone can open the DINAM page. Access requires the key from the QR code; requests from outside the local network are refused. Track info, artwork, volume, the PC sound (if you choose to listen on the phone), clipboard text and files you send travel only between your phone and your computer and never go through our servers. Files from the phone are saved to `Downloads\From phone`.
 - **Error reports (optional, off by default)** — if you enable "Send error reports" (in Settings → General or on the welcome screen) and the app crashes, a report is sent to [Sentry](https://sentry.io/) (Functional Software, Inc.), which we use to find and fix bugs. A report contains only: the app and Windows version, the error message and the list of code functions where it happened, language and time zone, memory and processor information. Before sending, the app removes your user name, computer name, folder paths and links. Reports **do not** contain what you play, notifications, clipboard contents, files or any account identifiers. Reports are kept for up to 90 days. You can turn this off at any time.
 
 ### Children
@@ -57,7 +65,11 @@ DINAM («приложение») — утилита для Windows, котора
 | Содержимое буфера обмена в момент копирования | Короткое «Скопировано». То, что менеджеры паролей помечают как личное, игнорируется | Нет |
 | Какие приложения используют камеру или микрофон (из журнала конфиденциальности Windows) | Индикатор камеры/микрофона. Само приложение к камере и микрофону не обращается | Нет |
 | Громкость, батарея, аудиоустройства, загрузки, копирование файлов | Показать соответствующие активности | Нет |
-| Клавиши громкости | Показать индикатор громкости. Другие нажатия не читаются и не записываются | Нет |
+| Клавиши громкости; клавиши PrtScn и Win, если вы включили эти функции | Индикатор громкости, снимок экрана, «Пуск» DINAM. Другие нажатия не читаются и не записываются | Нет |
+| Снимки и записи экрана, которые вы делаете | Сохранить их туда, где вы ждёте | На компьютере (`Изображения\Screenshots`, `Видео\Screen Recordings`) |
+| Фото, открытые в фоторедакторе | Редактирование; удаление фона тоже идёт на вашем компьютере | Только копии, которые вы сохранили |
+| Игровые сессии Steam (какая игра Steam запущена — из ключей реестра Steam) | Показать время в играх | Итоги по дням, на компьютере (`%APPDATA%\DINAM\playtime.json`) |
+| Дела и заметка, которые вы пишете | Показать их под часами | На компьютере (`settings.json`) |
 | Файлы, положенные на полку | Помнить полку между запусками | Только пути, на компьютере (`%APPDATA%\DINAM\shelf.json`) |
 | Настройки (город, ссылка календаря и т. п.) | Помнить ваш выбор | На компьютере (`%APPDATA%\DINAM\settings.json`) |
 
@@ -65,8 +77,12 @@ DINAM («приложение») — утилита для Windows, котора
 Приложение выходит в интернет только для функций, которыми вы пользуетесь:
 - **Погода** — введённое название города (чтобы найти координаты) и координаты отправляются в [Open-Meteo](https://open-meteo.com/) для получения прогноза. Личные идентификаторы не передаются.
 - **Календарь** — если вы добавили ссылку iCal, приложение скачивает её напрямую по указанному вами адресу (Google, Outlook, Яндекс, iCloud и т. п.).
-- **Текст песни** — если играет музыка и включён «Текст песни» («Настройки → Активности»), приложение ищет синхронный текст в открытой базе [LRCLIB](https://lrclib.net/): передаются только название трека, исполнитель и длительность. Данные о вас не передаются.
+- **Текст песни** — если играет музыка и включён «Текст песни» («Настройки → Содержимое → Плеер»), приложение ищет синхронный текст в открытой базе [LRCLIB](https://lrclib.net/): передаются только название трека, исполнитель и длительность. Данные о вас не передаются.
 - **Обновления** — версия с нашего сайта проверяет наличие новой версии на [GitHub](https://github.com/Aqiro/DINAM/releases) (можно выключить в «Настройки → О программе»). Версия из Microsoft Store проверяет обновления через Store. Данные о вас не передаются.
+- **Курсы валют и криптовалют** — для конвертера в буфере и виджетов под часами приложение скачивает публичные курсы с [open.er-api.com](https://www.exchangerate-api.com/) (раз в час) и [CoinGecko](https://www.coingecko.com/) (раз в 5 минут, только если включён виджет криптовалюты). Данные о вас и содержимое буфера не передаются.
+- **Перевод (по желанию, по умолчанию выключено)** — если включить «Перевод скопированного», скопированный текст отправляется в сервис перевода [MyMemory](https://mymemory.translated.net/), чтобы получить перевод.
+- **Модель удаления фона (Pro)** — при первом удалении фона приложение скачивает с GitHub открытую модель IS-Net (около 180 МБ). Ваши фото никуда не загружаются — всё делается на компьютере.
+- **Связь с телефоном (по желанию, по умолчанию выключено)** — когда вы её включаете, приложение запускает небольшой сервер **только внутри вашей домашней сети**, чтобы телефон мог открыть страницу DINAM. Нужен ключ из QR-кода; запросы не из локальной сети отклоняются. Сведения о треке, обложка, громкость, звук компьютера (если вы слушаете его на телефоне), текст из буфера и отправленные файлы идут только между вашим телефоном и компьютером и не проходят через наши серверы. Файлы с телефона сохраняются в «Загрузки\С телефона».
 - **Отчёты об ошибках (по желанию, по умолчанию выключено)** — если вы включили «Отправлять отчёты об ошибках» (в «Настройки → Общие» или в окне приветствия) и приложение упало, отчёт отправляется в [Sentry](https://sentry.io/) (Functional Software, Inc.) — сервис, через который мы находим и исправляем ошибки. В отчёте только: версия приложения и Windows, текст ошибки и список функций кода, где она произошла, язык и часовой пояс, сведения о памяти и процессоре. Перед отправкой приложение удаляет имя пользователя, имя компьютера, пути к папкам и ссылки. В отчётах **нет** того, что вы слушаете, уведомлений, содержимого буфера обмена, файлов и идентификаторов учётных записей. Отчёты хранятся до 90 дней. Выключить отправку можно в любой момент.
 
 ### Дети
