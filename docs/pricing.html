@@ -98,14 +98,22 @@
 <script>
 // ===================== Оплата через Paddle =====================
 // Заполнить после одобрения Paddle: client-side token (Developer tools → Authentication) и ID цен (Catalog → Products → DINAM Pro).
-const PADDLE = {
-  environment: "production", // "sandbox" — для проверки тестовыми картами
-  token: "",                 // live_… или test_…
-  prices: { month: "", year: "", lifetime: "" },
+const LIVE = {
+  environment: "production",
+  token: "live_b6a5ad83e15ba525f940ba0974e",
+  prices: { month: "pri_01ma6wzkq7jaw7svfx17bmyy2h", year: "pri_01ma6x092e2wd6hptr4swnn6sz", lifetime: "pri_01ma6x0j54wk0kn6q8en7mtk3c" },
+};
+// Тестовый кабинет Paddle (sandbox): только по ссылке pricing.html?sandbox=1, оплата тестовыми картами.
+// Ключи из него сервер принимает, только пока в Worker стоит ALLOW_SANDBOX=1.
+const SANDBOX = {
+  environment: "sandbox",
+  token: "test_3211e2338a48dfcf3daf97484c2",
+  prices: { month: "pri_01ma6vyg6x33aq2j2pbvav7sx3", year: "pri_01ma6vz6fxg0ksw2wr5gjeyp7b", lifetime: "pri_01ma6vzh1s0gq12f1mpyq1gyn6" },
 };
 const API = "https://dinam-stats.dinam-app.workers.dev";
 
 const q = new URLSearchParams(location.search);
+const PADDLE = q.get("sandbox") === "1" ? SANDBOX : LIVE;
 const hex32 = (s) => /^[a-f0-9]{32}$/.test(s || "") ? s : null;
 // Сессия покупки: из DINAM приходит своя (программа потом заберёт ключ по ней), на сайте — создаём здесь
 const session = hex32(q.get("s")) || [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -137,8 +145,22 @@ function buy(plan) {
   });
 }
 
-if (ready) {
-  if (PADDLE.environment === "sandbox") Paddle.Environment.set("sandbox");
+// Настоящая оплата включается сервером (PAYMENTS_OPEN=1 в Worker) — до этого кнопки остаются выключенными
+async function paymentsOpen() {
+  if (PADDLE.environment === "sandbox") return true;
+  try { const r = await fetch(API + "/config", { cache: "no-store" }); return r.ok && (await r.json()).payments === true; } catch { return false; }
+}
+
+if (ready) paymentsOpen().then((open) => { if (open) start(); });
+
+function start() {
+  if (PADDLE.environment === "sandbox") {
+    Paddle.Environment.set("sandbox");
+    const bar = document.createElement("div");
+    bar.textContent = "TEST MODE — Paddle sandbox, test cards only";
+    bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99;background:#ffb84d;color:#1a1200;font:600 12px/26px system-ui;text-align:center";
+    document.body.appendChild(bar);
+  }
   Paddle.Initialize({
     token: PADDLE.token,
     eventCallback: (e) => {
