@@ -8,7 +8,7 @@
 
 ## English
 
-DINAM ("the app") is a utility for Windows that shows music, notifications, volume and other live activities in an "island" at the top of the screen. We respect your privacy: **the app does not collect, sell or share your personal data, has no accounts, no advertising and no analytics.** The only diagnostic data it can send is an error report when the app crashes — and only if you turn this on (it is off by default).
+DINAM ("the app") is a utility for Windows that shows music, notifications, volume and other live activities in an "island" at the top of the screen. We respect your privacy: **we never sell your data, there is no advertising, and most of what the app does happens only on your computer.** The app sends only what is described below: anonymous usage statistics (can be turned off), error reports (only if you turn them on), and — only if you choose to use them — your optional DINAM account, friends and Pro license.
 
 ### What the app processes — on your device only
 To show live activities, the app reads information from Windows. It is processed in memory on your computer, is **never sent to us or to third parties**, and is not stored unless noted:
@@ -57,7 +57,7 @@ If this policy changes, the updated version will be published at this address. Q
 
 ## Русский
 
-DINAM («приложение») — утилита для Windows, которая показывает музыку, уведомления, громкость и другие «живые активности» в «острове» вверху экрана. **Приложение не собирает, не продаёт и не передаёт ваши личные данные. В нём нет учётных записей, рекламы и аналитики.** Единственное, что оно может отправить, — отчёт об ошибке, если приложение упало, и только если вы это включили (по умолчанию выключено).
+DINAM («приложение») — утилита для Windows, которая показывает музыку, уведомления, громкость и другие «живые активности» в «острове» вверху экрана. **Мы никогда не продаём ваши данные, в приложении нет рекламы, и почти всё, что оно делает, происходит только на вашем компьютере.** Приложение отправляет только то, что описано ниже: анонимную статистику (можно выключить), отчёты об ошибках (только если вы их включили) и — только если вы сами ими пользуетесь — необязательный аккаунт DINAM, друзей и лицензию Pro.
 
 ### Что обрабатывается — только на вашем компьютере
 Чтобы показывать активности, приложение читает данные Windows. Они обрабатываются в памяти на вашем компьютере, **никогда не отправляются нам или третьим лицам** и не сохраняются, если не указано иное:
