@@ -34,3 +34,8 @@ footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--text)}
 [data-l]{display:none}
 html[lang=en] [data-l=en],html[lang=ru] [data-l=ru]{display:revert}
+.scroll{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:rgba(255,255,255,.6);font-weight:600}
+code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:.92em}
