@@ -9,21 +9,36 @@
 <meta name="description" content="DINAM Pro: docks, live wallpapers, extra pets and island effects. $1.99/month, $14.99/year or $19.99 once. 7-day free trial.">
 <meta name="theme-color" content="#0b0b10">
 <link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="icon" href="logo128.png">
+<script defer src="studio.js"></script>
 <script src="legal.js"></script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
-<body>
+<body class="proPage">
 <header>
-  <a class="logo" href="./"><span></span>DINAM</a>
+  <div class="nav">
+  <a class="brand" href="./"><img src="logo128.png" alt="">DINAM</a>
+  <nav class="links">
+    <a href="./#features"><span data-l="ru">Возможности</span><span data-l="en">Features</span></a>
+    <a href="#plans" aria-current="page">DINAM Pro</a>
+    <a href="#faq"><span data-l="ru">Вопросы</span><span data-l="en">FAQ</span></a>
+    <a href="https://discord.gg/GudnhNutw2">Discord ↗</a>
+  </nav>
   <div class="lang"><button data-set="ru">RU</button><button data-set="en">EN</button></div>
+  <a class="login" href="./#account"><span data-l="ru">Войти</span><span data-l="en">Sign in</span></a>
+  </div>
 </header>
 <main>
-
-<h1><span data-l="en">DINAM Pro</span><span data-l="ru">DINAM Pro</span></h1>
+<div class="proIntro">
+<canvas id="waves" aria-hidden="true"></canvas>
+<a class="edition" href="#faq"><i></i><span data-l="ru">7 дней бесплатно без карты</span><span data-l="en">7 days free, no card required</span> ›</a>
+<h1 class="stage">DINAM&nbsp;<span class="grad">Pro</span></h1>
 <p><span data-l="en">DINAM is free. Pro adds docks, live wallpapers, more pets and island effects — and every future Pro feature.</span>
 <span data-l="ru">DINAM бесплатный. Pro добавляет доки, живые обои, новых питомцев и эффекты острова — и все будущие функции Pro.</span></p>
 
-<div class="plans">
+</div>
+<div class="plans" id="plans">
   <div class="plan">
     <div class="name"><span data-l="en">Monthly</span><span data-l="ru">Месяц</span></div>
     <div class="price">$1.99</div>
@@ -71,7 +86,7 @@
   <li data-l="ru">Все будущие функции Pro — без доплаты</li>
 </ul>
 
-<h2><span data-l="en">Questions</span><span data-l="ru">Вопросы</span></h2>
+<h2 id="faq"><span data-l="en">Questions</span><span data-l="ru">Вопросы</span></h2>
 <p><b data-l="en">Is there a free trial?</b><b data-l="ru">Есть пробный период?</b><br>
 <span data-l="en">Yes — 7 days, once per PC, no card needed. Start it in the app: Settings → Profile.</span>
 <span data-l="ru">Да — 7 дней, один раз на компьютер, без карты. Включается в программе: «Настройки → Профиль».</span></p>
