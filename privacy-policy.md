@@ -1,12 +1,16 @@
 # DINAM — Privacy Policy / Политика конфиденциальности
 
-*Last updated / Обновлено: December 19, 2026*
+*Last updated / Обновлено: December 20, 2026*
 
 [English](#english) · [Русский](#русский)
 
 ---
 
 ## English
+
+### Optional email sign-in
+
+If you enter your email, we send it to Resend to deliver a one-time code. Codes expire in 10 minutes. Cloudflare D1 stores the verified address until you delete the account. We use it for authentication, never show it to friends and do not request it from Discord. We temporarily store keyed hashes for code verification and abuse prevention, including a keyed hash of the IP address for hourly limits. Expired entries are cleared on subsequent requests. Web sessions use sessionStorage and expire after 24 hours. You can link Discord or unlink it after verifying email. Delete your account in the Windows app under Settings → Profile.
 
 DINAM ("the app") is a utility for Windows that shows music, notifications, volume and other live activities in an "island" at the top of the screen. We respect your privacy: **we never sell your data, there is no advertising, and most of what the app does happens only on your computer.** The app sends only what is described below: anonymous usage statistics (can be turned off), error reports (only if you turn them on), and — only if you choose to use them — your optional DINAM account, friends and Pro license.
 
@@ -56,6 +60,10 @@ If this policy changes, the updated version will be published at this address. Q
 ---
 
 ## Русский
+
+### Вход по почте по желанию
+
+Введённый адрес мы передаём Resend для доставки одноразового кода. Код действует 10 минут. Подтверждённый адрес хранится в Cloudflare D1 до удаления аккаунта. Он нужен для входа, скрыт от друзей и не запрашивается у Discord. Для проверки кода и защиты от злоупотреблений временно храним хеши с секретным ключом, включая хеш IP для часового лимита. Просроченные записи удаляются при следующих запросах. Сессия сайта хранится в sessionStorage и действует 24 часа. После подтверждения почты можно привязать или отвязать Discord. Удалить аккаунт можно в приложении Windows: Настройки → Профиль.
 
 DINAM («приложение») — утилита для Windows, которая показывает музыку, уведомления, громкость и другие «живые активности» в «острове» вверху экрана. **Мы никогда не продаём ваши данные, в приложении нет рекламы, и почти всё, что оно делает, происходит только на вашем компьютере.** Приложение отправляет только то, что описано ниже: анонимную статистику (можно выключить), отчёты об ошибках (только если вы их включили) и — только если вы сами ими пользуетесь — необязательный аккаунт DINAM, друзей и лицензию Pro.
 
