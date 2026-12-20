@@ -53,20 +53,10 @@ h1 .grad{background-image:linear-gradient(103deg,#73daff,#869dff 48%,#c497ff 88%
 section.wrap{padding:76px 24px;scroll-margin-top:40px}
 .card{background:linear-gradient(145deg,#171728,#0c0d15);border-radius:24px}
 .card:hover{border-color:#aba4ff66}
-dialog{margin:auto;width:min(420px,92vw);background:linear-gradient(140deg,#1d1b35,#0c0d15);color:white;border:1px solid #ffffff26;border-radius:26px;padding:34px}
-dialog::backdrop{background:#010109aa;backdrop-filter:blur(9px)}
-dialog small{color:#b8adff;display:block;margin-right:22px}
-dialog h2{font-size:28px;letter-spacing:-1px;text-align:left;margin:18px 0}
-dialog input{display:block;background:#080910;color:white;border:1px solid #ffffff29;padding:14px 16px;border-radius:12px;width:100%;font:inherit;margin:8px 0}
-dialog p{overflow-wrap:anywhere;color:#ccc}
-dialog [hidden]{display:none!important}
-dialog small{margin:14px 0}
-dialog button:disabled{opacity:.55;cursor:wait}
-#notice:not(:empty){margin-bottom:14px;color:#ffcbad;font-size:14px}
-#destination,#address{margin:6px 0 12px;color:#b7baff}
-#displayName{overflow-wrap:anywhere}
-dialog button:not(.close){margin-top:18px;width:100%}
-.close{position:absolute;right:14px;top:10px;font-size:26px;width:38px}
+.login{white-space:nowrap}
+.login.signed{border-color:#abaaef66;background:#a69aff16}
+.login.signed:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9fe4ff;box-shadow:0 0 10px #87c5ff;margin:0 9px 2px 0}
+.login.signed:hover{background:#a69aff2b}
 @media(max-width:900px){
  .nav .links{display:flex;position:absolute;top:100%;left:0;width:100%;background:#080912f5;justify-content:center;padding:10px 0;gap:4vw;font-size:clamp(11px,2.8vw,14px)}
  .hero.wrap{padding-top:80px}
@@ -101,7 +91,7 @@ dialog button:not(.close){margin-top:18px;width:100%}
 .proPage main{padding-top:0}
 .proPage :is(#plans,#faq,#done){scroll-margin-top:125px}
 .proIntro{position:relative;isolation:isolate;text-align:center;padding:clamp(48px,7vh,90px) 0 18px}
-.proIntro #waves{width:100vw;left:50%;transform:translateX(-50%);height:335px;opacity:.74;mask-image:linear-gradient(90deg,black,black 20%,transparent 37%,transparent 63%,black 80%,black)}
+.proIntro #waves{width:100vw;left:50%;transform:translateX(-50%);height:335px;opacity:.74;--fade:linear-gradient(transparent,black 23% 74%,transparent);mask-image:linear-gradient(90deg,black 20%,transparent 37% 63%,black 80%),var(--fade);mask-composite:intersect}
 .proIntro .edition{width:fit-content;margin:auto}
 .proIntro h1.stage{height:auto;margin:24px auto 0;font-size:clamp(56px,7vw,100px);transform:none}
 .proIntro .grad{background-clip:text;color:transparent}
@@ -134,10 +124,74 @@ dialog button:not(.close){margin-top:18px;width:100%}
 }
 @media(max-width:760px){
  .proIntro p{font-size:16px}
- .proIntro #waves{height:210px;opacity:.5;mask-image:linear-gradient(90deg,black,transparent 25%,transparent 75%,black)}
+ .proIntro #waves{height:210px;opacity:.5;mask-image:linear-gradient(90deg,black,transparent 25% 75%,black),var(--fade)}
  .proPage .check{grid-template-columns:1fr}
  .proPage .plans{margin-top:14px}
  .proPage .plan{gap:5px}
  .proPage .buy{margin-top:12px}
+}
+.profilePage{display:flex;flex-direction:column;min-height:100svh}
+.profilePage :is(header,footer),#profile{width:100%}
+.profilePage footer{margin-top:auto}
+#profile{max-width:1000px;overflow-wrap:anywhere}
+#profile [hidden]{display:none!important}
+#profile .proIntro{padding-bottom:clamp(32px,5vh,64px)}
+#profileTitle{font-size:clamp(38px,5.4vw,74px);margin:0;line-height:1.12;text-wrap:balance}
+#profile h2{margin:0;text-align:left;font-size:23px;line-height:1.25}
+#profile .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;padding:11px 20px;min-height:46px;border-radius:14px}
+#profile .primary{color:#090915;font-weight:700}
+#profile button:disabled{opacity:.55;cursor:wait}
+#profile :focus-visible{outline:2px solid #b4a9ff;outline-offset:4px}
+#notice,#loading{text-align:center;color:var(--muted)}
+#notice:not(:empty){margin:0 auto 20px;max-width:420px;color:#ffcbad;font-size:15px}
+#profile #retry{display:flex;margin:auto}
+#profile form{width:min(100%,400px);margin:auto;display:grid;gap:16px;text-align:center}
+#profile label{font-weight:600;text-align:left;font-size:15px}
+#profile input{display:block;background:#10111b;color:white;border:1px solid #ffffff30;padding:15px 18px;border-radius:14px;width:100%;font:400 17px "Segoe UI",sans-serif;margin:8px 0 4px}
+#profile input::placeholder{color:#8c8ca4}
+#verify input{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.5em;padding-left:calc(18px + .5em);text-align:center}
+#profile form .btn{min-height:52px;font-size:16px}
+#profile small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
+#mailHint{margin-top:8px;text-wrap:pretty}
+#profile form a,#profile form button:not(.btn){color:#c6bcff;font-size:14px;text-decoration:none}
+#profile form :is(a,button:not(.btn)):hover{color:white;text-decoration:underline}
+#destination{color:#b7baff;font-size:18px}
+#cabinet section{border:1px solid #ffffff1f;border-radius:26px;background:linear-gradient(145deg,#171728,#0c0d15);padding:clamp(20px,3vw,32px)}
+#cabinet p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.identity,.method{display:flex;align-items:center;gap:18px}
+.portrait{position:relative;display:grid;place-items:center;width:80px;aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;font-size:34px;font-weight:700;background:linear-gradient(145deg,#427dde,#714bd3);box-shadow:0 0 0 4px #998aff20}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#profile #displayName{font-size:clamp(24px,3vw,32px)}
+.identity .btn,.method .btn{margin-left:auto;flex:none}
+.accountGrid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;margin-top:20px}
+.method{padding:22px 0}
+.method:last-of-type{padding-bottom:0;border-top:1px solid var(--line)}
+.method svg{width:26px;flex:none;stroke:#96c7ff;fill:none;stroke-width:1.6}
+#profile .method .btn{font-size:14px;min-height:40px;padding:8px 14px;border-radius:12px}
+#emailFirst{margin-top:16px}
+#cabinet .membership{display:flex;flex-direction:column;align-items:flex-start;background:radial-gradient(ellipse at 100% 0,#5839a46b,transparent 70%),linear-gradient(135deg,#222744,#15132b);border-color:#a69aff66;box-shadow:inset 0 1px #ffffff26}
+.membership>span{font-size:14px;color:#c9c4ee;font-weight:600}
+#profile #planName{font-size:34px;margin:6px 0}
+#cabinet #planInfo{margin-bottom:24px;color:#cdcce6}
+#plansLink{margin-top:auto;width:100%}
+@media(max-width:800px){
+ .accountGrid{grid-template-columns:1fr}
+ #profile .proIntro{padding-top:88px}
+}
+@media(max-width:560px){
+ #profile{padding-inline:16px}
+ #profileTitle{font-size:clamp(30px,9.1vw,46px)}
+ .identity,.method{display:grid;grid-template-columns:auto 1fr;gap:12px}
+ .identity .btn,.method .btn{grid-column:1/-1;width:100%}
+ .portrait{width:56px;font-size:24px}
+ #cabinet p{font-size:14px}
+ .profilePage footer{gap:12px;font-size:13px}
+}
+@media(max-width:360px){
+ .nav .login{padding:7px 9px;font-size:13px}
+ .login.signed:before{display:none}
+ .nav .links{gap:2.8vw}
+ .nav .brand{gap:4px;font-size:15px}
+ .nav .brand img{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

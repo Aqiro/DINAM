@@ -1,10 +1,48 @@
-if (document.querySelector(".proPage")) {
-  new ResizeObserver(drawWaves).observe(document.querySelector(".stage"));
-} else {
 const byId = id => document.getElementById(id);
+const apiRoot="https://dinam-stats.dinam-app.workers.dev";
+const sessionKey="dinamSession";
+async function readSession(){
+  const saved=sessionStorage.getItem(sessionKey);
+  if(!saved)return null;
+  const result=await fetch(apiRoot+"/me",{
+    cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(15000),
+    headers:{Authorization:`Bearer ${saved}`}
+  });
+  if(saved!==sessionStorage.getItem(sessionKey))return null;
+  if(result.status===401){
+    sessionStorage.removeItem(sessionKey);
+    updateAccountNav();
+    return null;
+  }
+  if(!result.ok)throw Error("offline");
+  return result.json();
+}
+function updateAccountNav(){
+  const ru=document.documentElement.lang==="ru";
+  const active=!!sessionStorage.getItem(sessionKey);
+  byId("account").textContent=active?(ru?"Профиль":"Profile"):(ru?"Войти":"Sign in");
+  byId("account").classList.toggle("signed",active);
+}
+function refreshStudio(){
+  updateAccountNav();
+  for(const button of dots.children)button.textContent=T[lang].modes[button.dataset.state];
+  requestAnimationFrame(drawWaves);
+}
+if(!byId("profile")&&(location.hash==="#account"||location.hash.startsWith("#discord="))){
+  location.replace("profile.html"+(location.hash==="#account"?"":location.hash));
+}
+updateAccountNav();
+new MutationObserver(updateAccountNav).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+window.addEventListener("pageshow",()=>{
+  updateAccountNav();
+  if(!byId("profile"))readSession().catch(()=>{}); // Keep the session during transient network failures.
+});
+
+function initProfile(){
+const T={ru:{},en:{}};
+let lang=document.documentElement.lang;
 Object.assign(T.ru,{
-  lead:"Музыка, уведомления и быстрые действия в одном острове у верхнего края экрана.",
-  modes:["Время","Мини-плеер","Текст песни","Уведомления","Громкость","Часы","Помодоро","Музыка"],
+  missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
   mailHint:"Новый аккаунт создаётся после подтверждения почты. Уже есть профиль Discord? Сначала войдите через Discord, затем добавьте почту.",
   continue:"Получить код",code:"Код из письма · действует 10 минут",back:"Изменить почту",logout:"Выйти",
   attach:"Добавить почту",cancel:"Отмена",discordLogin:"Войти через Discord",resend:"Отправить ещё раз",policyLink:"Политика конфиденциальности",
@@ -16,9 +54,7 @@ Object.assign(T.ru,{
   profile:"Мой профиль",link:"Привязать Discord",unlink:"Отвязать Discord",signin:"Вход в DINAM"
 });
 Object.assign(T.en,{
-  lead:"Music, notifications and quick controls in one interactive island at the top of your screen.",
-  h1b:"for Windows",trial:"Try DINAM Pro free for 7 days",login:"Sign in",
-  modes:["Time","Mini player","Lyrics","Notifications","Volume","Clock","Pomodoro","Music"],
+  missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
   mailHint:"Confirm your email to create an account. Already use Discord? Sign in with Discord first, then add your email.",
   continue:"Send code",code:"Email code · valid for 10 minutes",back:"Change email",logout:"Sign out",
   attach:"Add email",cancel:"Cancel",discordLogin:"Sign in with Discord",resend:"Send again",policyLink:"Privacy Policy",
@@ -30,8 +66,7 @@ Object.assign(T.en,{
   profile:"My profile",link:"Link Discord",unlink:"Unlink Discord",signin:"Sign in to DINAM"
 });
 
-const apiRoot="https://dinam-stats.dinam-app.workers.dev";
-let token=sessionStorage.getItem("dinamSession"), profile=null, challenge=null, busy=false;
+let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
 const notice=byId("notice");
 async function api(path,body){
   const response=await fetch(apiRoot+path,{
@@ -44,22 +79,27 @@ async function api(path,body){
   return data;
 }
 function resetSession(){
-  sessionStorage.removeItem("dinamSession");
+  sessionStorage.removeItem(sessionKey);
   token=profile=challenge=null;
   byId("signin").reset();
   byId("verify").reset();
-  refreshStudio();
+  for(const id of ["displayName","address","handle","destination","memberSince","initial","planName","planInfo"])byId(id).textContent="";
+  byId("avatar").removeAttribute("src");
   panel("signin");
 }
 async function run(action){
   if(busy)return;
   busy=true;
   notice.textContent="";
-  const buttons=document.querySelectorAll("#profile button:not(.close)");
+  const buttons=document.querySelectorAll("#profile button");
   buttons.forEach(b=>b.disabled=true);
   try{await action()}
   catch(e){
     if(e.message==="auth")resetSession();
+    if(!profile&&!challenge){
+      if(token)panel("retry");
+      else panel("signin");
+    }
     notice.textContent=T[lang][e.message]||T[lang].offline;
   }finally{
     busy=false;
@@ -69,37 +109,55 @@ async function run(action){
 async function loadProfile(result){
   if(result?.token){
     token=result.token;
-    sessionStorage.setItem("dinamSession",token);
+    sessionStorage.setItem(sessionKey,token);
+    updateAccountNav();
   }
-  profile=await api("/me");
-  byId("displayName").textContent=profile.user.name;
-  byId("address").textContent=profile.email||"";
-  byId("planName").textContent=profile.user.pro?"DINAM Pro":"DINAM Free";
-  byId("attach").hidden=!!profile.email;
-  byId("linkDiscord").hidden=!profile.email;
-  refreshStudio();
+  profile=null;
+  panel("loading");
+  profile=await readSession();
+  if(!profile)throw Error("auth");
   panel("cabinet");
 }
-function refreshStudio(){
+function render(){
   const text=T[lang];
-  for(const button of dots.children) button.textContent=text.modes[button.dataset.state];
-  byId("profileTitle").textContent=profile?text.profile:text.signin;
-  byId("account").textContent=token?text.profile:text.login;
-  byId("linkDiscord").textContent=profile?.user.provider==="discord"?text.unlink:text.link;
+  updateAccountNav();
+  for(const node of document.querySelectorAll("[data-i18n]")) node.textContent=text[node.dataset.i18n];
+  let title=token?text.profile:text.signin;
+  if(token&&!byId("signin").hidden)title=text.attach;
+  if(!byId("verify").hidden)title=text.confirmCode;
+  byId("profileTitle").textContent=title;
   byId("discordLogin").hidden=!!token;
   byId("mailHint").hidden=!!token;
   byId("cancelAttach").hidden=!token;
-  requestAnimationFrame(drawWaves);
+  if(!profile)return;
+  const {user,email}=profile;
+  const date=stamp=>new Date(stamp*1000).toLocaleDateString(lang,{dateStyle:"long"});
+  const linked=user.provider==="discord";
+  byId("displayName").textContent=user.name;
+  byId("memberSince").textContent=text.since+date(user.created);
+  byId("initial").textContent=Array.from(user.name)[0]?.toUpperCase()||"D";
+  const avatar=byId("avatar");
+  avatar.hidden=true;
+  avatar.onload=()=>{avatar.hidden=false};
+  if(linked&&user.avatar?.startsWith("https://cdn.discordapp.com/"))avatar.src=user.avatar;
+  else avatar.removeAttribute("src");
+  byId("address").textContent=email||text.missing;
+  byId("handle").textContent=linked?"@"+user.handle:text.missing;
+  byId("attach").hidden=!!email;
+  byId("emailFirst").hidden=!!email;
+  byId("linkDiscord").hidden=!email;
+  byId("linkDiscord").textContent=linked?text.unlink:text.link;
+  byId("planName").textContent=user.pro?"DINAM Pro":"DINAM Free";
+  const plan=user.pro;
+  byId("planInfo").textContent=plan?[text[plan.plan],plan.expires?text.until+date(plan.expires):""].filter(Boolean).join(" · "):text.free;
+  byId("plansLink").textContent=user.pro?text.plans:text.upgrade;
 }
 function panel(name){
-  for(const id of ["signin","verify","cabinet"]) byId(id).hidden=name!==id;
-  if(byId("profile").open)byId(name).querySelector("input,button:not([hidden])")?.focus();
+  for(const id of ["signin","verify","cabinet","loading","retry"])byId(id).hidden=name!==id;
+  render();
+  if(name==="verify")byId(name).querySelector("input").focus();
 }
-byId("account").onclick=()=>{
-  byId("profile").showModal();
-  if(token&&!challenge)run(()=>loadProfile());
-  else panel(challenge?"verify":"signin");
-};
+byId("retry").onclick=()=>run(()=>loadProfile());
 async function send(){
   const email=byId("signin").elements[0].value.trim();
   notice.textContent=T[lang].sending;
@@ -147,12 +205,45 @@ function finishDiscord(){
   history.replaceState(null,"",location.pathname);
   const verifier=sessionStorage.getItem("discordVerifier");
   sessionStorage.removeItem("discordVerifier");
-  byId("profile").showModal();
   run(async()=>{
     if(!verifier||ticket==="denied")throw Error("denied");
     await loadProfile(await api("/auth/discord/finish",{ticket,verifier}));
   });
-};
+}
+new MutationObserver(()=>{
+  lang=document.documentElement.lang;
+  render();
+}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+function openProfile(){
+  token=sessionStorage.getItem(sessionKey);
+  if(location.hash.startsWith("#discord="))finishDiscord();
+  else if(token)run(()=>loadProfile());
+  else resetSession();
+}
+window.addEventListener("pageshow",event=>{
+  if(event.persisted){
+    challenge=profile=null;
+    notice.textContent="";
+    panel("loading");
+    openProfile();
+  }
+});
+openProfile();
+}
+
+if(document.querySelector(".proPage")){
+  new ResizeObserver(drawWaves).observe(document.querySelector(".stage"));
+  if(byId("profile"))document.addEventListener("DOMContentLoaded",initProfile);
+}else{
+Object.assign(T.ru,{
+  lead:"Музыка, уведомления и быстрые действия в одном острове у верхнего края экрана.",
+  modes:["Время","Мини-плеер","Текст песни","Уведомления","Громкость","Часы","Помодоро","Музыка"]
+});
+Object.assign(T.en,{
+  lead:"Music, notifications and quick controls in one interactive island at the top of your screen.",
+  h1b:"for Windows",trial:"Try DINAM Pro free for 7 days",login:"Sign in",
+  modes:["Time","Mini player","Lyrics","Notifications","Volume","Clock","Pomodoro","Music"]
+});
 
 // Silent player preview.
 const tracks=[["Afterglow","Neon Coast"],["Indigo","Luna Vale"],["First Light","North Pier"]];
@@ -189,12 +280,6 @@ new ResizeObserver(drawWaves).observe(document.querySelector(".hero"));
 progress();
 applyLang(lang==="en"?"en":"ru");
 go(7);
-if(location.hash.startsWith("#discord="))finishDiscord();
-if(location.hash==="#account"){
-  history.replaceState(null,"",location.pathname+location.search);
-  window.scrollTo(0,0);
-  byId("account").click();
-}
 }
 
 // Two fans of fine, luminous curves, rasterised only when the layout changes.

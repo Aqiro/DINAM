@@ -9,11 +9,11 @@
 <meta name="description" content="DINAM Pro: docks, live wallpapers, extra pets and island effects. $1.99/month, $14.99/year or $19.99 once. 7-day free trial.">
 <meta name="theme-color" content="#0b0b10">
 <link rel="stylesheet" href="legal.css">
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=profile1">
 <link rel="icon" href="logo128.png">
-<script defer src="studio.js"></script>
+<script defer src="studio.js?v=profile1"></script>
 <script src="legal.js"></script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body class="proPage">
 <header>
@@ -26,7 +26,7 @@
     <a href="https://discord.gg/GudnhNutw2">Discord ↗</a>
   </nav>
   <div class="lang"><button data-set="ru">RU</button><button data-set="en">EN</button></div>
-  <a class="login" href="./#account"><span data-l="ru">Войти</span><span data-l="en">Sign in</span></a>
+  <a class="login" id="account" href="profile.html">Войти</a>
   </div>
 </header>
 <main>
@@ -91,8 +91,8 @@
 <span data-l="en">Yes — 7 days, once per PC, no card needed. Start it in the app: Settings → Profile.</span>
 <span data-l="ru">Да — 7 дней, один раз на компьютер, без карты. Включается в программе: «Настройки → Профиль».</span></p>
 <p><b data-l="en">How many PCs?</b><b data-l="ru">На скольких компьютерах?</b><br>
-<span data-l="en">One key works on up to 3 of your computers. Sign in with Discord in the app and Pro follows you.</span>
-<span data-l="ru">Один ключ — до трёх ваших компьютеров. Войдите через Discord в программе, и Pro будет с вами везде.</span></p>
+<span data-l="en">One key works on up to 3 of your computers. Sign in to your DINAM account in the app to use Pro.</span>
+<span data-l="ru">Один ключ — до трёх ваших компьютеров. Войдите в свой аккаунт DINAM в программе, чтобы пользоваться Pro.</span></p>
 <p><b data-l="en">Can I get a refund?</b><b data-l="ru">Можно вернуть деньги?</b><br>
 <span data-l="en">Yes, within 14 days — see the <a href="refund.html">Refund Policy</a>.</span>
 <span data-l="ru">Да, в течение 14 дней — см. <a href="refund.html">правила возврата</a>.</span></p>
@@ -134,7 +134,6 @@ const hex32 = (s) => /^[a-f0-9]{32}$/.test(s || "") ? s : null;
 const session = hex32(q.get("s")) || [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const fromApp = !!hex32(q.get("s"));
 const account = hex32(q.get("a"));
-const ready = !!(PADDLE.token && window.Paddle);
 
 async function claim() {
   // Ключ появляется, когда сервер получит подтверждение оплаты от Paddle (обычно несколько секунд)
@@ -150,12 +149,23 @@ async function claim() {
     : "Your key is still being prepared — DINAM will pick it up by itself. If not, message us on Discord.";
 }
 
-function buy(plan) {
+async function buy(plan) {
   const priceId = PADDLE.prices[plan];
-  if (!ready || !priceId) return;
+  if (!priceId) return;
+  let buyer = fromApp ? account : null;
+  if (!fromApp && sessionStorage.getItem(sessionKey)) {
+    try {
+      const current = await readSession();
+      if (!current) { location.assign("profile.html"); return; }
+      buyer = current.user.id;
+    } catch {
+      alert(document.documentElement.lang==="ru" ? "Не удалось проверить профиль. Попробуйте ещё раз." : "Could not verify your profile. Please try again.");
+      return;
+    }
+  }
   Paddle.Checkout.open({
     items: [{ priceId, quantity: 1 }],
-    customData: { dinam_session: session, dinam_account: account || "" },
+    customData: { dinam_session: session, dinam_account: buyer || "" },
     settings: { displayMode: "overlay", theme: "dark", locale: document.documentElement.lang === "ru" ? "ru" : "en" },
   });
 }
@@ -166,7 +176,9 @@ async function paymentsOpen() {
   try { const r = await fetch(API + "/config", { cache: "no-store" }); return r.ok && (await r.json()).payments === true; } catch { return false; }
 }
 
-if (ready) paymentsOpen().then((open) => { if (open) start(); });
+document.addEventListener("DOMContentLoaded", () => {
+  if (PADDLE.token && window.Paddle) paymentsOpen().then((open) => { if (open) start(); });
+});
 
 function start() {
   if (PADDLE.environment === "sandbox") {

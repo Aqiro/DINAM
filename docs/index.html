@@ -251,20 +251,10 @@ h1 .grad{background-image:linear-gradient(103deg,#73daff,#869dff 48%,#c497ff 88%
 section.wrap{padding:76px 24px;scroll-margin-top:40px}
 .card{background:linear-gradient(145deg,#171728,#0c0d15);border-radius:24px}
 .card:hover{border-color:#aba4ff66}
-dialog{margin:auto;width:min(420px,92vw);background:linear-gradient(140deg,#1d1b35,#0c0d15);color:white;border:1px solid #ffffff26;border-radius:26px;padding:34px}
-dialog::backdrop{background:#010109aa;backdrop-filter:blur(9px)}
-dialog small{color:#b8adff;display:block;margin-right:22px}
-dialog h2{font-size:28px;letter-spacing:-1px;text-align:left;margin:18px 0}
-dialog input{display:block;background:#080910;color:white;border:1px solid #ffffff29;padding:14px 16px;border-radius:12px;width:100%;font:inherit;margin:8px 0}
-dialog p{overflow-wrap:anywhere;color:#ccc}
-dialog [hidden]{display:none!important}
-dialog small{margin:14px 0}
-dialog button:disabled{opacity:.55;cursor:wait}
-#notice:not(:empty){margin-bottom:14px;color:#ffcbad;font-size:14px}
-#destination,#address{margin:6px 0 12px;color:#b7baff}
-#displayName{overflow-wrap:anywhere}
-dialog button:not(.close){margin-top:18px;width:100%}
-.close{position:absolute;right:14px;top:10px;font-size:26px;width:38px}
+.login{white-space:nowrap}
+.login.signed{border-color:#abaaef66;background:#a69aff16}
+.login.signed:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9fe4ff;box-shadow:0 0 10px #87c5ff;margin:0 9px 2px 0}
+.login.signed:hover{background:#a69aff2b}
 @media(max-width:900px){
  .nav .links{display:flex;position:absolute;top:100%;left:0;width:100%;background:#080912f5;justify-content:center;padding:10px 0;gap:4vw;font-size:clamp(11px,2.8vw,14px)}
  .hero.wrap{padding-top:80px}
@@ -299,7 +289,7 @@ dialog button:not(.close){margin-top:18px;width:100%}
 .proPage main{padding-top:0}
 .proPage :is(#plans,#faq,#done){scroll-margin-top:125px}
 .proIntro{position:relative;isolation:isolate;text-align:center;padding:clamp(48px,7vh,90px) 0 18px}
-.proIntro #waves{width:100vw;left:50%;transform:translateX(-50%);height:335px;opacity:.74;mask-image:linear-gradient(90deg,black,black 20%,transparent 37%,transparent 63%,black 80%,black)}
+.proIntro #waves{width:100vw;left:50%;transform:translateX(-50%);height:335px;opacity:.74;--fade:linear-gradient(transparent,black 23% 74%,transparent);mask-image:linear-gradient(90deg,black 20%,transparent 37% 63%,black 80%),var(--fade);mask-composite:intersect}
 .proIntro .edition{width:fit-content;margin:auto}
 .proIntro h1.stage{height:auto;margin:24px auto 0;font-size:clamp(56px,7vw,100px);transform:none}
 .proIntro .grad{background-clip:text;color:transparent}
@@ -332,11 +322,75 @@ dialog button:not(.close){margin-top:18px;width:100%}
 }
 @media(max-width:760px){
  .proIntro p{font-size:16px}
- .proIntro #waves{height:210px;opacity:.5;mask-image:linear-gradient(90deg,black,transparent 25%,transparent 75%,black)}
+ .proIntro #waves{height:210px;opacity:.5;mask-image:linear-gradient(90deg,black,transparent 25% 75%,black),var(--fade)}
  .proPage .check{grid-template-columns:1fr}
  .proPage .plans{margin-top:14px}
  .proPage .plan{gap:5px}
  .proPage .buy{margin-top:12px}
+}
+.profilePage{display:flex;flex-direction:column;min-height:100svh}
+.profilePage :is(header,footer),#profile{width:100%}
+.profilePage footer{margin-top:auto}
+#profile{max-width:1000px;overflow-wrap:anywhere}
+#profile [hidden]{display:none!important}
+#profile .proIntro{padding-bottom:clamp(32px,5vh,64px)}
+#profileTitle{font-size:clamp(38px,5.4vw,74px);margin:0;line-height:1.12;text-wrap:balance}
+#profile h2{margin:0;text-align:left;font-size:23px;line-height:1.25}
+#profile .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;padding:11px 20px;min-height:46px;border-radius:14px}
+#profile .primary{color:#090915;font-weight:700}
+#profile button:disabled{opacity:.55;cursor:wait}
+#profile :focus-visible{outline:2px solid #b4a9ff;outline-offset:4px}
+#notice,#loading{text-align:center;color:var(--muted)}
+#notice:not(:empty){margin:0 auto 20px;max-width:420px;color:#ffcbad;font-size:15px}
+#profile #retry{display:flex;margin:auto}
+#profile form{width:min(100%,400px);margin:auto;display:grid;gap:16px;text-align:center}
+#profile label{font-weight:600;text-align:left;font-size:15px}
+#profile input{display:block;background:#10111b;color:white;border:1px solid #ffffff30;padding:15px 18px;border-radius:14px;width:100%;font:400 17px "Segoe UI",sans-serif;margin:8px 0 4px}
+#profile input::placeholder{color:#8c8ca4}
+#verify input{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.5em;padding-left:calc(18px + .5em);text-align:center}
+#profile form .btn{min-height:52px;font-size:16px}
+#profile small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
+#mailHint{margin-top:8px;text-wrap:pretty}
+#profile form a,#profile form button:not(.btn){color:#c6bcff;font-size:14px;text-decoration:none}
+#profile form :is(a,button:not(.btn)):hover{color:white;text-decoration:underline}
+#destination{color:#b7baff;font-size:18px}
+#cabinet section{border:1px solid #ffffff1f;border-radius:26px;background:linear-gradient(145deg,#171728,#0c0d15);padding:clamp(20px,3vw,32px)}
+#cabinet p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.identity,.method{display:flex;align-items:center;gap:18px}
+.portrait{position:relative;display:grid;place-items:center;width:80px;aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;font-size:34px;font-weight:700;background:linear-gradient(145deg,#427dde,#714bd3);box-shadow:0 0 0 4px #998aff20}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#profile #displayName{font-size:clamp(24px,3vw,32px)}
+.identity .btn,.method .btn{margin-left:auto;flex:none}
+.accountGrid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;margin-top:20px}
+.method{padding:22px 0}
+.method:last-of-type{padding-bottom:0;border-top:1px solid var(--line)}
+.method svg{width:26px;flex:none;stroke:#96c7ff;fill:none;stroke-width:1.6}
+#profile .method .btn{font-size:14px;min-height:40px;padding:8px 14px;border-radius:12px}
+#emailFirst{margin-top:16px}
+#cabinet .membership{display:flex;flex-direction:column;align-items:flex-start;background:radial-gradient(ellipse at 100% 0,#5839a46b,transparent 70%),linear-gradient(135deg,#222744,#15132b);border-color:#a69aff66;box-shadow:inset 0 1px #ffffff26}
+.membership>span{font-size:14px;color:#c9c4ee;font-weight:600}
+#profile #planName{font-size:34px;margin:6px 0}
+#cabinet #planInfo{margin-bottom:24px;color:#cdcce6}
+#plansLink{margin-top:auto;width:100%}
+@media(max-width:800px){
+ .accountGrid{grid-template-columns:1fr}
+ #profile .proIntro{padding-top:88px}
+}
+@media(max-width:560px){
+ #profile{padding-inline:16px}
+ #profileTitle{font-size:clamp(30px,9.1vw,46px)}
+ .identity,.method{display:grid;grid-template-columns:auto 1fr;gap:12px}
+ .identity .btn,.method .btn{grid-column:1/-1;width:100%}
+ .portrait{width:56px;font-size:24px}
+ #cabinet p{font-size:14px}
+ .profilePage footer{gap:12px;font-size:13px}
+}
+@media(max-width:360px){
+ .nav .login{padding:7px 9px;font-size:13px}
+ .login.signed:before{display:none}
+ .nav .links{gap:2.8vw}
+ .nav .brand{gap:4px;font-size:15px}
+ .nav .brand img{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -354,7 +408,7 @@ dialog button:not(.close){margin-top:18px;width:100%}
       <a href="https://discord.gg/GudnhNutw2">Discord ↗</a>
     </nav>
     <div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
-    <button class="login" id="account" data-i18n="login">Войти</button>
+    <a class="login" id="account" href="profile.html">Войти</a>
   </div>
 </header>
 
@@ -503,7 +557,7 @@ dialog button:not(.close){margin-top:18px;width:100%}
         <li data-i18n="d2a">Сам прячется в играх и фильмах на весь экран</li>
         <li data-i18n="d2b">Не крадёт фокус и не появляется в Alt+Tab</li>
         <li data-i18n="d2c">Почти не тратит процессор и память в фоне</li>
-        <li data-i18n="d2d">Без рекламы и аккаунтов, ничего не собирает</li>
+        <li data-i18n="d2d">Без рекламы. Вход в аккаунт по желанию</li>
         <li data-i18n="d2e">Обновляется по кнопке — без сюрпризов</li></ul></div>
     </div>
   </section>
@@ -533,7 +587,7 @@ dialog button:not(.close){margin-top:18px;width:100%}
       <details class="reveal"><summary data-i18n="q1">Windows пишет «Неизвестный издатель». Это нормально?</summary>
         <p data-i18n="a1">Да. У установщика пока нет платной цифровой подписи, поэтому SmartScreen предупреждает. Нажмите «Подробнее» → «Выполнить в любом случае». Или установите DINAM из Microsoft Store — эта версия подписана, предупреждения не будет.</p></details>
       <details class="reveal"><summary data-i18n="q2">Это бесплатно?</summary>
-        <p data-i18n="a2">Да, DINAM бесплатный, без рекламы и без аккаунтов.</p></details>
+        <p data-i18n="a2">Да, базовые функции бесплатны. Регистрация необязательна.</p></details>
       <details class="reveal"><summary data-i18n="q3">Какие данные собирает DINAM?</summary>
         <p data-i18n="a3">Никаких личных данных. Всё работает на вашем компьютере. В сеть уходят только запрос погоды по городу, ссылка календаря, если вы её добавили, название трека для поиска текста песни и проверка обновлений. Отчёты об ошибках — только если вы их включили.</p></details>
       <details class="reveal"><summary data-i18n="q4">Будет мешать в играх?</summary>
@@ -559,33 +613,6 @@ dialog button:not(.close){margin-top:18px;width:100%}
   </div>
 </footer>
 
-<dialog id="profile">
-  <button class="close" aria-label="Закрыть / Close" onclick="this.parentElement.close()">×</button>
-  <h2 id="profileTitle"></h2>
-  <p id="notice" role="status"></p>
-  <form id="signin">
-    <small id="mailHint" data-i18n="mailHint"></small>
-    <label>Email<input type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-    <button class="btn primary" data-i18n="continue"></button>
-    <button type="button" id="discordLogin" class="btn ghost" data-i18n="discordLogin"></button>
-    <button type="button" id="cancelAttach" data-i18n="cancel" hidden></button>
-    <small><a href="privacy.html" target="_blank" rel="noopener" data-i18n="policyLink"></a></small>
-  </form>
-  <form id="verify" hidden>
-    <p id="destination"></p>
-    <label><span data-i18n="code"></span><input inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label>
-    <button class="btn primary" data-i18n="login"></button>
-    <button type="button" id="resend" data-i18n="resend"></button>
-    <button type="button" id="back" data-i18n="back"></button>
-  </form>
-  <div id="cabinet" hidden>
-    <strong id="displayName"></strong>
-    <p id="address"></p><p id="planName"></p>
-    <button class="btn primary" id="attach" data-i18n="attach"></button>
-    <button class="btn ghost" id="linkDiscord"></button>
-    <button id="logout" data-i18n="logout"></button>
-  </div>
-</dialog>
 <script>
 // ===================== Тексты RU / EN =====================
 const T = {
@@ -620,13 +647,13 @@ const T = {
     d1t: "Smooth and beautiful", d1a: "Spring animation — no stutter or flicker", d1b: "Black, Graphite and Glass themes, three sizes",
     d1c: "Your own accent colour or the Windows one", d1d: "Any monitor and any display scaling", d1e: "English and Russian", d1f: "Pill or edge-hugging island shape, and custom cursors",
     d2t: "Stays out of the way", d2a: "Hides itself in full-screen games and movies", d2b: "Never steals focus and isn't in Alt+Tab",
-    d2c: "Barely uses CPU or memory in the background", d2d: "No ads, no accounts, collects nothing", d2e: "Updates only when you press the button",
+    d2c: "Barely uses CPU or memory in the background", d2d: "No ads. Sign-in is optional", d2e: "Updates only when you press the button",
     dlTitle: "Try it — it's free", downloadExe: "Download installer",
     req: "Windows 10 (version 2004 or newer) or Windows 11, 64-bit. Installs without admin rights.",
     qTitle: "FAQ",
     q1: "Windows says \"Unknown publisher\". Is that OK?",
     a1: "Yes. The installer doesn't have a paid code-signing certificate yet, so SmartScreen shows a warning. Click \"More info\" → \"Run anyway\". Or install DINAM from Microsoft Store — that version is signed and shows no warning.",
-    q2: "Is it free?", a2: "Yes, DINAM is free, with no ads and no accounts.",
+    q2: "Is it free?", a2: "Yes. The core features are free and registration is optional.",
     q3: "What data does DINAM collect?",
     a3: "No personal data. Everything runs on your PC. The only network requests are weather for your city, your calendar link if you add one, the track name to look up lyrics, and the update check. Error reports are sent only if you turn them on.",
     q4: "Will it get in the way of games?", a4: "No. When a game or video is full screen, the island hides itself and uses no resources, then comes back.",
@@ -754,13 +781,51 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 </script>
-<script>if (document.querySelector(".proPage")) {
-  new ResizeObserver(drawWaves).observe(document.querySelector(".stage"));
-} else {
-const byId = id => document.getElementById(id);
+<script>const byId = id => document.getElementById(id);
+const apiRoot="https://dinam-stats.dinam-app.workers.dev";
+const sessionKey="dinamSession";
+async function readSession(){
+  const saved=sessionStorage.getItem(sessionKey);
+  if(!saved)return null;
+  const result=await fetch(apiRoot+"/me",{
+    cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(15000),
+    headers:{Authorization:`Bearer ${saved}`}
+  });
+  if(saved!==sessionStorage.getItem(sessionKey))return null;
+  if(result.status===401){
+    sessionStorage.removeItem(sessionKey);
+    updateAccountNav();
+    return null;
+  }
+  if(!result.ok)throw Error("offline");
+  return result.json();
+}
+function updateAccountNav(){
+  const ru=document.documentElement.lang==="ru";
+  const active=!!sessionStorage.getItem(sessionKey);
+  byId("account").textContent=active?(ru?"Профиль":"Profile"):(ru?"Войти":"Sign in");
+  byId("account").classList.toggle("signed",active);
+}
+function refreshStudio(){
+  updateAccountNav();
+  for(const button of dots.children)button.textContent=T[lang].modes[button.dataset.state];
+  requestAnimationFrame(drawWaves);
+}
+if(!byId("profile")&&(location.hash==="#account"||location.hash.startsWith("#discord="))){
+  location.replace("profile.html"+(location.hash==="#account"?"":location.hash));
+}
+updateAccountNav();
+new MutationObserver(updateAccountNav).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+window.addEventListener("pageshow",()=>{
+  updateAccountNav();
+  if(!byId("profile"))readSession().catch(()=>{}); // Keep the session during transient network failures.
+});
+
+function initProfile(){
+const T={ru:{},en:{}};
+let lang=document.documentElement.lang;
 Object.assign(T.ru,{
-  lead:"Музыка, уведомления и быстрые действия в одном острове у верхнего края экрана.",
-  modes:["Время","Мини-плеер","Текст песни","Уведомления","Громкость","Часы","Помодоро","Музыка"],
+  missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
   mailHint:"Новый аккаунт создаётся после подтверждения почты. Уже есть профиль Discord? Сначала войдите через Discord, затем добавьте почту.",
   continue:"Получить код",code:"Код из письма · действует 10 минут",back:"Изменить почту",logout:"Выйти",
   attach:"Добавить почту",cancel:"Отмена",discordLogin:"Войти через Discord",resend:"Отправить ещё раз",policyLink:"Политика конфиденциальности",
@@ -772,9 +837,7 @@ Object.assign(T.ru,{
   profile:"Мой профиль",link:"Привязать Discord",unlink:"Отвязать Discord",signin:"Вход в DINAM"
 });
 Object.assign(T.en,{
-  lead:"Music, notifications and quick controls in one interactive island at the top of your screen.",
-  h1b:"for Windows",trial:"Try DINAM Pro free for 7 days",login:"Sign in",
-  modes:["Time","Mini player","Lyrics","Notifications","Volume","Clock","Pomodoro","Music"],
+  missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
   mailHint:"Confirm your email to create an account. Already use Discord? Sign in with Discord first, then add your email.",
   continue:"Send code",code:"Email code · valid for 10 minutes",back:"Change email",logout:"Sign out",
   attach:"Add email",cancel:"Cancel",discordLogin:"Sign in with Discord",resend:"Send again",policyLink:"Privacy Policy",
@@ -786,8 +849,7 @@ Object.assign(T.en,{
   profile:"My profile",link:"Link Discord",unlink:"Unlink Discord",signin:"Sign in to DINAM"
 });
 
-const apiRoot="https://dinam-stats.dinam-app.workers.dev";
-let token=sessionStorage.getItem("dinamSession"), profile=null, challenge=null, busy=false;
+let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
 const notice=byId("notice");
 async function api(path,body){
   const response=await fetch(apiRoot+path,{
@@ -800,22 +862,27 @@ async function api(path,body){
   return data;
 }
 function resetSession(){
-  sessionStorage.removeItem("dinamSession");
+  sessionStorage.removeItem(sessionKey);
   token=profile=challenge=null;
   byId("signin").reset();
   byId("verify").reset();
-  refreshStudio();
+  for(const id of ["displayName","address","handle","destination","memberSince","initial","planName","planInfo"])byId(id).textContent="";
+  byId("avatar").removeAttribute("src");
   panel("signin");
 }
 async function run(action){
   if(busy)return;
   busy=true;
   notice.textContent="";
-  const buttons=document.querySelectorAll("#profile button:not(.close)");
+  const buttons=document.querySelectorAll("#profile button");
   buttons.forEach(b=>b.disabled=true);
   try{await action()}
   catch(e){
     if(e.message==="auth")resetSession();
+    if(!profile&&!challenge){
+      if(token)panel("retry");
+      else panel("signin");
+    }
     notice.textContent=T[lang][e.message]||T[lang].offline;
   }finally{
     busy=false;
@@ -825,37 +892,55 @@ async function run(action){
 async function loadProfile(result){
   if(result?.token){
     token=result.token;
-    sessionStorage.setItem("dinamSession",token);
+    sessionStorage.setItem(sessionKey,token);
+    updateAccountNav();
   }
-  profile=await api("/me");
-  byId("displayName").textContent=profile.user.name;
-  byId("address").textContent=profile.email||"";
-  byId("planName").textContent=profile.user.pro?"DINAM Pro":"DINAM Free";
-  byId("attach").hidden=!!profile.email;
-  byId("linkDiscord").hidden=!profile.email;
-  refreshStudio();
+  profile=null;
+  panel("loading");
+  profile=await readSession();
+  if(!profile)throw Error("auth");
   panel("cabinet");
 }
-function refreshStudio(){
+function render(){
   const text=T[lang];
-  for(const button of dots.children) button.textContent=text.modes[button.dataset.state];
-  byId("profileTitle").textContent=profile?text.profile:text.signin;
-  byId("account").textContent=token?text.profile:text.login;
-  byId("linkDiscord").textContent=profile?.user.provider==="discord"?text.unlink:text.link;
+  updateAccountNav();
+  for(const node of document.querySelectorAll("[data-i18n]")) node.textContent=text[node.dataset.i18n];
+  let title=token?text.profile:text.signin;
+  if(token&&!byId("signin").hidden)title=text.attach;
+  if(!byId("verify").hidden)title=text.confirmCode;
+  byId("profileTitle").textContent=title;
   byId("discordLogin").hidden=!!token;
   byId("mailHint").hidden=!!token;
   byId("cancelAttach").hidden=!token;
-  requestAnimationFrame(drawWaves);
+  if(!profile)return;
+  const {user,email}=profile;
+  const date=stamp=>new Date(stamp*1000).toLocaleDateString(lang,{dateStyle:"long"});
+  const linked=user.provider==="discord";
+  byId("displayName").textContent=user.name;
+  byId("memberSince").textContent=text.since+date(user.created);
+  byId("initial").textContent=Array.from(user.name)[0]?.toUpperCase()||"D";
+  const avatar=byId("avatar");
+  avatar.hidden=true;
+  avatar.onload=()=>{avatar.hidden=false};
+  if(linked&&user.avatar?.startsWith("https://cdn.discordapp.com/"))avatar.src=user.avatar;
+  else avatar.removeAttribute("src");
+  byId("address").textContent=email||text.missing;
+  byId("handle").textContent=linked?"@"+user.handle:text.missing;
+  byId("attach").hidden=!!email;
+  byId("emailFirst").hidden=!!email;
+  byId("linkDiscord").hidden=!email;
+  byId("linkDiscord").textContent=linked?text.unlink:text.link;
+  byId("planName").textContent=user.pro?"DINAM Pro":"DINAM Free";
+  const plan=user.pro;
+  byId("planInfo").textContent=plan?[text[plan.plan],plan.expires?text.until+date(plan.expires):""].filter(Boolean).join(" · "):text.free;
+  byId("plansLink").textContent=user.pro?text.plans:text.upgrade;
 }
 function panel(name){
-  for(const id of ["signin","verify","cabinet"]) byId(id).hidden=name!==id;
-  if(byId("profile").open)byId(name).querySelector("input,button:not([hidden])")?.focus();
+  for(const id of ["signin","verify","cabinet","loading","retry"])byId(id).hidden=name!==id;
+  render();
+  if(name==="verify")byId(name).querySelector("input").focus();
 }
-byId("account").onclick=()=>{
-  byId("profile").showModal();
-  if(token&&!challenge)run(()=>loadProfile());
-  else panel(challenge?"verify":"signin");
-};
+byId("retry").onclick=()=>run(()=>loadProfile());
 async function send(){
   const email=byId("signin").elements[0].value.trim();
   notice.textContent=T[lang].sending;
@@ -903,12 +988,45 @@ function finishDiscord(){
   history.replaceState(null,"",location.pathname);
   const verifier=sessionStorage.getItem("discordVerifier");
   sessionStorage.removeItem("discordVerifier");
-  byId("profile").showModal();
   run(async()=>{
     if(!verifier||ticket==="denied")throw Error("denied");
     await loadProfile(await api("/auth/discord/finish",{ticket,verifier}));
   });
-};
+}
+new MutationObserver(()=>{
+  lang=document.documentElement.lang;
+  render();
+}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+function openProfile(){
+  token=sessionStorage.getItem(sessionKey);
+  if(location.hash.startsWith("#discord="))finishDiscord();
+  else if(token)run(()=>loadProfile());
+  else resetSession();
+}
+window.addEventListener("pageshow",event=>{
+  if(event.persisted){
+    challenge=profile=null;
+    notice.textContent="";
+    panel("loading");
+    openProfile();
+  }
+});
+openProfile();
+}
+
+if(document.querySelector(".proPage")){
+  new ResizeObserver(drawWaves).observe(document.querySelector(".stage"));
+  if(byId("profile"))document.addEventListener("DOMContentLoaded",initProfile);
+}else{
+Object.assign(T.ru,{
+  lead:"Музыка, уведомления и быстрые действия в одном острове у верхнего края экрана.",
+  modes:["Время","Мини-плеер","Текст песни","Уведомления","Громкость","Часы","Помодоро","Музыка"]
+});
+Object.assign(T.en,{
+  lead:"Music, notifications and quick controls in one interactive island at the top of your screen.",
+  h1b:"for Windows",trial:"Try DINAM Pro free for 7 days",login:"Sign in",
+  modes:["Time","Mini player","Lyrics","Notifications","Volume","Clock","Pomodoro","Music"]
+});
 
 // Silent player preview.
 const tracks=[["Afterglow","Neon Coast"],["Indigo","Luna Vale"],["First Light","North Pier"]];
@@ -945,12 +1063,6 @@ new ResizeObserver(drawWaves).observe(document.querySelector(".hero"));
 progress();
 applyLang(lang==="en"?"en":"ru");
 go(7);
-if(location.hash.startsWith("#discord="))finishDiscord();
-if(location.hash==="#account"){
-  history.replaceState(null,"",location.pathname+location.search);
-  window.scrollTo(0,0);
-  byId("account").click();
-}
 }
 
 // Two fans of fine, luminous curves, rasterised only when the layout changes.
