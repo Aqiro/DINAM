@@ -43,9 +43,10 @@ const T={ru:{},en:{}};
 let lang=document.documentElement.lang;
 Object.assign(T.ru,{
   missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
-  mailHint:"Новый аккаунт создаётся после подтверждения почты. Уже есть профиль Discord? Сначала войдите через Discord, затем добавьте почту.",
+  mailHint:"Для регистрации подтвердите почту кодом из письма. Discord можно привязать позже в профиле.",
+  email_required:"Этот Discord не привязан к DINAM. Войдите по почте или создайте аккаунт, затем выберите «Привязать Discord».",
   continue:"Получить код",code:"Код из письма · действует 10 минут",back:"Изменить почту",logout:"Выйти",
-  attach:"Добавить почту",cancel:"Отмена",discordLogin:"Войти через Discord",resend:"Отправить ещё раз",policyLink:"Политика конфиденциальности",
+  attach:"Добавить почту",cancel:"Отмена",discordLogin:"Войти в существующий профиль через Discord",resend:"Отправить ещё раз",policyLink:"Политика конфиденциальности",
   expired:"Код неверный или устарел. Запросите новый, если нужно.",limit:"Слишком много запросов. Повторите позже.",
   in_use:"Этот способ входа уже занят другим профилем. Войдите в исходный аккаунт.",email:"Проверьте адрес почты.",
   auth:"Сессия истекла. Войдите снова.",offline:"Сервис входа недоступен. Попробуйте позже.",delivery:"Не удалось отправить письмо. Попробуйте позже.",
@@ -55,9 +56,10 @@ Object.assign(T.ru,{
 });
 Object.assign(T.en,{
   missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
-  mailHint:"Confirm your email to create an account. Already use Discord? Sign in with Discord first, then add your email.",
+  mailHint:"Confirm your email with the code we send to create an account. You can link Discord later in your profile.",
+  email_required:"This Discord is not linked to DINAM. Sign in or register by email, then choose “Link Discord” in your profile.",
   continue:"Send code",code:"Email code · valid for 10 minutes",back:"Change email",logout:"Sign out",
-  attach:"Add email",cancel:"Cancel",discordLogin:"Sign in with Discord",resend:"Send again",policyLink:"Privacy Policy",
+  attach:"Add email",cancel:"Cancel",discordLogin:"Access an existing profile with Discord",resend:"Send again",policyLink:"Privacy Policy",
   expired:"Invalid or expired code. Request another if needed.",limit:"Too many requests. Try again later.",
   in_use:"Already linked to another profile. Sign in with that account.",email:"Check your email address.",
   auth:"Session expired. Sign in again.",offline:"Sign-in is unavailable. Try again later.",delivery:"Could not send email. Try again later.",
