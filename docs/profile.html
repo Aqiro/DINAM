@@ -11,9 +11,9 @@
 <meta name="title-en" content="DINAM — Profile">
 <link rel="icon" href="logo128.png">
 <link rel="stylesheet" href="legal.css">
-<link rel="stylesheet" href="studio.css?v=profile1">
+<link rel="stylesheet" href="studio.css?v=desktop3">
 <script src="legal.js"></script>
-<script defer src="studio.js?v=mail2"></script>
+<script defer src="studio.js?v=desktop3"></script>
 </head>
 <body class="proPage profilePage">
 <header>
@@ -35,6 +35,17 @@
     <h1 class="stage" id="profileTitle">DINAM</h1>
   </div>
   <div id="notice" role="status"></div>
+  <section id="appApproval" class="actionBox" hidden>
+    <h2 data-i18n="appTitle"></h2>
+    <strong id="appIdentity"></strong>
+    <p data-i18n="appHint"></p>
+    <button id="allowApp" class="btn primary" data-i18n="appAllow"></button>
+    <button id="denyApp" class="btn ghost" data-i18n="cancel"></button>
+  </section>
+  <section id="purchaseNext" class="actionBox" hidden>
+    <p id="purchaseHint"></p>
+    <a class="btn primary" id="purchaseLink" href="pricing.html" data-i18n="resume"></a>
+  </section>
   <div id="loading"><span data-l="ru">Загружаем профиль…</span><span data-l="en">Loading your profile…</span></div>
   <button id="retry" class="btn ghost" hidden><span data-l="ru">Повторить</span><span data-l="en">Retry</span></button>
   <form id="signin" hidden>
@@ -42,6 +53,7 @@
     <button class="btn primary" data-i18n="continue"></button>
     <button type="button" id="cancelAttach" data-i18n="cancel" hidden></button>
     <small id="mailHint" data-i18n="mailHint"></small>
+    <button type="button" id="changeMode"></button>
     <button type="button" id="discordLogin" data-i18n="discordLogin"></button>
     <a href="privacy.html" target="_blank" rel="noopener" data-i18n="policyLink"></a>
   </form>
@@ -78,6 +90,7 @@
         <h2 id="planName"></h2>
         <p id="planInfo"></p>
         <a class="btn primary" id="plansLink" href="pricing.html"></a>
+        <button class="btn ghost" id="managePlan" data-i18n="managePlan" hidden></button>
       </section>
     </div>
   </div>

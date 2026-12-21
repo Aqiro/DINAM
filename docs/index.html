@@ -333,6 +333,15 @@ section.wrap{padding:76px 24px;scroll-margin-top:40px}
 .profilePage footer{margin-top:auto}
 #profile{max-width:1000px;overflow-wrap:anywhere}
 #profile [hidden]{display:none!important}
+#profile .actionBox{max-width:540px;margin:0 auto 24px;padding:24px;text-align:center;border:1px solid #a69aff66;border-radius:22px;background:linear-gradient(145deg,#232442,#10111b)}
+#profile .actionBox h2{text-align:center;margin-bottom:10px}
+.actionBox strong{color:#c3ceff}
+.actionBox p{font-size:15px;margin:10px auto 14px;color:#d0d1e1}
+.actionBox .btn{margin:4px}
+#managePlan{width:100%;margin-top:12px}
+#profile #changeMode{font-weight:600;color:white}
+#profile #appApproval .btn{font-size:14px}
+#checkoutNotice{scroll-margin-top:120px;color:#dfd5ff;text-align:center}
 #profile .proIntro{padding-bottom:clamp(32px,5vh,64px)}
 #profileTitle{font-size:clamp(38px,5.4vw,74px);margin:0;line-height:1.12;text-wrap:balance}
 #profile h2{margin:0;text-align:left;font-size:23px;line-height:1.25}
@@ -589,7 +598,7 @@ section.wrap{padding:76px 24px;scroll-margin-top:40px}
       <details class="reveal"><summary data-i18n="q2">Это бесплатно?</summary>
         <p data-i18n="a2">Да, базовые функции бесплатны. Регистрация необязательна.</p></details>
       <details class="reveal"><summary data-i18n="q3">Какие данные собирает DINAM?</summary>
-        <p data-i18n="a3">Никаких личных данных. Всё работает на вашем компьютере. В сеть уходят только запрос погоды по городу, ссылка календаря, если вы её добавили, название трека для поиска текста песни и проверка обновлений. Отчёты об ошибках — только если вы их включили.</p></details>
+        <p data-i18n="a3">Большинство функций работает на компьютере. Анонимную статистику можно отключить, отчёты об ошибках отправляются с вашего согласия. Для аккаунта и покупки Pro нужна подтверждённая почта. Discord подключается по желанию. Подробнее — в политике конфиденциальности.</p></details>
       <details class="reveal"><summary data-i18n="q4">Будет мешать в играх?</summary>
         <p data-i18n="a4">Нет. Когда игра или видео открыты на весь экран, остров сам прячется и не тратит ресурсы, а потом возвращается.</p></details>
       <details class="reveal"><summary data-i18n="q5">Как удалить?</summary>
@@ -655,7 +664,7 @@ const T = {
     a1: "Yes. The installer doesn't have a paid code-signing certificate yet, so SmartScreen shows a warning. Click \"More info\" → \"Run anyway\". Or install DINAM from Microsoft Store — that version is signed and shows no warning.",
     q2: "Is it free?", a2: "Yes. The core features are free and registration is optional.",
     q3: "What data does DINAM collect?",
-    a3: "No personal data. Everything runs on your PC. The only network requests are weather for your city, your calendar link if you add one, the track name to look up lyrics, and the update check. Error reports are sent only if you turn them on.",
+    a3: "Most features run on your PC. You can turn off anonymous statistics, and error reports are opt-in. A verified email is required to create an account or buy Pro. Linking Discord is optional. See the privacy policy for details.",
     q4: "Will it get in the way of games?", a4: "No. When a game or video is full screen, the island hides itself and uses no resources, then comes back.",
     q5: "How do I uninstall it?", a5: "Like any app: Settings → Apps → Installed apps → DINAM → Uninstall. The uninstaller asks whether to delete your settings.",
     pricing: "Pricing & Pro", terms: "Terms", refund: "Refunds", privacy: "Privacy policy", support: "Support", releases: "All versions", made: "Made for Windows",
@@ -784,6 +793,26 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 <script>const byId = id => document.getElementById(id);
 const apiRoot="https://dinam-stats.dinam-app.workers.dev";
 const sessionKey="dinamSession";
+// Windows opens a new browser tab. Reuse a single active same-origin session
+// only for this handoff, without persisting credentials in localStorage.
+const tabs=typeof BroadcastChannel==="function"?new BroadcastChannel("dinam-session-v1"):null;
+tabs?.addEventListener("message",({data})=>{
+  const saved=sessionStorage.getItem(sessionKey);
+  if(saved&&data?.request&&/^[a-f0-9-]{36}$/.test(data.request)){
+    const reply=new BroadcastChannel("dinam-reply-"+data.request);
+    reply.postMessage(saved);
+    reply.close();
+  }
+});
+async function resumeBrowserSession(){
+  if(!tabs||sessionStorage.getItem(sessionKey))return;
+  const request=crypto.randomUUID(),reply=new BroadcastChannel("dinam-reply-"+request),tokens=new Set();
+  reply.onmessage=({data})=>{if(typeof data==="string"&&/^[a-f0-9]{64}$/.test(data))tokens.add(data)};
+  tabs.postMessage({request});
+  await new Promise(resolve=>setTimeout(resolve,220));
+  reply.close();
+  if(tokens.size===1&&!sessionStorage.getItem(sessionKey))sessionStorage.setItem(sessionKey,[...tokens][0]);
+}
 async function readSession(){
   const saved=sessionStorage.getItem(sessionKey);
   if(!saved)return null;
@@ -825,6 +854,11 @@ function initProfile(){
 const T={ru:{},en:{}};
 let lang=document.documentElement.lang;
 Object.assign(T.ru,{
+  register:"Создать аккаунт",toRegister:"Нет аккаунта? Создать",toLogin:"Уже есть аккаунт? Войти",
+  loginHint:"Пришлём код на почту вашего аккаунта DINAM.",not_registered:"Аккаунта с этой почтой нет. Выберите «Создать аккаунт» и запросите код ещё раз.",
+  appTitle:"Вход в DINAM для Windows",appAllow:"Войти в приложение",appHint:"Подтверждайте вход, только если открыли эту страницу из DINAM на этом компьютере.",
+  appExpired:"Запрос устарел. Начните вход заново из приложения.",managePlan:"Управлять подпиской",resume:"Продолжить покупку",
+  purchaseHint:"Покупка Pro будет привязана к этому профилю.",addFirst:"Для покупки Pro добавьте и подтвердите почту.",
   missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
   mailHint:"Для регистрации подтвердите почту кодом из письма. Discord можно привязать позже в профиле.",
   email_required:"Этот Discord не привязан к DINAM. Войдите по почте или создайте аккаунт, затем выберите «Привязать Discord».",
@@ -838,6 +872,11 @@ Object.assign(T.ru,{
   profile:"Мой профиль",link:"Привязать Discord",unlink:"Отвязать Discord",signin:"Вход в DINAM"
 });
 Object.assign(T.en,{
+  register:"Create account",toRegister:"New to DINAM? Create account",toLogin:"Already registered? Sign in",
+  loginHint:"We’ll send a code to your DINAM account email.",not_registered:"No account uses this email. Choose “Create account” and request a new code.",
+  appTitle:"Sign in to DINAM for Windows",appAllow:"Sign in to the app",appHint:"Only approve if you opened this page from DINAM on this computer.",
+  appExpired:"Request expired. Start sign-in again from the app.",managePlan:"Manage subscription",resume:"Continue to checkout",
+  purchaseHint:"Pro will be linked to this profile.",addFirst:"Add and verify an email address to buy Pro.",
   missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
   mailHint:"Confirm your email with the code we send to create an account. You can link Discord later in your profile.",
   email_required:"This Discord is not linked to DINAM. Sign in or register by email, then choose “Link Discord” in your profile.",
@@ -853,6 +892,67 @@ Object.assign(T.en,{
 
 let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
 const notice=byId("notice");
+const fragment=new URLSearchParams(location.hash.slice(1));
+if(fragment.has("signed-in"))history.replaceState(null,"",location.pathname+location.search);
+const fromApp=fragment.has("desktop")||fragment.has("manage")||fragment.has("email");
+const pendingKey="dinamDesktopRequest";
+let desktop=null,register=fragment.get("mode")==="register";
+const purchaseKey="dinamCheckoutReturn";
+const query=new URLSearchParams(location.search);
+let purchase=null;
+if(fragment.has("discord")||query.get("buy")==="desktop"){
+  try{purchase=JSON.parse(sessionStorage.getItem(purchaseKey))}catch{}
+  if(!purchase||purchase.until<Date.now())purchase=null;
+}
+if(["month","year","lifetime"].includes(query.get("buy"))){
+  purchase={plan:query.get("buy"),sandbox:query.get("sandbox")==="1",until:Date.now()+7200000};
+}else if(query.get("buy")==="desktop"&&/^[a-f0-9]{32}$/.test(fragment.get("checkout"))){
+  purchase={order:fragment.get("checkout"),sandbox:query.get("sandbox")==="1",until:Date.now()+7200000};
+  history.replaceState(null,"",location.pathname+location.search);
+}
+if(purchase)sessionStorage.setItem(purchaseKey,JSON.stringify(purchase));
+else sessionStorage.removeItem(purchaseKey);
+if(fragment.has("desktop")){
+  const challenge=fragment.get("desktop"),state=fragment.get("state"),port=Number(fragment.get("port"));
+  if(/^[a-f0-9]{64}$/.test(challenge)&&/^[a-f0-9]{32}$/.test(state)&&Number.isInteger(port)&&port>=1024&&port<=65535){
+    desktop={challenge,state,port,register,until:Date.now()+15*60000};
+    sessionStorage.setItem(pendingKey,JSON.stringify(desktop));
+  }
+  if(["ru","en"].includes(fragment.get("lang")))document.querySelector(`[data-set="${fragment.get("lang")}"]`).click();
+  lang=document.documentElement.lang;
+}
+if(fromApp)history.replaceState(null,"",location.pathname+location.search);
+if(!desktop&&!fromApp&&!purchase&&sessionStorage.getItem(pendingKey)){
+  try{desktop=JSON.parse(sessionStorage.getItem(pendingKey))}catch{}
+  if(!desktop||desktop.until<Date.now()){desktop=null;sessionStorage.removeItem(pendingKey)}
+  else register=!!desktop.register;
+}
+function returnToApp(result){
+  if(!desktop||desktop.until<Date.now()||!Number.isInteger(desktop.port))throw Error("appExpired");
+  const target=new URL(`http://127.0.0.1:${desktop.port}/callback`);
+  target.search=new URLSearchParams({state:desktop.state,...result});
+  desktop=null;
+  sessionStorage.removeItem(pendingKey);
+  byId("appApproval").hidden=true;
+  location.replace(target.href);
+}
+byId("allowApp").onclick=()=>run(async()=>{
+  if(!desktop||desktop.until<Date.now())throw Error("appExpired");
+  const {code}=await api("/auth/desktop/authorize",{challenge:desktop.challenge});
+  returnToApp({code});
+});
+byId("denyApp").onclick=()=>run(()=>returnToApp({error:"denied"}));
+byId("managePlan").onclick=()=>run(async()=>{
+  const {url}=await api("/license/portal",{});
+  const target=new URL(url);
+  if(target.protocol!=="https:"||!/(^|\.)paddle\.(net|com)$/.test(target.hostname))throw Error("offline");
+  location.assign(target.href);
+});
+byId("changeMode").onclick=()=>{
+  register=!register;
+  notice.textContent="";
+  render();
+};
 async function api(path,body){
   const response=await fetch(apiRoot+path,{
     method:body?"POST":"GET",cache:"no-store",credentials:"omit",
@@ -868,7 +968,7 @@ function resetSession(){
   token=profile=challenge=null;
   byId("signin").reset();
   byId("verify").reset();
-  for(const id of ["displayName","address","handle","destination","memberSince","initial","planName","planInfo"])byId(id).textContent="";
+  for(const id of ["displayName","address","handle","destination","memberSince","initial","planName","planInfo","appIdentity"])byId(id).textContent="";
   byId("avatar").removeAttribute("src");
   panel("signin");
 }
@@ -881,6 +981,11 @@ async function run(action){
   try{await action()}
   catch(e){
     if(e.message==="auth")resetSession();
+    if(e.message==="not_registered"){
+      challenge=null;
+      byId("verify").reset();
+      register=true;
+    }
     if(!profile&&!challenge){
       if(token)panel("retry");
       else panel("signin");
@@ -907,15 +1012,32 @@ function render(){
   const text=T[lang];
   updateAccountNav();
   for(const node of document.querySelectorAll("[data-i18n]")) node.textContent=text[node.dataset.i18n];
-  let title=token?text.profile:text.signin;
+  let title=token?text.profile:register?text.register:text.signin;
   if(token&&!byId("signin").hidden)title=text.attach;
   if(!byId("verify").hidden)title=text.confirmCode;
   byId("profileTitle").textContent=title;
-  byId("discordLogin").hidden=!!token;
+  byId("discordLogin").hidden=!!token||register;
+  byId("changeMode").hidden=!!token;
+  byId("changeMode").textContent=register?text.toLogin:text.toRegister;
+  byId("mailHint").textContent=register?text.mailHint:text.loginHint;
   byId("mailHint").hidden=!!token;
   byId("cancelAttach").hidden=!token;
+  const inProfile=profile&&!byId("cabinet").hidden;
+  byId("appApproval").hidden=!desktop||!inProfile;
+  byId("purchaseNext").hidden=!inProfile||!purchase||!!profile?.user.pro;
   if(!profile)return;
   const {user,email}=profile;
+  byId("appIdentity").textContent=email||user.name;
+  byId("purchaseHint").textContent=email?text.purchaseHint:text.addFirst;
+  byId("purchaseLink").hidden=!email;
+  if(!byId("purchaseNext").hidden){
+    const target=new URL("pricing.html",location.href);
+    if(purchase.sandbox)target.searchParams.set("sandbox","1");
+    if(purchase.order)target.hash="checkout="+purchase.order;
+    else target.searchParams.set("plan",purchase.plan);
+    byId("purchaseLink").href=target.href;
+  }
+  byId("managePlan").hidden=!["month","year"].includes(user.pro?.plan);
   const date=stamp=>new Date(stamp*1000).toLocaleDateString(lang,{dateStyle:"long"});
   const linked=user.provider==="discord";
   byId("displayName").textContent=user.name;
@@ -961,7 +1083,7 @@ byId("resend").onclick=()=>run(send);
 byId("verify").onsubmit=e=>{
   e.preventDefault();
   run(async()=>{
-    const result=await api("/auth/email/verify",{...challenge,code:byId("verify").elements[0].value});
+    const result=await api("/auth/email/verify",{...challenge,intent:register?"register":"login",code:byId("verify").elements[0].value});
     challenge=null;
     byId("verify").reset();
     byId("signin").reset();
@@ -987,7 +1109,7 @@ byId("logout").onclick=()=>run(async()=>{
 });
 function finishDiscord(){
   const ticket=location.hash.slice("#discord=".length);
-  history.replaceState(null,"",location.pathname);
+  history.replaceState(null,"",location.pathname+(purchase?"?buy="+(purchase.order?"desktop":purchase.plan)+(purchase.sandbox?"&sandbox=1":""):""));
   const verifier=sessionStorage.getItem("discordVerifier");
   sessionStorage.removeItem("discordVerifier");
   run(async()=>{
@@ -999,10 +1121,15 @@ new MutationObserver(()=>{
   lang=document.documentElement.lang;
   render();
 }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-function openProfile(){
+async function openProfile(){
+  if(fromApp)await resumeBrowserSession();
   token=sessionStorage.getItem(sessionKey);
   if(location.hash.startsWith("#discord="))finishDiscord();
-  else if(token)run(()=>loadProfile());
+  else if(token)run(async()=>{
+    await loadProfile();
+    if(fragment.has("signed-in"))notice.textContent=lang==="ru"?"Вы вошли в DINAM для Windows. Эту вкладку можно закрыть.":"Signed in to DINAM for Windows. You can close this tab.";
+    if(fragment.has("email")&&!profile.email)panel("signin");
+  });
   else resetSession();
 }
 window.addEventListener("pageshow",event=>{

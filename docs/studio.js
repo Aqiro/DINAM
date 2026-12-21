@@ -1,6 +1,26 @@
 const byId = id => document.getElementById(id);
 const apiRoot="https://dinam-stats.dinam-app.workers.dev";
 const sessionKey="dinamSession";
+// Windows opens a new browser tab. Reuse a single active same-origin session
+// only for this handoff, without persisting credentials in localStorage.
+const tabs=typeof BroadcastChannel==="function"?new BroadcastChannel("dinam-session-v1"):null;
+tabs?.addEventListener("message",({data})=>{
+  const saved=sessionStorage.getItem(sessionKey);
+  if(saved&&data?.request&&/^[a-f0-9-]{36}$/.test(data.request)){
+    const reply=new BroadcastChannel("dinam-reply-"+data.request);
+    reply.postMessage(saved);
+    reply.close();
+  }
+});
+async function resumeBrowserSession(){
+  if(!tabs||sessionStorage.getItem(sessionKey))return;
+  const request=crypto.randomUUID(),reply=new BroadcastChannel("dinam-reply-"+request),tokens=new Set();
+  reply.onmessage=({data})=>{if(typeof data==="string"&&/^[a-f0-9]{64}$/.test(data))tokens.add(data)};
+  tabs.postMessage({request});
+  await new Promise(resolve=>setTimeout(resolve,220));
+  reply.close();
+  if(tokens.size===1&&!sessionStorage.getItem(sessionKey))sessionStorage.setItem(sessionKey,[...tokens][0]);
+}
 async function readSession(){
   const saved=sessionStorage.getItem(sessionKey);
   if(!saved)return null;
@@ -42,6 +62,11 @@ function initProfile(){
 const T={ru:{},en:{}};
 let lang=document.documentElement.lang;
 Object.assign(T.ru,{
+  register:"Создать аккаунт",toRegister:"Нет аккаунта? Создать",toLogin:"Уже есть аккаунт? Войти",
+  loginHint:"Пришлём код на почту вашего аккаунта DINAM.",not_registered:"Аккаунта с этой почтой нет. Выберите «Создать аккаунт» и запросите код ещё раз.",
+  appTitle:"Вход в DINAM для Windows",appAllow:"Войти в приложение",appHint:"Подтверждайте вход, только если открыли эту страницу из DINAM на этом компьютере.",
+  appExpired:"Запрос устарел. Начните вход заново из приложения.",managePlan:"Управлять подпиской",resume:"Продолжить покупку",
+  purchaseHint:"Покупка Pro будет привязана к этому профилю.",addFirst:"Для покупки Pro добавьте и подтвердите почту.",
   missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
   mailHint:"Для регистрации подтвердите почту кодом из письма. Discord можно привязать позже в профиле.",
   email_required:"Этот Discord не привязан к DINAM. Войдите по почте или создайте аккаунт, затем выберите «Привязать Discord».",
@@ -55,6 +80,11 @@ Object.assign(T.ru,{
   profile:"Мой профиль",link:"Привязать Discord",unlink:"Отвязать Discord",signin:"Вход в DINAM"
 });
 Object.assign(T.en,{
+  register:"Create account",toRegister:"New to DINAM? Create account",toLogin:"Already registered? Sign in",
+  loginHint:"We’ll send a code to your DINAM account email.",not_registered:"No account uses this email. Choose “Create account” and request a new code.",
+  appTitle:"Sign in to DINAM for Windows",appAllow:"Sign in to the app",appHint:"Only approve if you opened this page from DINAM on this computer.",
+  appExpired:"Request expired. Start sign-in again from the app.",managePlan:"Manage subscription",resume:"Continue to checkout",
+  purchaseHint:"Pro will be linked to this profile.",addFirst:"Add and verify an email address to buy Pro.",
   missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
   mailHint:"Confirm your email with the code we send to create an account. You can link Discord later in your profile.",
   email_required:"This Discord is not linked to DINAM. Sign in or register by email, then choose “Link Discord” in your profile.",
@@ -70,6 +100,67 @@ Object.assign(T.en,{
 
 let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
 const notice=byId("notice");
+const fragment=new URLSearchParams(location.hash.slice(1));
+if(fragment.has("signed-in"))history.replaceState(null,"",location.pathname+location.search);
+const fromApp=fragment.has("desktop")||fragment.has("manage")||fragment.has("email");
+const pendingKey="dinamDesktopRequest";
+let desktop=null,register=fragment.get("mode")==="register";
+const purchaseKey="dinamCheckoutReturn";
+const query=new URLSearchParams(location.search);
+let purchase=null;
+if(fragment.has("discord")||query.get("buy")==="desktop"){
+  try{purchase=JSON.parse(sessionStorage.getItem(purchaseKey))}catch{}
+  if(!purchase||purchase.until<Date.now())purchase=null;
+}
+if(["month","year","lifetime"].includes(query.get("buy"))){
+  purchase={plan:query.get("buy"),sandbox:query.get("sandbox")==="1",until:Date.now()+7200000};
+}else if(query.get("buy")==="desktop"&&/^[a-f0-9]{32}$/.test(fragment.get("checkout"))){
+  purchase={order:fragment.get("checkout"),sandbox:query.get("sandbox")==="1",until:Date.now()+7200000};
+  history.replaceState(null,"",location.pathname+location.search);
+}
+if(purchase)sessionStorage.setItem(purchaseKey,JSON.stringify(purchase));
+else sessionStorage.removeItem(purchaseKey);
+if(fragment.has("desktop")){
+  const challenge=fragment.get("desktop"),state=fragment.get("state"),port=Number(fragment.get("port"));
+  if(/^[a-f0-9]{64}$/.test(challenge)&&/^[a-f0-9]{32}$/.test(state)&&Number.isInteger(port)&&port>=1024&&port<=65535){
+    desktop={challenge,state,port,register,until:Date.now()+15*60000};
+    sessionStorage.setItem(pendingKey,JSON.stringify(desktop));
+  }
+  if(["ru","en"].includes(fragment.get("lang")))document.querySelector(`[data-set="${fragment.get("lang")}"]`).click();
+  lang=document.documentElement.lang;
+}
+if(fromApp)history.replaceState(null,"",location.pathname+location.search);
+if(!desktop&&!fromApp&&!purchase&&sessionStorage.getItem(pendingKey)){
+  try{desktop=JSON.parse(sessionStorage.getItem(pendingKey))}catch{}
+  if(!desktop||desktop.until<Date.now()){desktop=null;sessionStorage.removeItem(pendingKey)}
+  else register=!!desktop.register;
+}
+function returnToApp(result){
+  if(!desktop||desktop.until<Date.now()||!Number.isInteger(desktop.port))throw Error("appExpired");
+  const target=new URL(`http://127.0.0.1:${desktop.port}/callback`);
+  target.search=new URLSearchParams({state:desktop.state,...result});
+  desktop=null;
+  sessionStorage.removeItem(pendingKey);
+  byId("appApproval").hidden=true;
+  location.replace(target.href);
+}
+byId("allowApp").onclick=()=>run(async()=>{
+  if(!desktop||desktop.until<Date.now())throw Error("appExpired");
+  const {code}=await api("/auth/desktop/authorize",{challenge:desktop.challenge});
+  returnToApp({code});
+});
+byId("denyApp").onclick=()=>run(()=>returnToApp({error:"denied"}));
+byId("managePlan").onclick=()=>run(async()=>{
+  const {url}=await api("/license/portal",{});
+  const target=new URL(url);
+  if(target.protocol!=="https:"||!/(^|\.)paddle\.(net|com)$/.test(target.hostname))throw Error("offline");
+  location.assign(target.href);
+});
+byId("changeMode").onclick=()=>{
+  register=!register;
+  notice.textContent="";
+  render();
+};
 async function api(path,body){
   const response=await fetch(apiRoot+path,{
     method:body?"POST":"GET",cache:"no-store",credentials:"omit",
@@ -85,7 +176,7 @@ function resetSession(){
   token=profile=challenge=null;
   byId("signin").reset();
   byId("verify").reset();
-  for(const id of ["displayName","address","handle","destination","memberSince","initial","planName","planInfo"])byId(id).textContent="";
+  for(const id of ["displayName","address","handle","destination","memberSince","initial","planName","planInfo","appIdentity"])byId(id).textContent="";
   byId("avatar").removeAttribute("src");
   panel("signin");
 }
@@ -98,6 +189,11 @@ async function run(action){
   try{await action()}
   catch(e){
     if(e.message==="auth")resetSession();
+    if(e.message==="not_registered"){
+      challenge=null;
+      byId("verify").reset();
+      register=true;
+    }
     if(!profile&&!challenge){
       if(token)panel("retry");
       else panel("signin");
@@ -124,15 +220,32 @@ function render(){
   const text=T[lang];
   updateAccountNav();
   for(const node of document.querySelectorAll("[data-i18n]")) node.textContent=text[node.dataset.i18n];
-  let title=token?text.profile:text.signin;
+  let title=token?text.profile:register?text.register:text.signin;
   if(token&&!byId("signin").hidden)title=text.attach;
   if(!byId("verify").hidden)title=text.confirmCode;
   byId("profileTitle").textContent=title;
-  byId("discordLogin").hidden=!!token;
+  byId("discordLogin").hidden=!!token||register;
+  byId("changeMode").hidden=!!token;
+  byId("changeMode").textContent=register?text.toLogin:text.toRegister;
+  byId("mailHint").textContent=register?text.mailHint:text.loginHint;
   byId("mailHint").hidden=!!token;
   byId("cancelAttach").hidden=!token;
+  const inProfile=profile&&!byId("cabinet").hidden;
+  byId("appApproval").hidden=!desktop||!inProfile;
+  byId("purchaseNext").hidden=!inProfile||!purchase||!!profile?.user.pro;
   if(!profile)return;
   const {user,email}=profile;
+  byId("appIdentity").textContent=email||user.name;
+  byId("purchaseHint").textContent=email?text.purchaseHint:text.addFirst;
+  byId("purchaseLink").hidden=!email;
+  if(!byId("purchaseNext").hidden){
+    const target=new URL("pricing.html",location.href);
+    if(purchase.sandbox)target.searchParams.set("sandbox","1");
+    if(purchase.order)target.hash="checkout="+purchase.order;
+    else target.searchParams.set("plan",purchase.plan);
+    byId("purchaseLink").href=target.href;
+  }
+  byId("managePlan").hidden=!["month","year"].includes(user.pro?.plan);
   const date=stamp=>new Date(stamp*1000).toLocaleDateString(lang,{dateStyle:"long"});
   const linked=user.provider==="discord";
   byId("displayName").textContent=user.name;
@@ -178,7 +291,7 @@ byId("resend").onclick=()=>run(send);
 byId("verify").onsubmit=e=>{
   e.preventDefault();
   run(async()=>{
-    const result=await api("/auth/email/verify",{...challenge,code:byId("verify").elements[0].value});
+    const result=await api("/auth/email/verify",{...challenge,intent:register?"register":"login",code:byId("verify").elements[0].value});
     challenge=null;
     byId("verify").reset();
     byId("signin").reset();
@@ -204,7 +317,7 @@ byId("logout").onclick=()=>run(async()=>{
 });
 function finishDiscord(){
   const ticket=location.hash.slice("#discord=".length);
-  history.replaceState(null,"",location.pathname);
+  history.replaceState(null,"",location.pathname+(purchase?"?buy="+(purchase.order?"desktop":purchase.plan)+(purchase.sandbox?"&sandbox=1":""):""));
   const verifier=sessionStorage.getItem("discordVerifier");
   sessionStorage.removeItem("discordVerifier");
   run(async()=>{
@@ -216,10 +329,15 @@ new MutationObserver(()=>{
   lang=document.documentElement.lang;
   render();
 }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-function openProfile(){
+async function openProfile(){
+  if(fromApp)await resumeBrowserSession();
   token=sessionStorage.getItem(sessionKey);
   if(location.hash.startsWith("#discord="))finishDiscord();
-  else if(token)run(()=>loadProfile());
+  else if(token)run(async()=>{
+    await loadProfile();
+    if(fragment.has("signed-in"))notice.textContent=lang==="ru"?"Вы вошли в DINAM для Windows. Эту вкладку можно закрыть.":"Signed in to DINAM for Windows. You can close this tab.";
+    if(fragment.has("email")&&!profile.email)panel("signin");
+  });
   else resetSession();
 }
 window.addEventListener("pageshow",event=>{

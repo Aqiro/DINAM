@@ -9,9 +9,9 @@
 <meta name="description" content="DINAM Pro: docks, live wallpapers, extra pets and island effects. $1.99/month, $14.99/year or $19.99 once. 7-day free trial.">
 <meta name="theme-color" content="#0b0b10">
 <link rel="stylesheet" href="legal.css">
-<link rel="stylesheet" href="studio.css?v=profile1">
+<link rel="stylesheet" href="studio.css?v=desktop3">
 <link rel="icon" href="logo128.png">
-<script defer src="studio.js?v=profile1"></script>
+<script defer src="studio.js?v=desktop3"></script>
 <script src="legal.js"></script>
 <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
@@ -59,15 +59,15 @@
   </div>
 </div>
 
+<p id="checkoutNotice" role="status"><span data-l="ru">Для покупки нужен аккаунт DINAM с подтверждённой почтой. Пробный период доступен без регистрации.</span><span data-l="en">To buy Pro, sign in with a verified email. The free trial does not require an account.</span></p>
 <p class="muted" id="soon"><span data-l="en">Payments are opening very soon. Meanwhile, try Pro free for 7 days in the app: Settings → Profile.</span>
 <span data-l="ru">Оплата откроется совсем скоро. А пока попробуйте Pro бесплатно 7 дней в программе: «Настройки → Профиль».</span></p>
 
 <div class="box" id="done" style="display:none">
   <h2 style="margin-top:0"><span data-l="en">Thank you! 🎉</span><span data-l="ru">Спасибо! 🎉</span></h2>
-  <p id="doneApp" style="display:none"><span data-l="en">Go back to DINAM — Pro turns on by itself in a few seconds.</span><span data-l="ru">Вернитесь в DINAM — Pro включится сам через несколько секунд.</span></p>
-  <p><span data-l="en">Your Pro key (save it — it works on up to 3 of your PCs):</span><span data-l="ru">Ваш ключ Pro (сохраните его — он работает на трёх ваших компьютерах):</span></p>
-  <p style="font:600 20px/1.4 Consolas,monospace;letter-spacing:1px" id="key">…</p>
-  <p class="muted"><span data-l="en">In DINAM: Settings → Profile → paste the key → Activate. A receipt from Paddle is in your email.</span><span data-l="ru">В DINAM: «Настройки → Профиль» → вставьте ключ → «Активировать». Чек от Paddle придёт на почту.</span></p>
+  <p><span data-l="en">Once Paddle confirms payment, Pro will be linked to your DINAM account. Sign in to that account in the Windows app. Paddle will email your receipt.</span><span data-l="ru">После подтверждения оплаты от Paddle Pro появится в вашем профиле DINAM. Войдите в этот же аккаунт в приложении. Чек придёт на почту.</span></p>
+  <p><span data-l="en">If your version of DINAM only offers Discord sign-in, link Discord in your <a href="profile.html">profile</a> first.</span><span data-l="ru">Если ваша версия DINAM предлагает вход только через Discord, сначала привяжите его в <a href="profile.html">профиле</a>.</span></p>
+  <a href="profile.html"><span data-l="ru">Мой профиль</span><span data-l="en">My profile</span></a>
 </div>
 
 <h2><span data-l="en">What's in Pro</span><span data-l="ru">Что входит в Pro</span></h2>
@@ -91,8 +91,8 @@
 <span data-l="en">Yes — 7 days, once per PC, no card needed. Start it in the app: Settings → Profile.</span>
 <span data-l="ru">Да — 7 дней, один раз на компьютер, без карты. Включается в программе: «Настройки → Профиль».</span></p>
 <p><b data-l="en">How many PCs?</b><b data-l="ru">На скольких компьютерах?</b><br>
-<span data-l="en">One key works on up to 3 of your computers. Sign in to your DINAM account in the app to use Pro.</span>
-<span data-l="ru">Один ключ — до трёх ваших компьютеров. Войдите в свой аккаунт DINAM в программе, чтобы пользоваться Pro.</span></p>
+<span data-l="en">Use Pro on up to three of your computers. Sign in with your DINAM account. Existing keys still work.</span>
+<span data-l="ru">Пользуйтесь Pro на трёх своих компьютерах. Войдите в тот же аккаунт DINAM в программе. Старые ключи продолжают работать.</span></p>
 <p><b data-l="en">Can I get a refund?</b><b data-l="ru">Можно вернуть деньги?</b><br>
 <span data-l="en">Yes, within 14 days — see the <a href="refund.html">Refund Policy</a>.</span>
 <span data-l="ru">Да, в течение 14 дней — см. <a href="refund.html">правила возврата</a>.</span></p>
@@ -130,50 +130,52 @@ const API = "https://dinam-stats.dinam-app.workers.dev";
 const q = new URLSearchParams(location.search);
 const PADDLE = q.get("sandbox") === "1" ? SANDBOX : LIVE;
 const hex32 = (s) => /^[a-f0-9]{32}$/.test(s || "") ? s : null;
-// Сессия покупки: из DINAM приходит своя (программа потом заберёт ключ по ней), на сайте — создаём здесь
-const session = hex32(q.get("s")) || [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
-const fromApp = !!hex32(q.get("s"));
-const account = hex32(q.get("a"));
-
-async function claim() {
-  // Ключ появляется, когда сервер получит подтверждение оплаты от Paddle (обычно несколько секунд)
-  for (let i = 0; i < 90; i++) {
-    try {
-      const r = await fetch(API + "/license/claim?s=" + session);
-      if (r.ok) { const j = await r.json(); if (j.key) { document.getElementById("key").textContent = j.key; return; } }
-    } catch {}
-    await new Promise((res) => setTimeout(res, 2000));
-  }
-  document.getElementById("key").textContent = document.documentElement.lang === "ru"
-    ? "Ключ ещё готовится — он появится в DINAM сам. Если нет, напишите нам в Discord."
-    : "Your key is still being prepared — DINAM will pick it up by itself. If not, message us on Discord.";
+const resume=hex32(new URLSearchParams(location.hash.slice(1)).get("checkout"));
+// Paddle.js can auto-open URL transactions. Only open an order returned by our API.
+if(resume||q.has("_ptxn")){
+  q.delete("_ptxn");
+  history.replaceState(null,"",location.pathname+(q.size?"?"+q:""));
 }
-
-async function buy(plan) {
-  const priceId = PADDLE.prices[plan];
-  if (!priceId) return;
-  let buyer = fromApp ? account : null;
-  if (!fromApp && sessionStorage.getItem(sessionKey)) {
-    try {
-      const current = await readSession();
-      if (!current) { location.assign("profile.html"); return; }
-      buyer = current.user.id;
-    } catch {
-      alert(document.documentElement.lang==="ru" ? "Не удалось проверить профиль. Попробуйте ещё раз." : "Could not verify your profile. Please try again.");
+let purchasing=false;
+async function buy(plan,orderId=null) {
+  if(purchasing||(!orderId&&!Object.hasOwn(PADDLE.prices,plan)))return;
+  purchasing=true;
+  try{
+    if(orderId)await resumeBrowserSession();
+    const profileUrl="profile.html?buy="+(orderId?"desktop":plan)+(PADDLE===SANDBOX?"&sandbox=1":"")+(orderId?"#checkout="+orderId:"");
+    const token=sessionStorage.getItem(sessionKey);
+    if(!token){location.assign(profileUrl);return;}
+    const resp=await fetch(API+"/license/checkout",{
+      method:"POST",cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(15000),
+      headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},
+      body:JSON.stringify({plan,resume:orderId,sandbox:PADDLE===SANDBOX})
+    });
+    const order=await resp.json();
+    if(["auth","email_required"].includes(order.error)){
+      if(order.error==="auth")sessionStorage.removeItem(sessionKey);
+      location.assign(profileUrl);
       return;
     }
-  }
-  Paddle.Checkout.open({
-    items: [{ priceId, quantity: 1 }],
-    customData: { dinam_session: session, dinam_account: buyer || "" },
-    settings: { displayMode: "overlay", theme: "dark", locale: document.documentElement.lang === "ru" ? "ru" : "en" },
-  });
+    if(order.error==="already_pro"){location.assign("profile.html");return;}
+    if(!resp.ok||!hex32(order.id)||order.price!==PADDLE.prices[order.plan]||sessionStorage.getItem(sessionKey)!==token)throw Error("checkout");
+    Paddle.Checkout.open({
+      items:[{priceId:order.price,quantity:1}],
+      customData:{dinam_checkout:order.id},
+      settings:{displayMode:"overlay",theme:"dark",locale:document.documentElement.lang==="ru"?"ru":"en"}
+    });
+  }catch{
+    const notice=document.getElementById("checkoutNotice");
+    notice.textContent=orderId
+      ?(document.documentElement.lang==="ru"?"Проверьте, что на сайте и в приложении выбран один аккаунт, и заново откройте заказ из DINAM.":"Use the same account on the website and in the app, then reopen checkout from DINAM.")
+      :(document.documentElement.lang==="ru"?"Не удалось открыть заказ. Выберите тариф заново.":"Could not open checkout. Select your plan again.");
+    notice.scrollIntoView({block:"center"});
+  }finally{purchasing=false}
 }
 
 // Настоящая оплата включается сервером (PAYMENTS_OPEN=1 в Worker) — до этого кнопки остаются выключенными
 async function paymentsOpen() {
   if (PADDLE.environment === "sandbox") return true;
-  try { const r = await fetch(API + "/config", { cache: "no-store" }); return r.ok && (await r.json()).payments === true; } catch { return false; }
+  try { const r = await fetch(API + "/config?checkout=account", { cache: "no-store" }); return r.ok && (await r.json()).payments === true; } catch { return false; }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -193,9 +195,7 @@ function start() {
     eventCallback: (e) => {
       if (e.name === "checkout.completed") {
         document.getElementById("done").style.display = "";
-        document.getElementById("doneApp").style.display = fromApp ? "" : "none";
         document.getElementById("done").scrollIntoView({ behavior: "smooth" });
-        claim();
       }
     },
   });
@@ -206,7 +206,8 @@ function start() {
   document.getElementById("soon").style.display = "none";
   // Из DINAM пришли с выбранным тарифом — сразу открыть оплату
   const plan = q.get("plan");
-  if (plan && PADDLE.prices[plan]) setTimeout(() => buy(plan), 400);
+  if(resume)buy(null,resume);
+  else if(plan&&Object.hasOwn(PADDLE.prices,plan))buy(plan);
 }
 </script>
 </body>

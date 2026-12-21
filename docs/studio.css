@@ -135,6 +135,15 @@ section.wrap{padding:76px 24px;scroll-margin-top:40px}
 .profilePage footer{margin-top:auto}
 #profile{max-width:1000px;overflow-wrap:anywhere}
 #profile [hidden]{display:none!important}
+#profile .actionBox{max-width:540px;margin:0 auto 24px;padding:24px;text-align:center;border:1px solid #a69aff66;border-radius:22px;background:linear-gradient(145deg,#232442,#10111b)}
+#profile .actionBox h2{text-align:center;margin-bottom:10px}
+.actionBox strong{color:#c3ceff}
+.actionBox p{font-size:15px;margin:10px auto 14px;color:#d0d1e1}
+.actionBox .btn{margin:4px}
+#managePlan{width:100%;margin-top:12px}
+#profile #changeMode{font-weight:600;color:white}
+#profile #appApproval .btn{font-size:14px}
+#checkoutNotice{scroll-margin-top:120px;color:#dfd5ff;text-align:center}
 #profile .proIntro{padding-bottom:clamp(32px,5vh,64px)}
 #profileTitle{font-size:clamp(38px,5.4vw,74px);margin:0;line-height:1.12;text-wrap:balance}
 #profile h2{margin:0;text-align:left;font-size:23px;line-height:1.25}
