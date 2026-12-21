@@ -12,8 +12,10 @@
 <link rel="icon" href="logo128.png">
 <link rel="stylesheet" href="legal.css">
 <link rel="stylesheet" href="studio.css?v=desktop3">
+<link rel="stylesheet" href="personalize.css?v=151a">
 <script src="legal.js"></script>
-<script defer src="studio.js?v=desktop3"></script>
+<script defer src="personalize.js?v=151a"></script>
+<script defer src="studio.js?v=151a"></script>
 </head>
 <body class="proPage profilePage">
 <header>
@@ -65,10 +67,56 @@
     <button type="button" id="back" data-i18n="back"></button>
   </form>
   <div id="cabinet" hidden>
-    <section class="identity">
-      <div class="portrait"><span id="initial"></span><img id="avatar" alt="" hidden></div>
-      <div class="person"><h2 id="displayName"></h2><p id="memberSince"></p></div>
-      <button id="logout" data-i18n="logout" class="btn ghost"></button>
+    <section class="identity" id="identity">
+      <div class="cover"><img id="coverImage" alt="" hidden></div>
+      <div class="identityRow">
+        <div class="ring" id="portraitRing"><div class="portrait"><span id="initial"></span><img id="avatar" alt="" hidden></div></div>
+        <div class="person"><h2 id="displayName"></h2><p><span id="myMode"></span><span id="memberSince"></span></p></div>
+        <div class="profileActions">
+          <button id="editProfile" data-i18n="editProfile" class="btn ghost" hidden></button>
+          <button id="logout" data-i18n="logout" class="btn ghost"></button>
+        </div>
+      </div>
+      <form id="personalize" hidden>
+        <div class="fieldRow">
+          <label><span data-i18n="nickLabel"></span>
+            <input id="nickname" maxlength="56" autocomplete="nickname" spellcheck="false" aria-describedby="nameHelp">
+            <small id="nameHelp" data-i18n="nickHelp"></small>
+          </label>
+          <fieldset><legend data-i18n="modeLabel"></legend>
+            <div class="choices" id="modeChoices">
+              <button type="button" data-mode="online" data-i18n="online"></button>
+              <button type="button" data-mode="dnd" data-i18n="dnd"></button>
+              <button type="button" data-mode="invisible" data-i18n="invisible"></button>
+            </div><small id="modeHelp"></small>
+          </fieldset>
+        </div>
+        <div class="fieldRow">
+          <fieldset><legend data-i18n="imagesLabel"></legend>
+            <div class="pickers">
+              <div><input type="file" id="portraitFile" accept="image/jpeg,image/png" hidden>
+              <button type="button" id="pickPortrait" data-i18n="pickPortrait"></button>
+              <button type="button" id="clearPortrait" data-i18n="resetPic"></button></div>
+              <div><input type="file" id="coverFile" accept="image/jpeg,image/png" hidden>
+              <button type="button" id="pickCover" data-i18n="pickCover"></button>
+              <button type="button" id="clearCover" data-i18n="resetPic"></button></div>
+            </div><small data-i18n="imagesHelp"></small>
+          </fieldset>
+          <fieldset><legend><span data-i18n="frameLabel"></span> <b>PRO</b></legend>
+            <div class="choices" id="frameChoices">
+              <button type="button" data-frame="none" data-i18n="none"></button>
+              <button type="button" data-frame="aurora" data-i18n="aurora"></button>
+              <button type="button" data-frame="sunset" data-i18n="sunset"></button>
+              <button type="button" data-frame="glacier" data-i18n="glacier"></button>
+            </div><small id="frameHelp"></small>
+          </fieldset>
+        </div>
+        <div class="editorFooter">
+          <span role="status" id="editNotice"></span>
+          <button type="button" class="btn ghost" id="cancelProfile" data-i18n="cancel"></button>
+          <button class="btn primary" id="saveProfile" data-i18n="saveProfile"></button>
+        </div>
+      </form>
     </section>
     <div class="accountGrid">
       <section class="connections">

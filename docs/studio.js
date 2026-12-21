@@ -99,6 +99,8 @@ Object.assign(T.en,{
 });
 
 let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
+const editor=window.createProfileEditor?.({T,api,language:()=>lang,current:()=>profile,
+  apply:value=>{profile=value;render()},resetSession});
 const notice=byId("notice");
 const fragment=new URLSearchParams(location.hash.slice(1));
 if(fragment.has("signed-in"))history.replaceState(null,"",location.pathname+location.search);
@@ -172,6 +174,7 @@ async function api(path,body){
   return data;
 }
 function resetSession(){
+  editor?.clear();
   sessionStorage.removeItem(sessionKey);
   token=profile=challenge=null;
   byId("signin").reset();
@@ -254,7 +257,8 @@ function render(){
   const avatar=byId("avatar");
   avatar.hidden=true;
   avatar.onload=()=>{avatar.hidden=false};
-  if(linked&&user.avatar?.startsWith("https://cdn.discordapp.com/"))avatar.src=user.avatar;
+  if(editor)editor.render();
+  else if(linked&&user.avatar?.startsWith("https://cdn.discordapp.com/"))avatar.src=user.avatar;
   else avatar.removeAttribute("src");
   byId("address").textContent=email||text.missing;
   byId("handle").textContent=linked?"@"+user.handle:text.missing;
@@ -342,11 +346,23 @@ async function openProfile(){
 }
 window.addEventListener("pageshow",event=>{
   if(event.persisted){
+    editor?.clear();
     challenge=profile=null;
     notice.textContent="";
     panel("loading");
     openProfile();
   }
+});
+window.addEventListener("focus",async()=>{
+  if(!profile||busy||editor?.editing||byId("cabinet").hidden)return;
+  const before=profile;
+  try{
+    const updated=await readSession();
+    if(profile!==before||busy||editor?.editing)return;
+    if(!updated){resetSession();return}
+    profile=updated;
+    render();
+  }catch{} // A temporary connection failure should not discard the current view.
 });
 openProfile();
 }

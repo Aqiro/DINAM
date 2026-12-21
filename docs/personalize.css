@@ -1,0 +1,64 @@
+#cabinet .identity{display:block;padding:0;overflow:hidden;scroll-margin-top:88px}
+.cover{position:relative;width:100%;aspect-ratio:4/1;background:
+  radial-gradient(ellipse 48% 80% at 74% 112%,#fc9dba99,transparent),
+  radial-gradient(ellipse 58% 130% at 24% 120%,#55cbffbb,transparent),
+  linear-gradient(122deg,#152341 0%,#453b92 45%,#7652c1 62%,#282345 100%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.identityRow,.profileActions,.choices,.editorFooter,.pickers,.pickers div{display:flex;align-items:center;gap:10px}
+.identityRow{padding:20px clamp(18px,3vw,32px) 26px;gap:20px;flex-wrap:wrap}
+.identityRow .person{min-width:0;flex:1}
+#profile #displayName{overflow-wrap:anywhere}
+.person p{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.profileActions{margin-left:auto;flex-wrap:wrap}
+#profile .profileActions .btn{margin:0}
+#profile #editProfile{background:#ffffff12;border-color:#ffffff27}
+#profile #logout{border-color:transparent;color:#bbbacc}
+.ring{position:relative;isolation:isolate;display:grid;place-items:center;padding:5px;overflow:hidden;flex:none;
+  border-radius:50%;margin-top:-58px;box-shadow:0 0 0 5px #141524;background:#272b46}
+.ring .portrait{width:100px;box-shadow:0 0 0 2px #151626}
+[data-frame=aurora]{--a:#75ffd6;--b:#a082ff}
+[data-frame=sunset]{--a:#ffcb68;--b:#fc548b}
+[data-frame=glacier]{--a:#efffff;--b:#379dff}
+.ring:not([data-frame=none])::before{content:"";position:absolute;inset:-22%;z-index:-1;
+  background:conic-gradient(var(--a),var(--b),#fff,var(--a),var(--b),var(--a));animation:halo 5s linear infinite}
+@keyframes halo{to{transform:rotate(360deg)}}
+[data-mode=online]{--dot:#63e6a6}
+[data-mode=dnd]{--dot:#ff7683}
+[data-mode=invisible]{--dot:#a8a9bc}
+#myMode{color:var(--dot)}
+[data-mode]:not([data-mode=""])::before,.choices [data-frame]::before{
+  display:inline-block;content:"";width:9px;height:9px;background:var(--dot);border-radius:50%;margin-right:7px}
+#profile #personalize{width:100%;text-align:left;gap:26px;padding:24px clamp(18px,3vw,32px);border-top:1px solid #ffffff18}
+.fieldRow{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+#personalize fieldset{min-width:0;border:0;margin:0;padding:0}
+#personalize legend{font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
+#personalize legend b{margin-left:5px;font-size:11px;color:#d1b8ff;letter-spacing:.08em}
+#personalize .choices,#personalize .pickers{flex-wrap:wrap;gap:7px}
+#personalize input{min-width:0;padding:11px 14px;margin:10px 0 0;font-size:16px}
+#profile #personalize button:not(.btn){padding:11px 12px;border:1px solid #ffffff1c;border-radius:12px;color:#dfdeef;background:#ffffff08;font-weight:500;text-decoration:none}
+#profile #personalize .pickers div{gap:0}
+#profile #personalize .pickers button+button{color:#aaa9c2;background:transparent;border:0;font-size:13px;padding:9px}
+#profile #personalize button:not(.btn):hover{background:#ffffff14;color:white}
+#profile #personalize button[aria-pressed=true]{border-color:#af9effaa;background:#9581f325;color:white}
+#personalize .choices [data-frame]::before{background:linear-gradient(110deg,var(--a,#67677a),var(--b,#67677a))}
+#profile #personalize small{margin-top:8px;font-weight:400;font-size:13px;text-align:left}
+.editorFooter{border-top:1px solid #ffffff18;padding-top:19px;justify-content:flex-end}
+#editNotice{margin-right:auto;font-size:14px;color:#ffbf96}
+#profile .editorFooter .btn{min-height:44px;flex:none}
+#personalize[inert]{opacity:.72}
+@media(max-width:900px){
+  .fieldRow{grid-template-columns:1fr;gap:19px}
+  #profile #personalize{gap:19px}
+}
+@media(max-width:680px){
+  .identityRow{gap:14px;padding-top:14px;padding-bottom:16px}
+  .ring{margin-top:-32px;padding:4px}
+  .ring .portrait{width:70px}
+  .profileActions{width:100%}
+  #profile .profileActions .btn{width:auto;font-size:14px;padding:9px 14px}
+  #profile #editProfile{flex:1}
+  .editorFooter{flex-wrap:wrap}
+  #editNotice:not(:empty){width:100%}
+  #personalize .choices button{font-size:13px}
+  #profile #personalize button:not(.btn){padding:10px}
+}
