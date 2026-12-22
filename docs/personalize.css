@@ -7,6 +7,11 @@
 .identityRow,.profileActions,.choices,.editorFooter,.pickers,.pickers div{display:flex;align-items:center;gap:10px}
 .identityRow{padding:20px clamp(18px,3vw,32px) 26px;gap:20px;flex-wrap:wrap}
 .identityRow .person{min-width:0;flex:1}
+.profileHeading{display:flex;align-items:center;gap:9px}
+.badgeIcon{display:inline-block;flex:none;width:24px;height:24px;background:url("badges.png?v=1") 0 center/900% 100% no-repeat}
+#displayFavorite{width:29px;height:29px}
+#displayUsername{font-size:15px;margin-top:3px;color:#b7acff}
+#cabinet #aboutPreview{white-space:pre-wrap;overflow-wrap:anywhere;color:#ddddec;margin:0;padding:0 clamp(18px,3vw,32px) 24px;line-height:1.55}
 #profile #displayName{overflow-wrap:anywhere}
 .person p{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
 .profileActions{margin-left:auto;flex-wrap:wrap}
@@ -29,12 +34,19 @@
 [data-mode]:not([data-mode=""])::before,.choices [data-frame]::before{
   display:inline-block;content:"";width:9px;height:9px;background:var(--dot);border-radius:50%;margin-right:7px}
 #profile #personalize{width:100%;text-align:left;gap:26px;padding:24px clamp(18px,3vw,32px);border-top:1px solid #ffffff18}
-.fieldRow{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.fieldRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
 #personalize fieldset{min-width:0;border:0;margin:0;padding:0}
 #personalize legend{font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
 #personalize legend b{margin-left:5px;font-size:11px;color:#d1b8ff;letter-spacing:.08em}
 #personalize .choices,#personalize .pickers{flex-wrap:wrap;gap:7px}
 #personalize input{min-width:0;padding:11px 14px;margin:10px 0 0;font-size:16px}
+#personalize textarea{display:block;margin-top:10px;resize:vertical;width:100%;min-height:85px;max-height:240px;background:#10111b;color:white;
+  border:1px solid #ffffff30;border-radius:14px;padding:10px 14px;font:400 16px/1.45 "Segoe UI",sans-serif}
+#aboutCount{float:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#personalize [aria-invalid=true]{border-color:#ff978a}
+#profile #usernameState{color:#83e9ba}
+#profile #personalize .problem{color:#ffab9d}
+#usernameState:empty{display:none}
 #profile #personalize button:not(.btn){padding:11px 12px;border:1px solid #ffffff1c;border-radius:12px;color:#dfdeef;background:#ffffff08;font-weight:500;text-decoration:none}
 #profile #personalize .pickers div{gap:0}
 #profile #personalize .pickers button+button{color:#aaa9c2;background:transparent;border:0;font-size:13px;padding:9px}
@@ -42,23 +54,54 @@
 #profile #personalize button[aria-pressed=true]{border-color:#af9effaa;background:#9581f325;color:white}
 #personalize .choices [data-frame]::before{background:linear-gradient(110deg,var(--a,#67677a),var(--b,#67677a))}
 #profile #personalize small{margin-top:8px;font-weight:400;font-size:13px;text-align:left}
+#profile #personalize #badgeChoices button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;min-height:42px}
+#privacyPanel{border:1px solid #b9adff33;background:#a89aeb09;border-radius:16px;padding:0 18px}
+#privacyPanel[open]{padding-bottom:18px}
+#privacyPanel summary{cursor:pointer;list-style:none;font-size:16px;font-weight:600;padding:16px 30px 16px 0;position:relative}
+#privacyPanel summary::-webkit-details-marker{display:none}
+#privacyPanel summary::after{content:"";width:8px;height:8px;position:absolute;right:5px;top:calc(50% - 7px);
+  border-right:2px solid #c3b8ff;border-bottom:2px solid #c3b8ff;transform:rotate(45deg)}
+#privacyPanel[open] summary::after{transform:rotate(225deg);top:calc(50% - 3px)}
+#profile #privacyPanel summary small{margin-top:4px}
+#privacyControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px;padding:18px 0 8px;border-top:1px solid #ffffff17}
+#privacyControls legend{color:#bfb2ff}
+#profile #privacyControls label{cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:center;
+  font-size:14px;font-weight:400;line-height:1.35;min-height:39px;color:#eeeef8}
+#profile #privacyControls label:has(:disabled){opacity:.58;cursor:default}
+#profile #privacyControls input{flex:none;appearance:none;cursor:inherit;width:36px;height:21px;background:#55556b;
+  border:1px solid #ffffff20;border-radius:30px;margin:0;padding:2px;transition:background .15s}
+#privacyControls input::before{content:"";display:block;width:15px;height:15px;background:#fff;border-radius:50%;transition:transform .15s}
+#profile #privacyControls input:checked{background:#8c75e9}
+#privacyControls input:checked::before{transform:translateX(15px)}
 .editorFooter{border-top:1px solid #ffffff18;padding-top:19px;justify-content:flex-end}
 #editNotice{margin-right:auto;font-size:14px;color:#ffbf96}
 #profile .editorFooter .btn{min-height:44px;flex:none}
 #personalize[inert]{opacity:.72}
 @media(max-width:900px){
-  .fieldRow{grid-template-columns:1fr;gap:19px}
+  .fieldRow{grid-template-columns:minmax(0,1fr);gap:19px}
   #profile #personalize{gap:19px}
 }
 @media(max-width:680px){
   .identityRow{gap:14px;padding-top:14px;padding-bottom:16px}
   .ring{margin-top:-32px;padding:4px}
   .ring .portrait{width:70px}
-  .profileActions{width:100%}
-  #profile .profileActions .btn{width:auto;font-size:14px;padding:9px 14px}
-  #profile #editProfile{flex:1}
+  .identityRow .profileActions{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .identityRow .profileActions:has(#editProfile[hidden]):has(#logout[hidden]){display:none}
+  #profile .profileActions .btn{grid-column:auto;width:100%;font-size:14px;padding:9px 12px;overflow-wrap:normal}
   .editorFooter{flex-wrap:wrap}
+  #profile .editorFooter .btn{margin:0;flex:1 0 auto;width:auto}
+  #editNotice:empty{display:none}
   #editNotice:not(:empty){width:100%}
   #personalize .choices button{font-size:13px}
   #profile #personalize button:not(.btn){padding:10px}
+  #privacyControls{grid-template-columns:minmax(0,1fr)}
+  #privacyPanel{padding-inline:13px}
+  #displayFavorite{width:24px;height:24px}
+}
+@media(max-width:360px){
+  .identityRow .profileActions{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ring:not([data-frame=none])::before{animation:none}
+  #profile #privacyControls input,#privacyControls input::before{transition:none}
 }

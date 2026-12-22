@@ -12,9 +12,9 @@
 <link rel="icon" href="logo128.png">
 <link rel="stylesheet" href="legal.css">
 <link rel="stylesheet" href="studio.css?v=desktop3">
-<link rel="stylesheet" href="personalize.css?v=151a">
+<link rel="stylesheet" href="personalize.css?v=151b">
 <script src="legal.js"></script>
-<script defer src="personalize.js?v=151a"></script>
+<script defer src="personalize.js?v=151b"></script>
 <script defer src="studio.js?v=151a"></script>
 </head>
 <body class="proPage profilePage">
@@ -71,24 +71,37 @@
       <div class="cover"><img id="coverImage" alt="" hidden></div>
       <div class="identityRow">
         <div class="ring" id="portraitRing"><div class="portrait"><span id="initial"></span><img id="avatar" alt="" hidden></div></div>
-        <div class="person"><h2 id="displayName"></h2><p><span id="myMode"></span><span id="memberSince"></span></p></div>
+        <div class="person">
+          <div class="profileHeading"><h2 id="displayName" dir="auto"></h2><span id="displayFavorite" class="badgeIcon" role="img" hidden></span></div>
+          <div id="displayUsername" hidden></div>
+          <p><span id="myMode"></span><span id="memberSince"></span></p>
+        </div>
         <div class="profileActions">
           <button id="editProfile" data-i18n="editProfile" class="btn ghost" hidden></button>
           <button id="logout" data-i18n="logout" class="btn ghost"></button>
         </div>
       </div>
+      <p id="aboutPreview" dir="auto" hidden></p>
       <form id="personalize" hidden>
         <div class="fieldRow">
           <label><span data-i18n="nickLabel"></span>
             <input id="nickname" maxlength="56" autocomplete="nickname" spellcheck="false" aria-describedby="nameHelp">
             <small id="nameHelp" data-i18n="nickHelp"></small>
           </label>
-          <fieldset><legend data-i18n="modeLabel"></legend>
-            <div class="choices" id="modeChoices">
-              <button type="button" data-mode="online" data-i18n="online"></button>
-              <button type="button" data-mode="dnd" data-i18n="dnd"></button>
-              <button type="button" data-mode="invisible" data-i18n="invisible"></button>
-            </div><small id="modeHelp"></small>
+          <label data-extended><span data-i18n="usernameLabel"></span>
+            <input id="username" maxlength="25" placeholder="@username" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="usernameHelp usernameState">
+            <small id="usernameHelp" data-i18n="usernameHelp"></small>
+            <small id="usernameState" role="status"></small>
+          </label>
+        </div>
+        <div class="fieldRow" data-extended>
+          <label><span data-i18n="aboutLabel"></span><span id="aboutCount"></span>
+            <textarea maxlength="320" id="about" rows="3" dir="auto" aria-describedby="aboutHelp aboutCount"></textarea>
+            <small id="aboutHelp" data-i18n="aboutHelp"></small>
+          </label>
+          <fieldset><legend data-i18n="favoriteLabel"></legend>
+            <div class="choices" id="badgeChoices"></div>
+            <small id="favoriteHelp"></small>
           </fieldset>
         </div>
         <div class="fieldRow">
@@ -102,15 +115,27 @@
               <button type="button" id="clearCover" data-i18n="resetPic"></button></div>
             </div><small data-i18n="imagesHelp"></small>
           </fieldset>
-          <fieldset><legend><span data-i18n="frameLabel"></span> <b>PRO</b></legend>
+          <fieldset><legend data-i18n="modeLabel"></legend>
+            <div class="choices" id="modeChoices">
+              <button type="button" data-mode="online" data-i18n="online"></button>
+              <button type="button" data-mode="dnd" data-i18n="dnd"></button>
+              <button type="button" data-mode="invisible" data-i18n="invisible"></button>
+            </div><small id="modeHelp"></small>
+          </fieldset>
+        </div>
+        <fieldset><legend><span data-i18n="frameLabel"></span> <b>PRO</b></legend>
             <div class="choices" id="frameChoices">
               <button type="button" data-frame="none" data-i18n="none"></button>
               <button type="button" data-frame="aurora" data-i18n="aurora"></button>
               <button type="button" data-frame="sunset" data-i18n="sunset"></button>
               <button type="button" data-frame="glacier" data-i18n="glacier"></button>
             </div><small id="frameHelp"></small>
-          </fieldset>
-        </div>
+        </fieldset>
+        <details id="privacyPanel" data-extended>
+          <summary><span data-i18n="privacyLabel"></span><small data-i18n="privacySummary"></small></summary>
+          <div id="privacyControls"></div>
+          <small data-i18n="privacyHelp"></small>
+        </details>
         <div class="editorFooter">
           <span role="status" id="editNotice"></span>
           <button type="button" class="btn ghost" id="cancelProfile" data-i18n="cancel"></button>

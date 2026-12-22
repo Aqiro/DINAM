@@ -5,13 +5,32 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
   if(!form)return null;
   Object.assign(T.ru,{
     editProfile:"Настроить профиль",nickLabel:"Ник в DINAM",nickHelp:"До 28 символов. Оставьте пустым для исходного имени.",
+    usernameLabel:"Уникальный @username",usernameHelp:"3–24 символа: латинские буквы, цифры и _. Начните с буквы. Регистр не важен.",
+    username:"Это имя недоступно. Проверьте формат или выберите другое.",username_taken:"Это имя уже занято.",
+    usernameFree:"Имя свободно. Сохраните профиль, чтобы занять его.",usernameCheck:"Проверяем имя…",
+    usernameRelease:"После сохранения старое имя сможет занять другой человек.",
+    usernameOffline:"Сейчас не удалось проверить имя. Попробуем при сохранении.",
+    aboutLabel:"О себе",aboutHelp:"До 160 символов, максимум 4 строки.",about:"Сократите описание до 160 символов и 4 строк. Уберите управляющие знаки.",
+    favoriteLabel:"Любимый бейдж",noBadges:"Здесь появятся бейджи, полученные в DINAM для Windows. Запустите приложение и обновите страницу.",
+    favoriteHelp:"Выберите один из полученных бейджей для показа рядом с ником.",badge_locked:"Бейдж пока недоступен на этом аккаунте.",
+    badgeNames:{founder:"Основатель",pioneer:"Первопроходец",beta:"Бета-тестер",supporter:"Поддержал DINAM",bronze:"Бронзовый кристалл",
+      silver:"Серебряный кристалл",gold:"Золотой кристалл",diamond:"Алмазный кристалл",ny2027:"Новый год 2027"},
+    privacyLabel:"Приватность и поиск",privacySummary:"Выберите, что видят друзья и как вас можно найти.",
+    privacyHelp:"Выключенные разделы видны только вам. Ник и @username также могут быть видны в заявках. Код друга работает всегда. «Невидимка» скрывает всю активность.",
+    privacy:"Проверьте настройки приватности.",privateStatus:"Вы скрыли статус. Друзья не видят вашу активность и время последнего входа.",
+    privacyGroups:{identity:"Профиль",style:"Оформление",activity:"Активность",search:"Поиск и Discord"},
+    visibility:{name:"Ник",username:"@username",about:"О себе",joined:"Дата регистрации",portrait:"Аватар",cover:"Баннер",frame:"Рамка аватара",
+      favorite:"Любимый бейдж",badges:"Коллекция бейджей",pet:"Питомец",accent:"Цвет карточки",days:"Дни с DINAM",
+      presence:"Статус в сети",lastSeen:"Последний вход",music:"Музыка",game:"Игра",
+      discoverable:"Поиск по @username DINAM",discord:"Ник и аватар Discord",discordSearch:"Поиск по нику Discord"},
+    searchHelp:"Для поиска нужен видимый @username. Для поиска по Discord привяжите аккаунт и разрешите показ ника Discord.",
     modeLabel:"Статус",online:"В сети",dnd:"Не беспокоить",invisible:"Невидимка",
     onlineHelp:"Друзья видят вас в сети, когда DINAM запущен.",dndHelp:"Без уведомлений от друзей. Они видят ваш статус.",
     invisibleHelp:"Друзья не видят вашу активность и время последнего входа.",
     imagesLabel:"Изображения",pickPortrait:"Аватар",pickCover:"Баннер",resetPic:"Сбросить",
-    imagesHelp:"JPG или PNG до 12 МБ. Обрезка по центру, баннер 4:1. Видно друзьям.",
+    imagesHelp:"JPG или PNG до 12 МБ. Обрезка по центру, баннер 4:1.",
     frameLabel:"Рамка аватара",none:"Нет",aurora:"Сияние",sunset:"Закат",glacier:"Лёд",
-    frameHelp:"Анимацию видят и ваши друзья.",previewFrame:"Можно примерить любую рамку. Для сохранения нужен Pro на аккаунте.",
+    frameHelp:"Выбранная рамка появится вокруг аватара.",previewFrame:"Можно примерить любую рамку. Для сохранения нужен Pro на аккаунте.",
     saveProfile:"Сохранить",savingProfile:"Сохраняем…",savedProfile:"Профиль обновлён",image:"Выберите JPG или PNG до 12 МБ и 32 Мп.",
     nickname:"Начните с буквы или цифры. До 28 символов: буквы, цифры, пробел, точка, дефис, апостроф и _. ",
     profile_changed:"Профиль изменён на другом устройстве. Отмените правки и откройте редактор заново.",
@@ -20,13 +39,32 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
   });
   Object.assign(T.en,{
     editProfile:"Edit profile",nickLabel:"DINAM display name",nickHelp:"Up to 28 characters. Leave blank to restore the original name.",
+    usernameLabel:"Unique @username",usernameHelp:"3–24 characters. Start with a letter. Use A–Z, numbers or _. Case-insensitive.",
+    username:"This username is unavailable. Check the format or try another name.",username_taken:"This username is already taken.",
+    usernameFree:"Available. Save your profile to claim it.",usernameCheck:"Checking availability…",
+    usernameRelease:"Once saved, your previous username will be available to others.",
+    usernameOffline:"Could not check availability. We’ll try again when you save.",
+    aboutLabel:"About me",aboutHelp:"Up to 160 characters and 4 lines.",about:"Use up to 160 characters and 4 lines, with no control characters.",
+    favoriteLabel:"Favorite badge",noBadges:"Badges earned in DINAM for Windows will appear here. Start the app, then refresh this page.",
+    favoriteHelp:"Choose one of your earned badges to show next to your name.",badge_locked:"This badge is not available on your account yet.",
+    badgeNames:{founder:"Founder",pioneer:"Pioneer",beta:"Beta tester",supporter:"Supporter",bronze:"Bronze crystal",
+      silver:"Silver crystal",gold:"Gold crystal",diamond:"Diamond crystal",ny2027:"New Year 2027"},
+    privacyLabel:"Privacy and search",privacySummary:"Choose what friends see and how people can find you.",
+    privacyHelp:"Only you can see hidden sections. Your display name and @username may also appear in requests. Your friend code always works. Invisible hides all activity.",
+    privacy:"Check your privacy settings.",privateStatus:"Your status is private. Your friends can’t see activity or last seen.",
+    privacyGroups:{identity:"Profile",style:"Appearance",activity:"Activity",search:"Search and Discord"},
+    visibility:{name:"Display name",username:"@username",about:"About me",joined:"Date joined",portrait:"Avatar",cover:"Banner",frame:"Avatar frame",
+      favorite:"Favorite badge",badges:"Badge collection",pet:"Pet",accent:"Card color",days:"Days with DINAM",
+      presence:"Online status",lastSeen:"Last seen",music:"Music",game:"Game",
+      discoverable:"Find me by DINAM @username",discord:"Discord name and avatar",discordSearch:"Find me by Discord username"},
+    searchHelp:"To enable search, show your @username. For Discord search, link Discord and make your Discord name visible.",
     modeLabel:"Status",online:"Online",dnd:"Do not disturb",invisible:"Invisible",
     onlineHelp:"Friends see you online when DINAM is running.",dndHelp:"Mute alerts from friends. They can see your status.",
     invisibleHelp:"Hide activity and last seen from friends.",
     imagesLabel:"Images",pickPortrait:"Avatar",pickCover:"Banner",resetPic:"Reset",
-    imagesHelp:"JPG or PNG up to 12 MB. Center crop, 4:1 banner. Visible to friends.",
+    imagesHelp:"JPG or PNG up to 12 MB. Center crop, 4:1 banner.",
     frameLabel:"Avatar frame",none:"None",aurora:"Aurora",sunset:"Sunset",glacier:"Ice",
-    frameHelp:"Friends can see your animated frame.",previewFrame:"Preview any frame. Saving a frame requires Pro on your account.",
+    frameHelp:"Your selected frame will appear around your avatar.",previewFrame:"Preview any frame. Saving a frame requires Pro on your account.",
     saveProfile:"Save changes",savingProfile:"Saving…",savedProfile:"Profile updated",image:"Choose a JPG or PNG up to 12 MB and 32 MP.",
     nickname:"Start with a letter or number. Use up to 28 letters, numbers, spaces, periods, hyphens, apostrophes or underscores.",
     profile_changed:"Your profile changed on another device. Cancel and reopen the editor to reload it.",
@@ -35,14 +73,120 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
   });
   const text=key=>T[language()][key];
   let draft=null,pending=false,stale=false;
+  const badgeIds=Object.keys(T.en.badgeNames);
+  const groups={
+    identity:["name","username","about","joined","favorite","badges"],
+    style:["portrait","cover","frame","pet","accent","days"],
+    activity:["presence","lastSeen","music","game"],
+    search:["discoverable","discord","discordSearch"]
+  };
+  const switches=new Map();
+  for(const [key,fields] of Object.entries(groups)){
+    const group=document.createElement("fieldset"),title=document.createElement("legend");
+    title.dataset.group=key;
+    group.append(title);
+    for(const field of fields){
+      const item=document.createElement("label"),label=document.createElement("span"),input=document.createElement("input");
+      input.type="checkbox";input.id="share-"+field;input.setAttribute("role","switch");
+      input.onchange=()=>{
+        if(!draft?.privacy)return;
+        draft.privacy[field]=input.checked;
+        if(!draft.privacy.username)draft.privacy.discoverable=false;
+        if(!draft.privacy.discord)draft.privacy.discordSearch=false;
+        render();
+      };
+      item.append(label,input);group.append(item);
+      switches.set(field,{input,label});
+    }
+    if(key==="search"){
+      const help=document.createElement("small");
+      help.dataset.i18n="searchHelp";group.append(help);
+    }
+    $("privacyControls").append(group);
+  }
+  function renderPrivacy(){
+    const rules=draft.privacy;
+    const linked=current().user.provider==="discord";
+    for(const title of $("privacyControls").querySelectorAll("legend"))title.textContent=text("privacyGroups")[title.dataset.group];
+    for(const [key,{input,label}] of switches){
+      label.textContent=text("visibility")[key];
+      input.checked=!!rules[key];
+      input.disabled=(key==="discoverable"&&(!rules.username||!validUsername()))||
+        (key==="discord"&&!linked)||(key==="discordSearch"&&(!linked||!rules.discord))||
+        (["lastSeen","music","game"].includes(key)&&(!rules.presence||draft.mode==="invisible"));
+    }
+  }
+  function setBadge(icon,id){
+    icon.hidden=!badgeIds.includes(id);
+    if(icon.hidden){
+      icon.removeAttribute("title");icon.removeAttribute("aria-label");icon.removeAttribute("style");
+      return;
+    }
+    icon.style.backgroundPositionX=(100*badgeIds.indexOf(id)/(badgeIds.length-1))+"%";
+    icon.title=text("badgeNames")[id];
+    icon.setAttribute("aria-label",icon.title);
+  }
+  function buildBadges(earned){
+    const choices=$("badgeChoices");
+    choices.replaceChildren();
+    for(const id of ["",...badgeIds.filter(id=>earned.includes(id))]){
+      const button=document.createElement("button");
+      button.type="button";button.dataset.badge=id;
+      if(id){
+        const icon=document.createElement("span");
+        icon.className="badgeIcon";icon.setAttribute("aria-hidden","true");
+        setBadge(icon,id);button.append(icon);
+      }
+      button.append(document.createElement("span"));
+      button.onclick=()=>{draft.favorite=id||null;render()};
+      choices.append(button);
+    }
+  }
+  const rawName=()=>$("username").value.trim();
+  const validUsername=()=>/^@?[a-zA-Z][a-zA-Z0-9_]{2,23}$/.test(rawName());
+  const username=()=>rawName().replace(/^@/,"").toLowerCase();
+  const about=()=>$("about").value.normalize("NFC").trim();
+  let checkTimer,checkVersion=0,usernameState="";
+  function stopChecking(){
+    clearTimeout(checkTimer);++checkVersion;
+    usernameState="";$("usernameState").textContent="";
+  }
+  function checkUsername(){
+    stopChecking();
+    const version=checkVersion,old=current().user.profile.username;
+    if(!rawName()){
+      draft.privacy.discoverable=false;
+      if(old)usernameState="usernameRelease";
+    }else if(!validUsername())usernameState="username";
+    else if(old!==username()){
+      usernameState="usernameCheck";
+      checkTimer=setTimeout(async()=>{
+        try{
+          const result=await api("/me/username",{username:rawName()});
+          if(version!==checkVersion)return;
+          usernameState=result.available?"usernameFree":"username_taken";
+        }catch(e){
+          if(version!==checkVersion)return;
+          if(e.message==="auth"){resetSession();$("notice").textContent=text("auth");return}
+          usernameState=e.message==="username"?"username":"usernameOffline";
+        }
+        render();
+      },450);
+    }
+    render();
+  }
   const media=new Map();
   function clear(){
+    stopChecking();
     draft=null;stale=false;pending=false;form.reset();form.hidden=true;
     for(const record of media.values())if(record.url)URL.revokeObjectURL(record.url);
     media.clear();
     for(const id of ["coverImage","avatar"]){$(id).hidden=true;$(id).removeAttribute("src")}
     $("editNotice").textContent="";
     $("myMode").textContent="";
+    $("displayUsername").textContent=$("aboutPreview").textContent="";
+    $("badgeChoices").replaceChildren();setBadge($("displayFavorite"),null);
+    $("privacyPanel").open=false;
     $("portraitRing").dataset.frame="none";
     $("logout").hidden=false;
     form.inert=false;
@@ -80,9 +224,16 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
   function render(){
     const user=current()?.user;
     if(!user)return;
+    if([T.ru.savedProfile,T.en.savedProfile].includes($("notice").textContent))$("notice").textContent=text("savedProfile");
     const p=draft||user.profile;
     const name=draft?$("nickname").value.trim()||user.profile.originalName:user.name;
     $("displayName").textContent=name;
+    const handle=draft&&p.privacy?username():p?.username;
+    $("displayUsername").textContent=handle?"@"+handle:"";
+    $("displayUsername").hidden=!handle;
+    $("aboutPreview").textContent=(draft&&p.privacy?about():p?.about)||"";
+    $("aboutPreview").hidden=!$("aboutPreview").textContent;
+    setBadge($("displayFavorite"),p?.favorite);
     $("initial").textContent=Array.from(name)[0]?.toUpperCase()||"D";
     $("editProfile").hidden=!p||!!draft;
     $("logout").hidden=!!draft;
@@ -94,12 +245,37 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
     if(!draft)return;
     for(const b of form.querySelectorAll("button[data-mode],button[data-frame]"))
       b.setAttribute("aria-pressed",String(b.dataset.mode===p.mode||b.dataset.frame===p.frame));
-    $("modeHelp").textContent=text(p.mode+"Help");
+    $("modeHelp").textContent=p.privacy?.presence===false&&p.mode!=="invisible"?text("privateStatus"):text(p.mode+"Help");
     $("frameHelp").textContent=text(user.pro?.active?"frameHelp":"previewFrame");
+    if(!p.privacy)return;
+    const n=Array.from(about()).length,excess=n>160||about().split("\n").length>4;
+    $("aboutCount").textContent=`${n} / 160`;
+    $("about").setAttribute("aria-invalid",String(excess));
+    $("aboutCount").classList.toggle("problem",excess);
+    $("usernameState").textContent=text(usernameState)||"";
+    const invalid=["username","username_taken"].includes(usernameState);
+    $("usernameState").classList.toggle("problem",invalid);
+    $("username").setAttribute("aria-invalid",String(invalid));
+    for(const b of $("badgeChoices").children){
+      const id=b.dataset.badge;
+      if(id)setBadge(b.firstChild,id);
+      b.lastChild.textContent=id?text("badgeNames")[id]:text("none");
+      b.setAttribute("aria-pressed",String(id===(p.favorite||"")));
+    }
+    $("favoriteHelp").textContent=text($("badgeChoices").children.length>1?"favoriteHelp":"noBadges");
+    renderPrivacy();
   }
   $("editProfile").onclick=()=>{
     const p=current().user.profile;
     draft={revision:p.revision,frame:p.frame,mode:p.mode};
+    for(const el of form.querySelectorAll("[data-extended]"))el.hidden=!p.privacy;
+    $("privacyPanel").open=false;
+    if(p.privacy){
+      draft.privacy={...p.privacy};draft.favorite=p.favorite||null;
+      $("username").value=p.username||"";
+      $("about").value=p.about||"";
+      buildBadges(p.badges||[]);
+    }
     $("nickname").placeholder=p.originalName;
     $("nickname").value=p.nickname;
     $("editNotice").textContent=$("notice").textContent="";
@@ -108,11 +284,14 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
   };
   $("cancelProfile").onclick=async()=>{
     const wasStale=stale;
-    draft=null;stale=false;form.hidden=true;render();
+    stopChecking();
+    draft=null;stale=false;form.reset();form.hidden=true;render();
     if(wasStale)try{const info=await api("/me");if(!draft&&current()?.user.id===info.user.id)apply(info)}catch{}
     $("editProfile").focus({preventScroll:true});
   };
   $("nickname").oninput=render;
+  $("username").oninput=checkUsername;
+  $("about").oninput=render;
   for(const b of form.querySelectorAll("button[data-mode],button[data-frame]"))b.onclick=()=>{
     if(b.dataset.mode)draft.mode=b.dataset.mode;
     else draft.frame=b.dataset.frame;
@@ -156,15 +335,23 @@ window.createProfileEditor = ({T,api,language,current,apply,resetSession})=>{
     $("editNotice").textContent=text("savingProfile");
     try{
       if(draft.frame!=="none"&&!current().user.pro?.active)throw Error("pro_required");
+      if(draft.privacy){
+        if(rawName()&&!validUsername())throw Error("username");
+        if($("about").getAttribute("aria-invalid")==="true")throw Error("about");
+        draft.username=rawName();draft.about=about();
+      }
       const next=await api("/me/profile",{...draft,nickname:$("nickname").value});
       if(target!==draft)return;
-      draft=null;form.hidden=true;
+      stopChecking();
+      draft=null;form.reset();form.hidden=true;
       apply(next);
       $("notice").textContent=text("savedProfile");
       $("identity").scrollIntoView({block:"center"});
     }catch(error){
+      if(target!==draft)return;
       if(error.message==="auth"){resetSession();$("notice").textContent=text("auth");return}
-      if(error.message==="profile_changed")stale=true;
+      if(["profile_changed","badge_locked"].includes(error.message))stale=true;
+      if(["username_taken","username"].includes(error.message)){stopChecking();usernameState=error.message;render()}
       $("editNotice").textContent=text(error.message)||text("saveFailed");
     }finally{pending=form.inert=false}
   };
