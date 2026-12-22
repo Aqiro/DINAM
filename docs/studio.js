@@ -67,7 +67,7 @@ Object.assign(T.ru,{
   appTitle:"Вход в DINAM для Windows",appAllow:"Войти в приложение",appHint:"Подтверждайте вход, только если открыли эту страницу из DINAM на этом компьютере.",
   appExpired:"Запрос устарел. Начните вход заново из приложения.",managePlan:"Управлять подпиской",resume:"Продолжить покупку",
   purchaseHint:"Покупка Pro будет привязана к этому профилю.",addFirst:"Для покупки Pro добавьте и подтвердите почту.",
-  missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
+  missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",trialPlan:"Пробный Pro",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
   mailHint:"Для регистрации подтвердите почту кодом из письма. Discord можно привязать позже в профиле.",
   email_required:"Этот Discord не привязан к DINAM. Войдите по почте или создайте аккаунт, затем выберите «Привязать Discord».",
   continue:"Получить код",code:"Код из письма · действует 10 минут",back:"Изменить почту",logout:"Выйти",
@@ -85,7 +85,7 @@ Object.assign(T.en,{
   appTitle:"Sign in to DINAM for Windows",appAllow:"Sign in to the app",appHint:"Only approve if you opened this page from DINAM on this computer.",
   appExpired:"Request expired. Start sign-in again from the app.",managePlan:"Manage subscription",resume:"Continue to checkout",
   purchaseHint:"Pro will be linked to this profile.",addFirst:"Add and verify an email address to buy Pro.",
-  missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
+  missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",trialPlan:"Pro trial",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
   mailHint:"Confirm your email with the code we send to create an account. You can link Discord later in your profile.",
   email_required:"This Discord is not linked to DINAM. Sign in or register by email, then choose “Link Discord” in your profile.",
   continue:"Send code",code:"Email code · valid for 10 minutes",back:"Change email",logout:"Sign out",
@@ -99,6 +99,7 @@ Object.assign(T.en,{
 });
 
 let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
+let live=null,liveTimer=0,liveFailures=0; // real-time channel, see liveStart()
 const editor=window.createProfileEditor?.({T,api,language:()=>lang,current:()=>profile,
   apply:value=>{profile=value;render()},resetSession});
 const notice=byId("notice");
@@ -174,6 +175,7 @@ async function api(path,body){
   return data;
 }
 function resetSession(){
+  liveStop();
   editor?.clear();
   sessionStorage.removeItem(sessionKey);
   token=profile=challenge=null;
@@ -218,6 +220,7 @@ async function loadProfile(result){
   profile=await readSession();
   if(!profile)throw Error("auth");
   panel("cabinet");
+  liveStart();
 }
 function render(){
   const text=T[lang];
@@ -266,9 +269,9 @@ function render(){
   byId("emailFirst").hidden=!!email;
   byId("linkDiscord").hidden=!email;
   byId("linkDiscord").textContent=linked?text.unlink:text.link;
-  byId("planName").textContent=user.pro?"DINAM Pro":"DINAM Free";
-  const plan=user.pro;
-  byId("planInfo").textContent=plan?[text[plan.plan],plan.expires?text.until+date(plan.expires):""].filter(Boolean).join(" · "):text.free;
+  const plan=user.pro,trial=!plan&&user.trial*1000>Date.now(); // the free trial is started in DINAM for Windows
+  byId("planName").textContent=plan?"DINAM Pro":trial?text.trialPlan:"DINAM Free";
+  byId("planInfo").textContent=plan?[text[plan.plan],plan.expires?text.until+date(plan.expires):""].filter(Boolean).join(" · "):trial?text.until+date(user.trial):text.free;
   byId("plansLink").textContent=user.pro?text.plans:text.upgrade;
 }
 function panel(name){
@@ -353,17 +356,63 @@ window.addEventListener("pageshow",event=>{
     openProfile();
   }
 });
-window.addEventListener("focus",async()=>{
-  if(!profile||busy||editor?.editing||byId("cabinet").hidden)return;
+async function syncFromServer(){
+  if(!profile||busy||byId("cabinet").hidden)return;
   const before=profile;
   try{
     const updated=await readSession();
-    if(profile!==before||busy||editor?.editing)return;
+    if(profile!==before||busy)return;
     if(!updated){resetSession();return}
+    // Never replace the base of an open draft; the editor warns and reloads on Cancel.
+    if(editor?.editing){editor.remoteChanged?.(updated.user.profile?.revision);return}
     profile=updated;
     render();
   }catch{} // A temporary connection failure should not discard the current view.
-});
+}
+window.addEventListener("focus",()=>{if(!editor?.editing)syncFromServer()});
+
+// Real-time sync (Cloudflare Durable Object). The hub only says "changed";
+// this tab re-reads /me with its own session. Falls back to focus refreshes.
+function liveStop(){
+  clearTimeout(liveTimer);
+  const socket=live;live=null;
+  if(socket){clearInterval(socket.ping);socket.onclose=null;socket.close(1000)}
+}
+function liveRetry(delay){
+  liveStop();
+  if(!token||!profile)return;
+  liveFailures++;
+  liveTimer=setTimeout(liveStart,delay??Math.min(300000,1000*2**Math.min(liveFailures,9))*(0.75+Math.random()/2));
+}
+async function liveStart(){
+  if(live||!token||!profile||typeof WebSocket!=="function")return;
+  clearTimeout(liveTimer);
+  const owner=token;
+  let ticket;
+  try{({ticket}=await api("/me/live",{}))}
+  // "unavailable": a server without the live channel; focus refreshes still work.
+  catch(e){if(owner===token&&e.message!=="auth")liveRetry(["unavailable","not found"].includes(e.message)?600000:undefined);return}
+  if(owner!==token||live||!profile)return;
+  const socket=new WebSocket(apiRoot.replace(/^http/,"ws")+"/live?ticket="+ticket);
+  let seen=Date.now();
+  live=socket;
+  socket.onopen=()=>{
+    liveFailures=0;
+    // Background tabs throttle timers, so allow a generous silence before reconnecting.
+    socket.ping=setInterval(()=>{if(Date.now()-seen>150000)socket.close();else socket.send("ping")},30000);
+  };
+  socket.onmessage=event=>{
+    seen=Date.now();
+    if(event.data==="pong")return;
+    let type;try{type=JSON.parse(event.data).type}catch{return}
+    if(type==="signed_out"){liveStop();syncFromServer();return}
+    if(type==="replaced"){liveRetry(600000);return}
+    if(type==="hello"||type==="account")syncFromServer();
+  };
+  socket.onclose=()=>{clearInterval(socket.ping);if(live===socket){live=null;liveRetry()}};
+}
+// Let the page enter the back/forward cache; pageshow reconnects through openProfile.
+window.addEventListener("pagehide",liveStop);
 openProfile();
 }
 

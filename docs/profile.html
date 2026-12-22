@@ -12,10 +12,10 @@
 <link rel="icon" href="logo128.png">
 <link rel="stylesheet" href="legal.css">
 <link rel="stylesheet" href="studio.css?v=desktop3">
-<link rel="stylesheet" href="personalize.css?v=151b">
+<link rel="stylesheet" href="personalize.css?v=152b">
 <script src="legal.js"></script>
-<script defer src="personalize.js?v=151b"></script>
-<script defer src="studio.js?v=151a"></script>
+<script defer src="personalize.js?v=152b"></script>
+<script defer src="studio.js?v=152b"></script>
 </head>
 <body class="proPage profilePage">
 <header>
@@ -72,16 +72,15 @@
       <div class="identityRow">
         <div class="ring" id="portraitRing"><div class="portrait"><span id="initial"></span><img id="avatar" alt="" hidden></div></div>
         <div class="person">
-          <div class="profileHeading"><h2 id="displayName" dir="auto"></h2><span id="displayFavorite" class="badgeIcon" role="img" hidden></span></div>
-          <div id="displayUsername" hidden></div>
-          <p><span id="myMode"></span><span id="memberSince"></span></p>
+          <div class="profileHeading"><h2 id="displayName" dir="auto"></h2><button type="button" id="displayFavorite" class="badgeIcon" hidden></button><div id="displayBadges" hidden></div></div>
+          <p class="facts"><span id="displayUsername" hidden></span><span id="myMode"></span><span id="memberSince"></span></p>
+          <p id="aboutPreview" dir="auto" hidden></p>
         </div>
         <div class="profileActions">
           <button id="editProfile" data-i18n="editProfile" class="btn ghost" hidden></button>
           <button id="logout" data-i18n="logout" class="btn ghost"></button>
         </div>
       </div>
-      <p id="aboutPreview" dir="auto" hidden></p>
       <form id="personalize" hidden>
         <div class="fieldRow">
           <label><span data-i18n="nickLabel"></span>
@@ -123,7 +122,7 @@
             </div><small id="modeHelp"></small>
           </fieldset>
         </div>
-        <fieldset><legend><span data-i18n="frameLabel"></span> <b>PRO</b></legend>
+        <fieldset><legend><span data-i18n="frameLabel"></span><img class="proMark" src="pro-badge.png?v=1" width="36" height="18" alt="Pro" title="DINAM Pro"></legend>
             <div class="choices" id="frameChoices">
               <button type="button" data-frame="none" data-i18n="none"></button>
               <button type="button" data-frame="aurora" data-i18n="aurora"></button>
