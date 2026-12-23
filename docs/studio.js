@@ -43,11 +43,6 @@ function updateAccountNav(){
   byId("account").textContent=active?(ru?"Профиль":"Profile"):(ru?"Войти":"Sign in");
   byId("account").classList.toggle("signed",active);
 }
-function refreshStudio(){
-  updateAccountNav();
-  for(const button of dots.children)button.textContent=T[lang].modes[button.dataset.state];
-  requestAnimationFrame(drawWaves);
-}
 if(!byId("profile")&&(location.hash==="#account"||location.hash.startsWith("#discord="))){
   location.replace("profile.html"+(location.hash==="#account"?"":location.hash));
 }
@@ -419,52 +414,6 @@ openProfile();
 if(document.querySelector(".proPage")){
   new ResizeObserver(drawWaves).observe(document.querySelector(".stage"));
   if(byId("profile"))document.addEventListener("DOMContentLoaded",initProfile);
-}else{
-Object.assign(T.ru,{
-  lead:"Музыка, уведомления и быстрые действия в одном острове у верхнего края экрана.",
-  modes:["Время","Мини-плеер","Текст песни","Уведомления","Громкость","Часы","Помодоро","Музыка"]
-});
-Object.assign(T.en,{
-  lead:"Music, notifications and quick controls in one interactive island at the top of your screen.",
-  h1b:"for Windows",trial:"Try DINAM Pro free for 7 days",login:"Sign in",
-  modes:["Time","Mini player","Lyrics","Notifications","Volume","Clock","Pomodoro","Music"]
-});
-
-// Silent player preview.
-const tracks=[["Afterglow","Neon Coast"],["Indigo","Luna Vale"],["First Light","North Pier"]];
-let songIndex=0, playing=true;
-const seek=byId("seek");
-function progress(){
-  const t=Number(seek.value);
-  byId("elapsed").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-  seek.style.setProperty("--progress",100*t/seek.max+"%");
-}
-function skip(delta){
-  songIndex=(songIndex+delta+tracks.length)%tracks.length;
-  [byId("song").textContent,byId("artist").textContent]=tracks[songIndex];
-  document.querySelector(".art").style.filter=`hue-rotate(${songIndex*105}deg)`;
-  seek.value=0;
-  progress();
-}
-byId("next").onclick=()=>skip(1);
-byId("prev").onclick=()=>skip(-1);
-byId("play").onclick=()=>{
-  playing=!playing;
-  document.querySelector(".player").classList.toggle("paused",!playing);
-  byId("play").querySelector("path").setAttribute("d",playing?"M5 4h5v16H5zm9 0h5v16h-5z":"M6 3v18l15-9Z");
-};
-seek.oninput=progress;
-setInterval(()=>{
-  if(!playing||idx!==7||document.hidden)return;
-  if(seek.value===seek.max)skip(1);
-  else seek.stepUp();
-  progress();
-},1000);
-
-new ResizeObserver(drawWaves).observe(document.querySelector(".hero"));
-progress();
-applyLang(lang==="en"?"en":"ru");
-go(7);
 }
 
 // Two fans of fine, luminous curves, rasterised only when the layout changes.
@@ -472,7 +421,6 @@ function drawWaves(){
   const canvas=document.getElementById("waves"), stage=document.querySelector(".stage");
   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
   canvas.style.top=stage.offsetTop+(stage.clientHeight-h)/2+"px";
-  if(!document.querySelector(".proPage"))stage.style.transform=`scale(${Math.min(1,stage.clientWidth/425)})`;
   canvas.width=w*d;canvas.height=h*d;
   const c=canvas.getContext("2d");
   c.scale(d*w/1440,d*h/600);

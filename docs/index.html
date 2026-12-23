@@ -4,408 +4,260 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DINAM — живой остров для Windows</title>
-<meta name="description" content="DINAM — живой остров вверху экрана Windows: музыка, текст песни, уведомления, громкость, загрузки, таймеры, погода, анимированные обои, док и карманы. Бесплатно.">
+<meta name="description" content="DINAM — живой остров вверху экрана Windows: музыка, сообщения, громкость, загрузки и таймеры. А ещё живые обои, док, питомцы и редактор фото. Бесплатно, для Windows 10 и 11.">
 <meta property="og:title" content="DINAM — живой остров для Windows">
-<meta property="og:description" content="Музыка, текст песни, уведомления, громкость, таймеры и погода — в плавном острове вверху экрана. Бесплатно.">
+<meta property="og:description" content="Музыка, сообщения, громкость, загрузки и таймеры в одном острове вверху экрана. Бесплатно.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0b10">
+<meta property="og:url" content="https://dinamapp.com/">
+<meta property="og:image" content="https://dinamapp.com/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070d">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
-<style>
-:root {
-  --bg: #0b0b10;
-  --panel: rgba(255,255,255,0.04);
-  --panel-border: rgba(255,255,255,0.08);
-  --text: #f4f4f7;
-  --muted: #a3a3b2;
-  --faint: #6c6c7c;
-  --accent: #4cc2ff;
-  --green: #4ade80;
-  --pink: #f0457a;
-  --radius: 20px;
+<style>/* Главная страница. build.ps1 вставляет этот файл в index.html. Остальные страницы живут на studio.css и legal.css. */
+:root{
+  --bg:#06070d;--text:#f4f4f7;--muted:#b2b3c4;--faint:#9294a9;--line:#ffffff17;--tile:#10111b;
+  --sans:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-a { color: inherit; text-decoration: none; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-/* Фон: мягкие цветные пятна, как на скриншотах магазина */
-.glow-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.glow-bg span { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
-.glow-bg .a { width: 620px; height: 620px; left: -180px; top: 420px; background: #3b1d7a; }
-.glow-bg .b { width: 560px; height: 560px; right: -160px; top: 40px; background: #0f3a63; }
-.glow-bg .c { width: 420px; height: 420px; left: 40%; top: 1300px; background: #46133a; opacity: .35; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:radial-gradient(ellipse 60% 640px at 50% 180px,#15133366,transparent),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #a9bcff;outline-offset:3px}
+.wrap{max-width:1168px;margin:0 auto;padding:0 24px}
 
 /* ---------- Шапка ---------- */
-header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  background: rgba(11,11,16,0.6); border-bottom: 1px solid rgba(255,255,255,0.05); }
-.nav { display: flex; align-items: center; height: 64px; gap: 28px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .3px; }
-.brand img { width: 30px; height: 30px; }
-.nav .links { display: flex; gap: 24px; margin-left: auto; color: var(--muted); font-size: 14.5px; }
-.nav .links a:hover { color: var(--text); }
-.lang { display: flex; border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px; }
-.lang button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
-  padding: 4px 10px; border-radius: 999px; cursor: pointer; }
-.lang button.on { background: rgba(255,255,255,0.12); color: var(--text); }
-
-/* ---------- Первый экран ---------- */
-.hero { padding: 72px 0 40px; text-align: center; }
-.stage { height: 300px; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; margin-bottom: 26px; }
-h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; font-weight: 800; letter-spacing: -1.5px; }
-h1 .grad { background: linear-gradient(90deg, #8be0ff, #b69cff 55%, #ff8fb4); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { max-width: 640px; margin: 20px auto 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
-.cta { display: flex; justify-content: center; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-weight: 650; font-size: 16px;
-  transition: transform .15s ease, background .2s ease, box-shadow .2s ease; }
-.btn:active { transform: scale(.97); }
-.btn.primary { background: #fff; color: #0b0b10; box-shadow: 0 8px 30px rgba(76,194,255,.25); }
-.btn.primary:hover { box-shadow: 0 10px 40px rgba(76,194,255,.4); }
-.btn.ghost { background: var(--panel); border: 1px solid var(--panel-border); color: var(--text); }
-.btn.ghost:hover { background: rgba(255,255,255,.08); }
-.btn.soon { opacity: .55; cursor: default; }
-.btn svg { width: 18px; height: 18px; }
-.meta { margin-top: 14px; color: var(--faint); font-size: 13.5px; }
-
-/* ---------- Остров (демо) ---------- */
-.island { position: relative; background: #000; color: #fff; border-radius: 18px; overflow: hidden;
-  box-shadow: 0 0 0 rgba(0,0,0,0); will-change: width, height; cursor: default; }
-.island .view { position: absolute; inset: 0; opacity: 0; transition: opacity .26s ease, filter .26s ease, transform .3s ease;
-  filter: blur(6px); transform: scale(.96); pointer-events: none; }
-.island .view.on { opacity: 1; filter: blur(0); transform: scale(1); pointer-events: auto; }
-.row { display: flex; align-items: center; height: 100%; padding: 0 14px; gap: 10px; white-space: nowrap; }
-.clock-c { justify-content: center; font-weight: 650; font-size: 15px; font-variant-numeric: tabular-nums; gap: 14px; }
-.clock-c .dim { font-weight: 400; color: rgba(255,255,255,.7); }
-.cover { width: 26px; height: 26px; border-radius: 7px; flex: none;
-  background: radial-gradient(circle at 55% 40%, #ffd27a 0 12%, transparent 34%), linear-gradient(160deg, #ff5fa2, #7b3ff2 60%, #2b1b6b); }
-.cover.lg { width: 74px; height: 74px; border-radius: 14px; }
-.title { font-weight: 650; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: left; }
-.eq { display: flex; gap: 2.5px; align-items: center; height: 16px; }
-.eq i { display: block; width: 3.5px; border-radius: 2px; background: var(--green); animation: eq 0.9s ease-in-out infinite alternate; }
-.eq i:nth-child(1) { height: 6px; animation-duration: .42s; }
-.eq i:nth-child(2) { height: 13px; animation-duration: .36s; animation-delay: -.2s; }
-.eq i:nth-child(3) { height: 8px; animation-duration: .48s; animation-delay: -.1s; }
-@keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
-.exp { padding: 16px; display: grid; grid-template-columns: 74px 1fr; gap: 6px 14px; text-align: left; }
-.exp .t { font-weight: 650; font-size: 15px; }
-.exp .a { color: #a9a9b5; font-size: 13px; }
-.exp .ctl { display: flex; gap: 18px; align-items: center; margin-top: 10px; }
-.exp .ctl svg { width: 18px; height: 18px; fill: #fff; }
-.badge { margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--green); background: rgba(74,222,128,.14); padding: 3px 9px; border-radius: 9px; }
-.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 10.5px; color: #9a9aa6; font-variant-numeric: tabular-nums; margin-top: 6px; }
-.bar .track { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
-.bar .fill { height: 100%; width: 38%; background: #fff; border-radius: 2px; }
-.lyr { grid-column: 1 / -1; margin-top: 8px; border-radius: 13px; padding: 10px 14px; background: #5a1d36; height: 92px; overflow: hidden; position: relative; }
-.lyr small { font-size: 10.5px; font-weight: 700; opacity: .9; }
-.lyr .win { height: 64px; overflow: hidden; margin-top: 3px; }
-.lyr .lines { font-weight: 700; font-size: 15px; line-height: 21px; transition: transform .42s cubic-bezier(.4,0,.2,1); }
-.lyr .lines div { opacity: .45; transition: opacity .42s; }
-.lyr .lines div.cur { opacity: 1; }
-.lyr::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(transparent, #5a1d36); }
-.notif { padding: 0 16px; gap: 12px; }
-.notif .ic { width: 44px; height: 44px; border-radius: 11px; background: #12303d; display: grid; place-items: center; flex: none; }
-.notif .ic svg { width: 22px; height: 22px; }
-.notif .tx { flex: 1; text-align: left; line-height: 1.3; overflow: hidden; }
-.notif .tx small { color: #a3a3b2; font-size: 11.5px; display: block; }
-.notif .tx b { font-size: 14px; display: block; }
-.notif .tx span { font-size: 13px; color: #d4d4dc; }
-.notif .when { color: #8d8d99; font-size: 12px; align-self: center; }
-.osd .ic svg { width: 18px; height: 18px; fill: #fff; }
-.osd .track { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.22); overflow: hidden; }
-.osd .fill { height: 100%; background: #fff; border-radius: 3px; width: 40%; transition: width .5s cubic-bezier(.3,1.4,.5,1); }
-.osd .pct { width: 30px; text-align: right; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.timer { justify-content: center; font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; }
-.timer .o { color: #ff9f0a; }
-.quick { display: flex; gap: 12px; justify-content: center; margin-top: 4px; grid-column: 1 / -1; }
-.quick span { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; }
-.quick span.on { background: #fff; }
-.quick svg { width: 16px; height: 16px; fill: #fff; }
-.quick span.on svg { fill: #000; }
-
-.dots { display: flex; gap: 8px; justify-content: center; margin-top: -8px; margin-bottom: 18px; }
-.dots button { width: 8px; height: 8px; border-radius: 4px; border: 0; background: rgba(255,255,255,.22); cursor: pointer; transition: width .3s, background .3s; }
-.dots button.on { width: 22px; background: rgba(255,255,255,.75); }
-
-/* ---------- Возможности ---------- */
-section { padding: 70px 0; }
-h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -1px; text-align: center; }
-.sub { text-align: center; color: var(--muted); margin: 12px auto 0; max-width: 620px; font-size: 17px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
-.card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 24px; transition: transform .25s ease, background .25s ease, border-color .25s; }
-.card:hover { transform: translateY(-3px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
-.card .i { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px; }
-.card .i svg { width: 21px; height: 21px; }
-.card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-.card p { color: var(--muted); font-size: 14.5px; }
-.card.new::before { content: attr(data-new); float: right; font-size: 11px; font-weight: 700; color: #0b0b10; background: var(--accent); padding: 2px 8px; border-radius: 8px; }
-
-/* ---------- Детали ---------- */
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 44px; }
-.big { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 30px; }
-.big h3 { font-size: 21px; font-weight: 750; margin-bottom: 14px; }
-.big ul { list-style: none; display: grid; gap: 11px; }
-.big li { display: flex; gap: 12px; color: #cfcfd8; font-size: 15px; }
-.big li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
-  background: rgba(76,194,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234cc2ff' d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z'/%3E%3C/svg%3E") center/12px no-repeat; }
-
-/* ---------- Скачать ---------- */
-.download { text-align: center; }
-.dl-card { margin: 40px auto 0; max-width: 720px; background: linear-gradient(160deg, rgba(76,194,255,.12), rgba(182,156,255,.08)); border: 1px solid rgba(255,255,255,.1); border-radius: 26px; padding: 44px 30px; }
-.dl-card img { width: 84px; height: 84px; }
-.dl-card h3 { font-size: 26px; font-weight: 800; margin: 14px 0 4px; }
-.req { color: var(--muted); font-size: 14px; margin-top: 18px; }
-
-/* ---------- Вопросы ---------- */
-.faq { max-width: 760px; margin: 40px auto 0; display: grid; gap: 10px; }
-details { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 16px; padding: 18px 22px; }
-summary { cursor: pointer; font-weight: 650; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; transition: transform .2s; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { color: var(--muted); margin-top: 12px; font-size: 15px; }
-
-footer { border-top: 1px solid rgba(255,255,255,.06); padding: 30px 0 40px; color: var(--faint); font-size: 14px; }
-footer .wrap { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
-footer a:hover { color: var(--text); }
-footer .sp { margin-left: auto; }
-
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-
-@media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr 1fr; }
-  .split { grid-template-columns: 1fr; }
-  .nav .links { display: none; }
-  .lang { margin-left: auto; }
-}
-@media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 40px; }
-  .stage { height: 270px; transform: scale(.82); transform-origin: top center; margin-bottom: 0; }
-  footer .sp { margin-left: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .eq i { animation: none; }
-}
-</style>
-<style>:root{--bg:#06070d;--muted:#b2b3c4;--faint:#9294a9;--panel:#10111b;--panel-border:#ffffff17}
-.glow-bg{display:none}
-body{background:radial-gradient(ellipse 60% 640px at 50% 180px,#15133366,transparent),var(--bg)}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-header{background:#06070dca}
-.nav{height:74px;max-width:1240px;gap:20px}
-.nav .links{margin:auto;gap:32px;font-weight:500}
-.brand{font-size:21px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:#06070dca;border-bottom:1px solid #ffffff0d}
+.nav{display:flex;align-items:center;height:74px;max-width:1240px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:1px}
 .brand img{width:36px;height:36px}
-.lang{border:0}
-.lang button.on{background:#ffffff10}
-.login,.btn.ghost{background:#ffffff0a;border:1px solid #ffffff26}
-.login{padding:8px 20px;border-radius:12px;font-size:14px;font-weight:600}
-.login:hover,.btn.ghost:hover{background:#ffffff17}
-.hero.wrap{display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate;overflow:hidden;max-width:none;padding:clamp(40px,7vh,92px) 16px 56px}
-.edition{display:flex;align-items:center;gap:10px;border:1px solid #bdaaff38;border-radius:30px;background:#9d8aff0d;color:#d7ccff;font-size:13px;font-weight:500;padding:6px 14px}
-.edition i{width:6px;height:6px;border-radius:50%;background:#b49bff;box-shadow:0 0 10px #aa85ff}
-h1{font-size:clamp(52px,min(7.6vw,10vh),104px);font-weight:700;line-height:1;letter-spacing:-.057em;margin:24px 0 0}
-h1 .grad{background-image:linear-gradient(103deg,#73daff,#869dff 48%,#c497ff 88%)}
-.lead{font-size:clamp(16px,1.5vw,20px);max-width:570px;line-height:1.55;text-wrap:balance;margin-top:22px}
-.cta{margin-top:28px}
-.btn{border-radius:15px;min-height:52px;justify-content:center;transition:.2s}
-.btn.primary{background:linear-gradient(#fff,#e5e7ff);box-shadow:0 0 28px #9389ff30}
-.btn:hover{transform:translateY(-2px)}
-.meta{font-size:13px;letter-spacing:.02em}
-.stage{order:1;width:100%;height:280px;align-items:center;padding:0;margin:14px 0 0;transform:none}
-#waves{position:absolute;z-index:-1;left:0;width:100%;height:600px;pointer-events:none;mask-image:linear-gradient(transparent,#000 33%,#000 65%,transparent 89%)}
-#island{flex:none;background:linear-gradient(125deg,#151421,#050509 55%,#10101b);outline:1px solid #ffffff42;outline-offset:-1px;box-shadow:inset 0 2px 2px #ffffff17,0 25px 52px #000a,0 0 0 6px #ffffff08,0 0 65px #7965ff35!important}
-.player{padding:22px 26px}
-.nowPlaying,.seek,.transport{display:flex;align-items:center;gap:15px;text-align:left}
-.art{width:64px;border-radius:14px}
-.nowPlaying strong{font-size:20px;letter-spacing:-.5px}
-.nowPlaying span{display:block;font-size:14px;color:#aaa9bc}
-.nowPlaying .eq{margin-left:auto;gap:4px;margin-right:5px}
-.nowPlaying .eq i{height:22px;background:#b79aff;width:4px}
-.nowPlaying .eq i:nth-child(2){height:32px;background:#93aaff}
-.nowPlaying .eq i:nth-child(3){height:16px}
-.nowPlaying .eq i:nth-child(4){height:26px;animation-delay:-.55s}
-.nowPlaying .eq i:is(:first-child,:last-child){height:14px;background:#87d9ff}
-.paused .eq i{animation-play-state:paused}
-.seek{margin:14px 0 9px;font:12px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;gap:10px;color:#b9b8c8}
-#seek{appearance:none;flex:1;height:4px;border-radius:8px;background:linear-gradient(90deg,#96cfff,#c7a3ff var(--progress),#ffffff30 var(--progress));cursor:pointer}
-#seek::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:100%;background:white}
-.transport{justify-content:center;gap:22px}
-.transport button{width:40px;height:40px;display:grid;place-items:center;border-radius:100%}
-.transport button:hover{background:#ffffff20}
-.transport svg{width:23px;fill:currentColor}
-#play{background:white;color:#070715;width:43px;height:43px}
-#dots{order:2;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:100%}
-#dots button{font-size:14px;padding:8px 13px;color:#a6a5b7;border-radius:22px;border:1px solid transparent}
-#dots button:hover{color:white}
-#dots button[aria-pressed=true]{background:#a597ff17;border-color:#ae9cff47;color:#e2dbff}
-section.wrap{padding:76px 24px;scroll-margin-top:40px}
-.card{background:linear-gradient(145deg,#171728,#0c0d15);border-radius:24px}
-.card:hover{border-color:#aba4ff66}
-.login{white-space:nowrap}
+.links{display:flex;gap:32px;margin:auto;color:var(--muted);font-size:14.5px;font-weight:500}
+.links a:hover,footer a:hover{color:#fff}
+.lang{display:flex}
+.lang button{color:var(--muted);font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px}
+.lang button.on{background:#ffffff10;color:#fff}
+.login{white-space:nowrap;padding:8px 20px;border-radius:12px;font-size:14px;font-weight:600;background:#ffffff0a;border:1px solid #ffffff26}
+.login:hover{background:#ffffff17}
 .login.signed{border-color:#abaaef66;background:#a69aff16}
 .login.signed:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9fe4ff;box-shadow:0 0 10px #87c5ff;margin:0 9px 2px 0}
-.login.signed:hover{background:#a69aff2b}
+
+/* ---------- Первый экран ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(36px,6vh,72px) 24px 0}
+.edition{display:flex;align-items:center;gap:10px;border:1px solid #bdaaff38;border-radius:30px;background:#9d8aff0d;color:#d7ccff;font-size:13px;font-weight:500;padding:6px 14px}
+.edition:hover{background:#9d8aff1f}
+.edition i{width:6px;height:6px;border-radius:50%;background:#b49bff;box-shadow:0 0 10px #aa85ff}
+h1{font-size:clamp(44px,min(6.6vw,9vh),88px);font-weight:700;line-height:1.02;letter-spacing:-.052em;margin-top:20px}
+.grad{background:linear-gradient(103deg,#73daff,#869dff 48%,#c497ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lead{color:var(--muted);font-size:clamp(16px,1.5vw,19px);max-width:620px;line-height:1.55;text-wrap:balance;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:15px;font-size:16px;font-weight:650;transition:transform .2s,background .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px;flex:none;fill:currentColor}
+.btn.primary{background:linear-gradient(#fff,#e5e7ff);color:#0b0b14;box-shadow:0 0 28px #9389ff30}
+.btn.primary:hover{box-shadow:0 0 40px #9389ff66}
+.btn.ghost{background:#ffffff0a;border:1px solid #ffffff26}
+.btn.ghost:hover{background:#ffffff17}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.meta{color:var(--faint);font-size:13px;letter-spacing:.02em;margin-top:14px;font-variant-numeric:tabular-nums}
+
+/* Вкладки сцен: полоска внизу показывает, сколько сцены прошло */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:38px;max-width:100%}
+.tabs button{position:relative;overflow:hidden;font-size:14px;font-weight:500;white-space:nowrap;padding:8px 14px;color:#a6a5b7;border-radius:22px;border:1px solid transparent;transition:color .2s,background .2s}
+.tabs button:hover{color:#fff}
+.tabs [aria-selected=true]{background:#a597ff17;border-color:#ae9cff47;color:#e9e4ff}
+.tabs [aria-selected=true]:after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8fc4ff,#c7a3ff);transform:scaleX(var(--p,0));transform-origin:0 50%}
+
+/* Рабочий стол */
+.stage{width:100%;max-width:1120px;margin-top:16px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#0b1024;container-type:inline-size;isolation:isolate;
+  box-shadow:0 0 0 1px #ffffff1f,0 0 0 9px #0d0e17,0 0 0 10px #ffffff14,0 50px 120px -20px #4c3fd466}
+.screen .wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.isle{position:absolute;top:0;left:50%;width:57cqw;aspect-ratio:460/320;transform:translateX(-50%)}
+.isle canvas{position:absolute;inset:0;width:100%;height:100%}
+.isle .still{position:absolute;top:0;left:0;width:100%}
+.isle.live .still{visibility:hidden}
+.cursor{position:absolute;left:0;top:0;width:5%;overflow:visible;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 2px 3px #0008)}
+.dockbar{position:absolute;left:50%;bottom:0;width:62cqw;transform:translateX(-50%)}
+.caption{position:absolute;left:6cqw;right:6cqw;bottom:11.5cqw;text-align:center;text-shadow:0 1px 14px #050716a6;transition:opacity .28s}
+.caption.swap{opacity:0}
+.caption b{display:block;font-size:clamp(17px,2.5cqw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.caption span{display:block;font-size:clamp(13px,1.5cqw,17px);color:#e4e6f6;margin-top:3px;text-wrap:balance}
+.pause{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0b0d1a99;border:1px solid #ffffff26;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pause:hover{background:#0b0d1ae0}
+.pause svg{width:16px;height:16px;fill:#fff}
+.real{color:var(--faint);font-size:13.5px;margin-top:26px}
+
+/* ---------- Разделы ---------- */
+section.wrap{padding-top:clamp(72px,10vw,120px)}
+h2{font-size:clamp(30px,4.2vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.1;text-align:center;text-wrap:balance}
+.sub{color:var(--muted);text-align:center;font-size:clamp(16px,1.4vw,18px);max-width:620px;margin:16px auto 0;text-wrap:balance}
+em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#d9ceff;background:#a98dff26;border:1px solid #b9a1ff4d;border-radius:20px;padding:1px 8px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:48px}
+.tile{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(155deg,#171826,#0c0d15);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;isolation:isolate}
+.tile .text{padding:28px 30px 0}
+.tile h3{font-size:clamp(20px,1.9vw,25px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.tile p{color:var(--muted);font-size:15.5px;margin-top:8px;max-width:56ch}
+
+.looks{grid-column:span 7;background:linear-gradient(155deg,#2b3566,#171a33 60%,#12142a)}
+.looks .pic{position:relative;flex:1;min-height:270px;margin-top:12px}
+.looks .pic img{position:absolute;left:50%;top:50%;width:min(92%,560px);transform:translate(-50%,-50%);opacity:0;transition:opacity .45s}
+.looks .pic img.on{opacity:1}
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 24px 26px}
+.swatches button{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff3d;transition:transform .2s var(--ease)}
+.swatches button:hover{transform:scale(1.1)}
+.swatches [aria-checked=true]{outline:2px solid #fff;outline-offset:3px}
+.swatches .notch{display:grid;place-items:start center;background:#4b5687}
+.swatches .notch:before{content:"";width:18px;height:9px;border-radius:0 0 6px 6px;background:#07080f;margin-top:4px}
+
+.pets{grid-column:span 5}
+.four{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:6px 22px 22px;align-items:end}
+.four figure{text-align:center;min-width:0}
+.four canvas{width:min(100%,190px);margin:auto;aspect-ratio:420/440;background:center/contain no-repeat;--edge:4%;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--edge) calc(100% - var(--edge)),transparent),linear-gradient(#000 88%,transparent 99%);mask-composite:intersect}
+.four [data-pet=ember]{--edge:20%;background-image:url(media/pet/ember.webp)}
+.four [data-pet=cloud]{background-image:url(media/pet/cloud.webp)}
+.four [data-pet=sprout]{background-image:url(media/pet/sprout.webp)}
+.four [data-pet=pixel]{background-image:url(media/pet/pixel.webp)}
+.four figcaption{font-size:14.5px;font-weight:600;margin-top:-6px}
+.four figcaption em{margin-left:6px}
+
+.walls{grid-column:1/-1;min-height:540px;justify-content:flex-end}
+.walls .view{position:absolute;inset:0;z-index:-1;background:url(media/wall/waves.webp) center/cover}
+.walls .view>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.walls .view>.on{opacity:1}
+.walls:after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,#05060ee0)}
+.walls p{color:#d9dbea}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px;padding:20px 30px 28px}
+.thumbs button{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:14px;background:#0a0c18a6;border:1px solid #ffffff24;font-size:14.5px;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.thumbs button:hover{background:#171a2cc9}
+.thumbs [aria-checked=true]{border-color:#fff;background:#171a2cc9}
+.thumbs img{width:58px;height:34px;object-fit:cover;border-radius:9px}
+.thumbs em{margin-left:0}
+
+.dock{grid-column:1/-1;background:linear-gradient(155deg,#26305e,#151832 55%,#10122a)}
+.seg{align-self:flex-start;display:flex;gap:4px;margin:18px 30px 0;padding:4px;border-radius:14px;background:#0000003d;border:1px solid var(--line)}
+.seg button{font-size:14px;font-weight:600;color:var(--muted);padding:7px 16px;border-radius:10px}
+.seg [aria-checked=true]{background:#ffffff1c;color:#fff}
+.desk{position:relative;margin-top:-12px;aspect-ratio:1120/158;overflow:hidden}
+.desk canvas{position:absolute;left:50%;bottom:6px;width:min(100%,1050px);transform:translateX(-50%);transition:opacity .35s;background:url(media/dock.webp) center/contain no-repeat}
+.desk canvas.live{background:none}
+.desk .toon{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:0;transform:translateY(100%);transition:opacity .35s,transform .5s var(--ease)}
+.desk.isToon canvas,.desk.isToon .cursor{opacity:0!important}
+.desk.isToon .toon{opacity:1;transform:none}
+.desk .cursor{width:1.9%}
+
+.phone{grid-column:span 5}
+.photo .win img{width:130%}
+.settings .win img{width:125%}
+.handset{position:relative;flex:1 0 440px;margin-top:26px}
+.handset img{position:absolute;left:50%;top:0;width:min(292px,78%);height:auto;transform:translateX(-50%);border-radius:40px;border:8px solid #05060b;box-shadow:0 0 0 1px #ffffff33,0 30px 60px #0009}
+.pocket{grid-column:span 7;background:linear-gradient(155deg,#33406f,#1a1f3e 60%,#131631)}
+.pocket .pic{flex:1;display:grid;place-items:center;padding:10px 24px 20px}
+.pocket img{width:min(100%,560px);height:auto}
+.photo,.settings{grid-column:span 6}
+.win{margin:26px 0 0 30px;flex:1}
+.win img{width:118%;max-width:none;height:auto;border-radius:14px 0 0 0;box-shadow:0 0 0 1px #ffffff24,0 24px 60px #000a}
+
+.little{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 28px;margin-top:48px}
+.little b{display:block;font-size:16.5px;letter-spacing:-.01em}
+.little span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.little em{display:inline;color:#d9ceff}
+
+.calm{display:grid;grid-template-columns:5fr 7fr;gap:32px 56px;align-items:center;border-radius:32px;padding:clamp(30px,5vw,64px);background:linear-gradient(140deg,#1d1f3a,#0f101b);border:1px solid var(--line)}
+.calm h2{text-align:left;font-size:clamp(28px,3.4vw,42px)}
+.calm ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.calm b{display:block;font-size:17px}
+.calm span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+
+.get{text-align:center;border-radius:36px;padding:clamp(40px,6vw,76px) 24px;border:1px solid #ffffff1f;background:radial-gradient(ellipse 70% 90% at 50% 0,#4b46a859,transparent),linear-gradient(#15162a,#0c0d16)}
+.get>img{width:88px;height:88px;margin:0 auto 20px}
+.get>p{color:var(--muted);font-size:17px;max-width:640px;margin:16px auto 0;text-wrap:pretty}
+.get .req{font-size:14px;color:var(--faint);margin-top:8px}
+
+.faq{max-width:780px;margin:40px auto 0;display:grid;gap:10px}
+details{background:#ffffff08;border:1px solid var(--line);border-radius:18px}
+summary{cursor:pointer;font-weight:650;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 22px 20px;font-size:15.5px;max-width:68ch}
+
+footer{border-top:1px solid #ffffff10;margin-top:clamp(72px,10vw,120px);padding:30px 0 40px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+
+/* Появление при прокрутке — только когда скрипт работает */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .looks,.pets,.phone,.pocket,.photo,.settings{grid-column:1/-1}
+  .four{grid-template-columns:repeat(4,1fr)}
+  .little{grid-template-columns:1fr 1fr}
+  .calm{grid-template-columns:1fr}
+}
 @media(max-width:900px){
- .nav .links{display:flex;position:absolute;top:100%;left:0;width:100%;background:#080912f5;justify-content:center;padding:10px 0;gap:4vw;font-size:clamp(11px,2.8vw,14px)}
- .hero.wrap{padding-top:80px}
- .nav{height:60px;gap:8px;padding:0 14px}
- .login{padding:7px 12px}
- .brand{font-size:17px;gap:6px}
- .brand img{width:30px;height:30px}
- .lang button{padding:4px 6px}
+  html{scroll-padding-top:120px}
+  .nav{height:60px;gap:8px;padding:0 14px}
+  .links{position:absolute;top:100%;left:0;width:100%;background:#080912f5;justify-content:center;padding:10px 0;gap:4vw;font-size:clamp(12px,3.1vw,14px)}
+  .lang{margin-left:auto}
+  .lang button{padding:4px 7px}
+  .login{padding:7px 12px}
+  .brand{font-size:17px;gap:6px}
+  .brand img{width:30px;height:30px}
+  .hero{padding-top:74px}
+  .tabs button{font-size:13.5px;padding:8px 10px}
+  .tabs [aria-selected=true]:after{left:10px;right:10px}
 }
-@media(max-width:560px){
- h1{font-size:11.9vw}
- .hero .btn{font-size:clamp(11px,3.1vw,15px);padding:10px 2.6vw;min-height:46px;gap:6px}
- .cta{gap:8px}
- .stage{height:230px;transform-origin:center}
- #waves{height:420px}
- #dots{max-width:400px;gap:0}
- #dots button{font-size:12px;padding:7px 8px}
- .meta{font-size:11px}
+@media(max-width:680px){
+  .wrap,.hero{padding-inline:16px}
+  .hero .btn{font-size:15px;padding:10px 16px;min-height:48px;gap:8px}
+  .cta{gap:8px}
+  .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;max-width:100vw;align-self:stretch;margin-top:28px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .screen{aspect-ratio:4/5;border-radius:22px;box-shadow:0 0 0 1px #ffffff1f,0 30px 80px -20px #4c3fd466}
+  .isle{width:112cqw}
+  .dockbar{width:128cqw}
+  .caption{bottom:23cqw}
+  .pause{right:10px;bottom:auto;top:calc(62% - 20px);width:44px;height:44px}
+  .cursor{width:6%}
+  .bento{gap:12px;margin-top:32px}
+  .tile{border-radius:24px}
+  .tile .text{padding:24px 22px 0}
+  .looks .pic{min-height:200px}
+  .looks .pic img{width:104%;max-width:none}
+  .four{grid-template-columns:1fr 1fr;padding-inline:14px}
+  .walls{min-height:470px}
+  .thumbs{padding:18px 22px 22px;gap:8px}
+  .thumbs button{flex:1 1 42%;padding-right:8px;gap:8px;font-size:14px;min-height:46px}
+  .thumbs img{width:34px;height:34px}
+  .thumbs em{padding:0 6px}
+  .seg{margin-inline:22px}
+  .desk{aspect-ratio:343/112}
+  .desk canvas{width:140%;max-width:none}
+  .desk .toon{width:250%;max-width:none;left:-75%}
+  .desk .cursor{width:4%}
+  .win{margin:22px 0 0 22px}
+  .win img{width:150%}
+  .handset{flex-basis:400px}
+  .little{gap:26px 20px;margin-top:32px}
+  .calm ul{grid-template-columns:1fr;gap:20px}
 }
-.proPage{line-height:1.5;font-family:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-.proPage header{display:block;max-width:none;padding:0;position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0d}
-.proPage .nav,.proPage .brand,.proPage .links{display:flex;align-items:center}
-.proPage .nav{margin:auto;padding-inline:24px}
-.proPage .brand{gap:10px;font-weight:700}
-.proPage header a,.proPage .edition{text-decoration:none}
-.proPage header a{color:inherit}
-.proPage .links{color:var(--muted);font-size:14.5px}
-.proPage .links a:hover,.proPage [aria-current]{color:white}
-.proPage .lang{background:none}
-.proPage .lang button{padding:4px 10px;border-radius:20px;font-weight:600}
-.proPage main,.proPage footer{max-width:1120px}
-.proPage main{padding-top:0}
-.proPage :is(#plans,#faq,#done){scroll-margin-top:125px}
-.proIntro{position:relative;isolation:isolate;text-align:center;padding:clamp(48px,7vh,90px) 0 18px}
-.proIntro #waves{width:100vw;left:50%;transform:translateX(-50%);height:335px;opacity:.74;--fade:linear-gradient(transparent,black 23% 74%,transparent);mask-image:linear-gradient(90deg,black 20%,transparent 37% 63%,black 80%),var(--fade);mask-composite:intersect}
-.proIntro .edition{width:fit-content;margin:auto}
-.proIntro h1.stage{height:auto;margin:24px auto 0;font-size:clamp(56px,7vw,100px);transform:none}
-.proIntro .grad{background-clip:text;color:transparent}
-.proIntro p{max-width:610px;text-wrap:balance;margin:24px auto 0;color:var(--muted);font-size:18px}
-.proPage .plans{gap:20px;margin:32px 0}
-.proPage .plan{padding:30px;border-radius:26px;background:linear-gradient(145deg,#171728,#0c0d15);border-color:#ffffff1f;gap:10px}
-.proPage .plan.best{background:linear-gradient(140deg,#282747,#17142b);border-color:#a69affab;box-shadow:0 0 50px #7167ff1f,inset 0 1px #ffffff36}
-.proPage .name{font-size:19px}
-.proPage .tag{margin-left:auto;background:#b8a4ff20;color:#d6caff;font-size:12px;padding:4px 10px;border-radius:20px}
-.proPage .price{font-size:clamp(38px,4vw,54px);letter-spacing:-.05em;line-height:1.2}
-.proPage .per{flex:1}
-.proPage .buy{margin-top:20px;border-radius:15px;min-height:52px;background:#ffffff0b;color:white;border:1px solid #ffffff26;transition:.2s}
-.proPage .best .buy{background:linear-gradient(#fff,#e5e7ff);color:#090915;box-shadow:0 0 28px #9389ff30}
-.proPage .buy:enabled:hover{transform:translateY(-2px);border-color:#b9aaff}
-.proPage h2{margin:76px 0 30px;text-align:center;font-size:clamp(28px,3vw,42px);letter-spacing:-.04em}
-.proPage .check{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.proPage .check li{margin:0;background:#ffffff04;border:1px solid var(--line);padding:20px 24px 20px 56px;border-radius:18px}
-.proPage .check li:before{left:20px;color:#a6caff;background:#879fff1c;width:24px;text-align:center;border-radius:100%}
-.proPage main>p{max-width:780px;margin:auto;padding:20px 0;color:var(--muted);border-bottom:1px solid var(--line)}
-.proPage b{color:white;font-size:18px;line-height:2}
-#key{overflow-wrap:anywhere}
-@media(max-width:900px){
- .proPage .nav{padding-inline:14px}
- .proPage .lang{margin-left:auto}
- .proPage .links{font-size:clamp(11px,2.8vw,14px)}
- .proPage .lang button{padding:4px 6px}
- .proIntro{padding-top:80px}
- .proPage .plan{padding:22px}
- .proPage .plans{gap:12px}
+@media(max-width:430px){
+  .little{grid-template-columns:1fr}
 }
-@media(max-width:760px){
- .proIntro p{font-size:16px}
- .proIntro #waves{height:210px;opacity:.5;mask-image:linear-gradient(90deg,black,transparent 25% 75%,black),var(--fade)}
- .proPage .check{grid-template-columns:1fr}
- .proPage .plans{margin-top:14px}
- .proPage .plan{gap:5px}
- .proPage .buy{margin-top:12px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn,.looks .pic img,.walls .view>*,.desk *,.caption{transition:none}
 }
-.profilePage{display:flex;flex-direction:column;min-height:100svh}
-.profilePage :is(header,footer),#profile{width:100%}
-.profilePage footer{margin-top:auto}
-#profile{max-width:1000px;overflow-wrap:anywhere}
-#profile [hidden]{display:none!important}
-#profile .actionBox{max-width:540px;margin:0 auto 24px;padding:24px;text-align:center;border:1px solid #a69aff66;border-radius:22px;background:linear-gradient(145deg,#232442,#10111b)}
-#profile .actionBox h2{text-align:center;margin-bottom:10px}
-.actionBox strong{color:#c3ceff}
-.actionBox p{font-size:15px;margin:10px auto 14px;color:#d0d1e1}
-.actionBox .btn{margin:4px}
-#managePlan{width:100%;margin-top:12px}
-#profile #changeMode{font-weight:600;color:white}
-#profile #appApproval .btn{font-size:14px}
-#checkoutNotice{scroll-margin-top:120px;color:#dfd5ff;text-align:center}
-#profile .proIntro{padding-bottom:clamp(32px,5vh,64px)}
-#profileTitle{font-size:clamp(38px,5.4vw,74px);margin:0;line-height:1.12;text-wrap:balance}
-#profile h2{margin:0;text-align:left;font-size:23px;line-height:1.25}
-#profile .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;padding:11px 20px;min-height:46px;border-radius:14px}
-#profile .primary{color:#090915;font-weight:700}
-#profile button:disabled{opacity:.55;cursor:wait}
-#profile :focus-visible{outline:2px solid #b4a9ff;outline-offset:4px}
-#notice,#loading{text-align:center;color:var(--muted)}
-#notice:not(:empty){margin:0 auto 20px;max-width:420px;color:#ffcbad;font-size:15px}
-#profile #retry{display:flex;margin:auto}
-#profile form{width:min(100%,400px);margin:auto;display:grid;gap:16px;text-align:center}
-#profile label{font-weight:600;text-align:left;font-size:15px}
-#profile input{display:block;background:#10111b;color:white;border:1px solid #ffffff30;padding:15px 18px;border-radius:14px;width:100%;font:400 17px "Segoe UI",sans-serif;margin:8px 0 4px}
-#profile input::placeholder{color:#8c8ca4}
-#verify input{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.5em;padding-left:calc(18px + .5em);text-align:center}
-#profile form .btn{min-height:52px;font-size:16px}
-#profile small{display:block;font-size:14px;color:var(--muted);line-height:1.6}
-#mailHint{margin-top:8px;text-wrap:pretty}
-#profile form a,#profile form button:not(.btn){color:#c6bcff;font-size:14px;text-decoration:none}
-#profile form :is(a,button:not(.btn)):hover{color:white;text-decoration:underline}
-#destination{color:#b7baff;font-size:18px}
-#cabinet section{border:1px solid #ffffff1f;border-radius:26px;background:linear-gradient(145deg,#171728,#0c0d15);padding:clamp(20px,3vw,32px)}
-#cabinet p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.identity,.method{display:flex;align-items:center;gap:18px}
-.portrait{position:relative;display:grid;place-items:center;width:80px;aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;font-size:34px;font-weight:700;background:linear-gradient(145deg,#427dde,#714bd3);box-shadow:0 0 0 4px #998aff20}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#profile #displayName{font-size:clamp(24px,3vw,32px)}
-.identity .btn,.method .btn{margin-left:auto;flex:none}
-.accountGrid{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;margin-top:20px}
-.method{padding:22px 0}
-.method:last-of-type{padding-bottom:0;border-top:1px solid var(--line)}
-.method svg{width:26px;flex:none;stroke:#96c7ff;fill:none;stroke-width:1.6}
-#profile .method .btn{font-size:14px;min-height:40px;padding:8px 14px;border-radius:12px}
-#emailFirst{margin-top:16px}
-#cabinet .membership{display:flex;flex-direction:column;align-items:flex-start;background:radial-gradient(ellipse at 100% 0,#5839a46b,transparent 70%),linear-gradient(135deg,#222744,#15132b);border-color:#a69aff66;box-shadow:inset 0 1px #ffffff26}
-.membership>span{font-size:14px;color:#c9c4ee;font-weight:600}
-#profile #planName{font-size:34px;margin:6px 0}
-#cabinet #planInfo{margin-bottom:24px;color:#cdcce6}
-#plansLink{margin-top:auto;width:100%}
-@media(max-width:800px){
- .accountGrid{grid-template-columns:1fr}
- #profile .proIntro{padding-top:88px}
-}
-@media(max-width:560px){
- #profile{padding-inline:16px}
- #profileTitle{font-size:clamp(30px,9.1vw,46px)}
- .identity,.method{display:grid;grid-template-columns:auto 1fr;gap:12px}
- .identity .btn,.method .btn{grid-column:1/-1;width:100%}
- .portrait{width:56px;font-size:24px}
- #cabinet p{font-size:14px}
- .profilePage footer{gap:12px;font-size:13px}
-}
-@media(max-width:360px){
- .nav .login{padding:7px 9px;font-size:13px}
- .login.signed:before{display:none}
- .nav .links{gap:2.8vw}
- .nav .brand{gap:4px;font-size:15px}
- .nav .brand img{width:26px;height:26px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="glow-bg"><span class="a"></span><span class="b"></span><span class="c"></span></div>
 
 <header>
   <div class="wrap nav">
@@ -422,169 +274,139 @@ section.wrap{padding:76px 24px;scroll-margin-top:40px}
 </header>
 
 <main>
-  <!-- ===== Первый экран: живой остров ===== -->
-  <div class="hero wrap">
-    <canvas id="waves" aria-hidden="true"></canvas>
+  <!-- ===== Первый экран: рабочий стол с настоящим островом ===== -->
+  <section class="hero" id="top">
     <a class="edition" href="pricing.html"><i></i><span data-i18n="trial">7 дней DINAM Pro бесплатно</span> ›</a>
-    <div class="stage">
-      <div class="island" id="island">
-        <!-- 0. Часы и погода -->
-        <div class="view"><div class="row clock-c"><span id="clk">19:12</span><span class="dim">☁ −3°</span></div></div>
-        <!-- 1. Музыка -->
-        <div class="view"><div class="row"><div class="cover"></div><div class="title" data-i18n="track">Ночной город</div><div class="eq"><i></i><i></i><i></i></div></div></div>
-        <!-- 2. Развёрнутый плеер с текстом песни -->
-        <div class="view"><div class="exp">
-          <div class="cover lg"></div>
-          <div>
-            <div class="t" data-i18n="track">Ночной город</div>
-            <div class="a" data-i18n="artist">Неон</div>
-            <div class="ctl">
-              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
-              <span class="badge" data-i18n="kindMusic">♪ Музыка · Spotify</span>
-            </div>
-          </div>
-          <div class="bar"><span>1:24</span><div class="track"><div class="fill"></div></div><span>-2:08</span></div>
-          <div class="lyr"><small data-i18n="lyrics">Текст песни</small>
-            <div class="win"><div class="lines" id="lines"></div></div>
-          </div>
-        </div></div>
-        <!-- 3. Уведомление -->
-        <div class="view"><div class="row notif">
-          <div class="ic"><svg viewBox="0 0 24 24"><path fill="#4cc2ff" d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6l-2 3-2-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm3 4v1.6h10V8zm0 3.4V13h7v-1.6z"/></svg></div>
-          <div class="tx"><small>Telegram</small><b data-i18n="nName">Алиса</b><span data-i18n="nText">Смотри, как красиво 🙂</span></div>
-          <div class="when" data-i18n="now">сейчас</div>
-        </div></div>
-        <!-- 4. Громкость -->
-        <div class="view"><div class="row osd">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></div>
-          <div class="track"><div class="fill" id="vol"></div></div><div class="pct" id="volp">40</div>
-        </div></div>
-        <!-- 5. Часы + быстрые действия -->
-        <div class="view"><div class="exp" style="grid-template-columns:1fr;text-align:center">
-          <div style="font-size:34px;font-weight:650;font-variant-numeric:tabular-nums" id="clk2">19:12</div>
-          <div class="a" id="date">·</div>
-          <div class="quick" style="margin-top:12px">
-            <span><svg viewBox="0 0 24 24"><path d="M11 2h1l6 5.5-4.7 4.5 4.7 4.5-6 5.5h-1v-7.6L6.7 18.4l-1.4-1.4 5-5-5-5 1.4-1.4L11 9.6zm2 3v5l2.6-2.5zm0 9v5l2.6-2.5z"/></svg></span>
-            <span class="on"><svg viewBox="0 0 24 24"><path d="M14.5 3A8.5 8.5 0 1 0 21 17.3 7 7 0 0 1 14.5 3z"/></svg></span>
-            <span><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-1-6h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg></span>
-            <span><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0-9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span>
-          </div>
-        </div></div>
-        <!-- 6. Таймер -->
-        <div class="view"><div class="row timer"><span>19:12</span><span class="o">⏱ <span id="tmr">24:59</span></span><span style="color:rgba(255,255,255,.7);font-weight:400" data-i18n="pomodoro">Помодоро</span></div></div>
-        <div class="view player">
-          <div class="nowPlaying">
-            <svg class="art" viewBox="0 0 100 100" aria-hidden="true">
-              <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#191550"/><stop offset=".38" stop-color="#9f6ced"/><stop offset=".62" stop-color="#ff9a8e"/><stop offset=".7" stop-color="#ffd795"/><stop offset="1" stop-color="#4d35ac"/></linearGradient></defs>
-              <rect width="100" height="100" fill="url(#sky)"/><circle cx="55" cy="49" r="17" fill="#ffe6c3"/>
-              <path fill="#76468e" d="M0 42L17 50 26 48 43 59 58 62 75 51 80 52 100 36V66H0Z"/>
-              <path fill="#38246d" d="M0 48L9 51 25 58 36 59 56 66H0M100 42L88 53 79 54 62 66H100"/>
-              <path stroke="#ffcdac" d="M42 68h22m-17 3h19m-23 4h16m-10 4h12m-15 5h13"/>
-              <path fill="#130e35" d="M0 54L14 62 26 66 37 71 7 74 23 79 67 100H0M100 54L90 62 71 68 91 71 76 77 56 86 38 100H100"/>
-            </svg>
-            <div><strong id="song">Afterglow</strong><span id="artist">Neon Coast</span></div>
-            <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="seek"><span id="elapsed">1:24</span><input type="range" aria-label="Позиция / Seek" id="seek" min="0" max="212" value="84"><span>3:32</span></div>
-          <div class="transport">
-            <button id="prev" aria-label="Назад / Previous"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4v16L7 12Z"/></svg></button>
-            <button id="play" aria-label="Пауза / Play"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
-            <button id="next" aria-label="Далее / Next"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4v16l13-8Z"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div id="dots"></div>
-
-    <h1><span data-i18n="h1a">Живой остров</span><br><span class="grad" data-i18n="h1b">для Windows</span></h1>
-    <p class="lead" data-i18n="lead">Музыка, текст песни, уведомления, громкость, загрузки, таймеры и погода — в плавном острове вверху экрана. Он сам меняет форму под то, что происходит на компьютере.</p>
+    <h1><span data-i18n="h1a">Живой остров</span> <span class="grad" data-i18n="h1b">для Windows</span></h1>
+    <p class="lead" data-i18n="lead">Музыка, сообщения, загрузки и таймеры в одном острове вверху экрана. Он сам меняет форму под то, что происходит на компьютере.</p>
     <div class="cta">
       <a class="btn primary" id="dl1" href="https://github.com/Aqiro/DINAM/releases/latest">
         <svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7.1H3zm8.3 1.1L21 21v-8.6h-9.7zm0-15.2v7.1H21V3z"/></svg>
         <span data-i18n="download">Скачать бесплатно</span></a>
-      <a class="btn ghost" id="store" href="https://apps.microsoft.com/detail/9NT95Z8RB85J" target="_blank" rel="noopener">
+      <a class="btn ghost" href="https://apps.microsoft.com/detail/9NT95Z8RB85J" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path fill="#f25022" d="M4 8h7.5v6.5H4z"/><path fill="#7fba00" d="M12.5 8H20v6.5h-7.5z"/><path fill="#00a4ef" d="M4 15.5h7.5V22H4z"/><path fill="#ffb900" d="M12.5 15.5H20V22h-7.5z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M8.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-        <span data-i18n="storeBtn">Microsoft Store</span></a>
+        <span>Microsoft Store</span></a>
     </div>
     <div class="meta" id="meta1" data-i18n="metaDefault">Windows 10 и 11 · бесплатно · без рекламы</div>
-  </div>
 
-  <!-- ===== Возможности ===== -->
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="stage">
+      <div class="screen" id="screen">
+        <video class="wall" muted loop playsinline preload="auto" poster="media/wall/aurora.webp" src="media/wall/aurora.mp4"></video>
+        <div class="caption" id="caption"><b></b><span></span></div>
+        <img class="dockbar" src="media/dock.webp" alt="" width="1806" height="246">
+        <div class="isle" id="isle">
+          <img class="still" src="media/ru/pill.webp" data-src="pill.webp" alt="">
+          <canvas width="920" height="640"></canvas>
+          <svg class="cursor" viewBox="-2 -2 26 34" aria-hidden="true"><path d="M0 0V25L6.5 19 11 29.5 15.5 27.5 11 17.3H20Z" fill="#fff" stroke="#15151b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="real" data-i18n="real">Это не рисунок: кадры сняты с самой программы.</p>
+  </section>
+
+  <!-- ===== Обзор ===== -->
   <section id="features" class="wrap">
-    <h2 class="reveal" data-i18n="fTitle">Всё важное — в одном месте</h2>
-    <p class="sub reveal" data-i18n="fSub">Наведите курсор — остров плавно раскроется. Уберите — снова станет маленькой аккуратной пилюлей.</p>
-    <div class="grid">
-      <div class="card new reveal" data-new="NEW"><div class="i" style="background:rgba(255,143,200,.16)"><svg viewBox="0 0 24 24"><path fill="#ff8fc8" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2zM6.5 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></div>
-        <h3 data-i18n="c13t">Свои темы острова</h3><p data-i18n="c13p">Цвет или градиент, рамка, свечение, скругление и шрифт — остров меняется прямо пока вы правите. Делитесь темами файлом.</p></div>
-      <div class="card new reveal" data-new="NEW"><div class="i" style="background:rgba(76,200,255,.15)"><svg viewBox="0 0 24 24"><path fill="#4cc8ff" d="M12 2c1 3 4 4.5 4 8.5a4 4 0 0 1-1.1 2.8A6 6 0 1 1 6.2 9c.6 1.3 1.5 2 2.3 2.2C8.6 7.5 10.5 4.5 12 2zm-2.5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></div>
-        <h3 data-i18n="c14t">Питомец в острове</h3><p data-i18n="c14p">Огонёк танцует под музыку, радуется сообщениям и растёт вместе с вами. С Pro — Тучка, Росток и Пиксель.</p></div>
-      <div class="card new reveal" data-new="NEW"><div class="i" style="background:rgba(74,222,128,.14)"><svg viewBox="0 0 24 24"><path fill="#4ade80" d="M5 3h10l4 4v14H5zm9 1.5V8h3.5zM8 11v2h8v-2zm0 4v2h8v-2z"/></svg></div>
-        <h3 data-i18n="c15t">Конфиги и копии</h3><p data-i18n="c15p">Все настройки в одном файле: перенести на новый компьютер или поделиться своим островом. Резервная копия — в один щелчок.</p></div>
-      <div class="card new reveal" data-new="NEW"><div class="i" style="background:rgba(88,101,242,.2)"><svg viewBox="0 0 24 24"><path fill="#8b93f8" d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.6 16.6 0 0 0 5 2.6l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11 0l.4.3-1.7.8 1.1 1.7a16.6 16.6 0 0 0 5-2.6c.4-4.3-.7-8-3-11.4zM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></div>
-        <h3 data-i18n="c16t">Вход через Discord</h3><p data-i18n="c16p">Необязательно: ваш ник и аватар в профиле, бейджики у ника и сервер DINAM для своих.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(182,156,255,.16)"><svg viewBox="0 0 24 24"><path fill="#b69cff" d="M3 5h18v14H3zm2 2v8.5l4.5-4.5 3 3 2.5-2.5 4 4V7z"/><circle fill="#b69cff" cx="15.5" cy="9.5" r="1.6"/></svg></div>
-        <h3 data-i18n="c10t">Анимированные обои</h3><p data-i18n="c10p">Аврора, волны, звёзды или ваше видео — прямо под значками рабочего стола. Обрезка видео, пауза в играх и на батарее.</p></div>
-      <div class="card new reveal" data-new="PRO"><div class="i" style="background:rgba(76,194,255,.14)"><svg viewBox="0 0 24 24"><path fill="#4cc2ff" d="M2 15h20v6H2zm3 1.5v3h3v-3zm5.5 0v3h3v-3zm5.5 0v3h3v-3zM7 4h10v8H7z" opacity=".95"/></svg></div>
-        <h3 data-i18n="c11t">Док вместо панели задач</h3><p data-i18n="c11p">Плавающий док с увеличением значков или классический. Закреплённые программы, трей, часы и автоскрытие.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(255,159,10,.15)"><svg viewBox="0 0 24 24"><path fill="#ff9f0a" d="M3 6a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-        <h3 data-i18n="c12t">Карманы на рабочем столе</h3><p data-i18n="c12p">Папки, которые можно сделать невидимыми: наведите — и файлы раскроются. Перетаскивайте файлы туда и обратно.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(74,222,128,.14)"><svg viewBox="0 0 24 24"><path fill="#4ade80" d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg></div>
-        <h3 data-i18n="c1t">Музыка и видео</h3><p data-i18n="c1p">Обложка, трек и кнопки из любого плеера и браузера. Перемотка и свечение в цвет обложки.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(240,69,122,.16)"><svg viewBox="0 0 24 24"><path fill="#f0457a" d="M4 5h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg></div>
-        <h3 data-i18n="c2t">Текст песни</h3><p data-i18n="c2p">Строки идут в такт музыке, как в Spotify, — в карточке цвета обложки.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(76,194,255,.14)"><svg viewBox="0 0 24 24"><path fill="#4cc2ff" d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3h-3v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></div>
-        <h3 data-i18n="c3t">Уведомления</h3><p data-i18n="c3p">Telegram, Discord, почта и другие — прямо в острове. Щелчок открывает приложение.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(255,255,255,.1)"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 9h4l5-4v14l-5-4H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></div>
-        <h3 data-i18n="c4t">Громкость и жесты</h3><p data-i18n="c4p">Свой индикатор вместо системного. Колесо над островом — громкость, вбок — следующий трек.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(182,156,255,.16)"><svg viewBox="0 0 24 24"><path fill="#b69cff" d="M14.5 3A8.5 8.5 0 1 0 21 17.3 7 7 0 0 1 14.5 3z"/></svg></div>
-        <h3 data-i18n="c5t">Быстрые действия</h3><p data-i18n="c5p">Bluetooth, «Не беспокоить», ночной свет и выбор колонок или наушников — в один щелчок.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(255,159,10,.15)"><svg viewBox="0 0 24 24"><path fill="#ff9f0a" d="M9 1h6v2H9zm3 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm-1 4v6l4.5 2.7.9-1.5-3.4-2V8z"/></svg></div>
-        <h3 data-i18n="c6t">Таймер и помодоро</h3><p data-i18n="c6p">Таймер, секундомер и помодоро 25/5 — обратный отсчёт всегда перед глазами.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(76,194,255,.14)"><svg viewBox="0 0 24 24"><path fill="#4cc2ff" d="M6.5 19a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 19z"/></svg></div>
-        <h3 data-i18n="c7t">Погода и календарь</h3><p data-i18n="c7p">Часы, погода и ближайшая встреча. Сами выбираете, что видно рядом со временем.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(74,222,128,.14)"><svg viewBox="0 0 24 24"><path fill="#4ade80" d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg></div>
-        <h3 data-i18n="c8t">Загрузки и копирование</h3><p data-i18n="c8p">Прогресс загрузок браузера и копирования в Проводнике — с размером и скоростью.</p></div>
-      <div class="card reveal"><div class="i" style="background:rgba(255,255,255,.1)"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 4h10l6 6v10H4zm9 1.5V11h5.5z"/></svg></div>
-        <h3 data-i18n="c9t">Полка для файлов</h3><p data-i18n="c9p">Перетащите файл на остров — и заберите его потом в любое приложение.</p></div>
+    <h2 class="reveal" data-i18n="fTitle">Больше, чем остров</h2>
+    <p class="sub reveal" data-i18n="fSub">Живые обои, док, питомцы, снимки экрана. Всё включается по отдельности: берите только то, что нужно.</p>
+
+    <div class="bento">
+      <article class="tile looks reveal" id="looks">
+        <div class="text"><h3 data-i18n="looksT">Выглядит, как хотите вы</h3><p data-i18n="looksP">Цвет или градиент, рамка, свечение, скругление, шрифт. Остров меняется, пока вы правите, а темой можно поделиться файлом.</p></div>
+        <div class="pic"><img class="on" src="media/ru/look-black.webp" alt="" loading="lazy" width="920" height="420"><img alt="" width="920" height="420"></div>
+        <div class="swatches" role="radiogroup"></div>
+      </article>
+
+      <article class="tile pets reveal" id="pets">
+        <div class="text"><h3 data-i18n="petsT">В острове живёт питомец</h3><p data-i18n="petsP">Танцует под музыку, радуется сообщениям, растёт вместе с вами.</p></div>
+        <div class="four">
+          <figure><canvas width="420" height="440" data-pet="ember"></canvas><figcaption data-i18n="ember">Огонёк</figcaption></figure>
+          <figure><canvas width="420" height="440" data-pet="cloud"></canvas><figcaption><span data-i18n="cloud">Тучка</span><em>Pro</em></figcaption></figure>
+          <figure><canvas width="420" height="440" data-pet="sprout"></canvas><figcaption><span data-i18n="sprout">Росток</span><em>Pro</em></figcaption></figure>
+          <figure><canvas width="420" height="440" data-pet="pixel"></canvas><figcaption><span data-i18n="pixel">Пиксель</span><em>Pro</em></figcaption></figure>
+        </div>
+      </article>
+
+      <article class="tile walls reveal" id="walls">
+        <div class="view"></div>
+        <div class="text"><h3 data-i18n="wallsT">Обои, которые двигаются</h3><p data-i18n="wallsP">Прямо под значками рабочего стола. Сами встают на паузу в играх, на батарее и когда их не видно.</p></div>
+        <div class="thumbs" role="radiogroup"></div>
+      </article>
+
+      <article class="tile dock reveal" id="dock">
+        <div class="text"><h3><span data-i18n="dockT">Док вместо панели задач</span><em>Pro</em></h3><p data-i18n="dockP">Значки растут под курсором, на них видно непрочитанное и загрузки. Есть свой «Пуск» с поиском.</p></div>
+        <div class="seg" role="radiogroup"><button role="radio" aria-checked="true" data-dock="float" data-i18n="dockFloat">Плавающий</button><button role="radio" aria-checked="false" data-dock="toon" data-i18n="dockToon">Мультяшный</button></div>
+        <div class="desk">
+          <canvas width="1806" height="246"></canvas>
+          <img class="toon" src="media/ru/toon.webp" data-src="toon.webp" alt="" loading="lazy" width="2880" height="108">
+          <svg class="cursor" viewBox="-2 -2 26 34" aria-hidden="true"><path d="M0 0V25L6.5 19 11 29.5 15.5 27.5 11 17.3H20Z" fill="#fff" stroke="#15151b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </article>
+
+      <article class="tile phone reveal">
+        <div class="text"><h3 data-i18n="phoneT">Пульт в телефоне</h3><p data-i18n="phoneP">Наведите камеру на QR-код, и компьютером можно управлять с дивана: музыка, громкость, файлы, снимок экрана.</p></div>
+        <div class="handset"><img src="media/ru/phone.webp" data-src="phone.webp" alt="" loading="lazy" width="780" height="1600"></div>
+      </article>
+
+      <article class="tile pocket reveal">
+        <div class="text"><h3 data-i18n="pocketT">Карманы на рабочем столе</h3><p data-i18n="pocketP">Папка раскрывается при наведении. Её можно сделать невидимой: стол чистый, а файлы под рукой.</p></div>
+        <div class="pic"><img src="media/ru/pocket.webp" data-src="pocket.webp" alt="" loading="lazy" width="824" height="600"></div>
+      </article>
+
+      <article class="tile photo reveal">
+        <div class="text"><h3 data-i18n="photoT">Снимки, запись и редактор фото</h3><p data-i18n="photoP">Снимок по PrtScn, запись экрана в MP4 и GIF. Тут же свет, фильтры, обрезка, стрелки и размытие.</p></div>
+        <div class="pic win"><img src="media/ru/photo.webp" data-src="photo.webp" alt="" loading="lazy" width="1180" height="760"></div>
+      </article>
+
+      <article class="tile settings reveal">
+        <div class="text"><h3 data-i18n="setT">Каждый под себя</h3><p data-i18n="setP">Любую часть острова можно скрыть правым щелчком, а остальное настроить: форма, размер, анимации, кнопки, активности. Все настройки сохраняются в один файл.</p></div>
+        <div class="pic win"><img src="media/ru/settings.webp" data-src="settings.webp" alt="" loading="lazy" width="1040" height="700"></div>
+      </article>
     </div>
   </section>
 
-  <!-- ===== Детали ===== -->
-  <section id="details" class="wrap">
-    <h2 class="reveal" data-i18n="dTitle">Сделано с вниманием к деталям</h2>
-    <div class="split">
-      <div class="big reveal"><h3 data-i18n="d1t">Плавно и красиво</h3><ul>
-        <li data-i18n="d1a">Пружинная анимация — без рывков и мерцания</li>
-        <li data-i18n="d1b">Темы «Чёрная», «Графит», «Стекло» и три размера</li>
-        <li data-i18n="d1c">Свой цвет акцента или цвет Windows</li>
-        <li data-i18n="d1d">Любой монитор и любой масштаб экрана</li>
-        <li data-i18n="d1f">Вид острова «Пилюля» или «Из края» и свои курсоры</li>
-        <li data-i18n="d1e">Русский и английский</li></ul></div>
-      <div class="big reveal"><h3 data-i18n="d2t">Не мешает</h3><ul>
-        <li data-i18n="d2a">Сам прячется в играх и фильмах на весь экран</li>
-        <li data-i18n="d2b">Не крадёт фокус и не появляется в Alt+Tab</li>
-        <li data-i18n="d2c">Почти не тратит процессор и память в фоне</li>
-        <li data-i18n="d2d">Без рекламы. Вход в аккаунт по желанию</li>
-        <li data-i18n="d2e">Обновляется по кнопке — без сюрпризов</li></ul></div>
+  <!-- ===== Мелочи ===== -->
+  <section id="more" class="wrap">
+    <h2 class="reveal" data-i18n="mTitle">И ещё много полезного</h2>
+    <ul class="little" id="little">
+      <li><b>Полка для файлов</b><span>Бросьте файл на остров и заберите его потом в любой программе.</span></li>
+      <li><b>Жесты</b><span>Колёсико меняет громкость, прокрутка вбок переключает трек, средняя кнопка ставит паузу.</span></li>
+      <li><b>Быстрые кнопки</b><span>Bluetooth, «Не беспокоить», ночной свет, колонки или наушники.</span></li>
+      <li><b>Копирование файлов</b><span>Видно, сколько осталось, даже если окно Проводника закрыто.</span></li>
+      <li><b>Курсоры</b><span>Свои наборы: добавьте архив или перетащите его в настройки.</span></li>
+      <li><b>Анимация окон</b><span>Окна плавно открываются и сворачиваются.</span></li>
+      <li><b>Друзья</b><span>По желанию: профиль, бейджи и что сейчас слушают друзья.</span></li>
+      <li><b>Свои обои <em>Pro</em></b><span>Любое видео на рабочем столе, его можно обрезать прямо в DINAM.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Не мешает ===== -->
+  <section id="calm" class="wrap">
+    <div class="calm reveal">
+      <h2 data-i18n="cTitle">Есть, когда нужен.<br>Нет, когда мешает.</h2>
+      <ul>
+        <li><b data-i18n="c1t">Прячется в играх</b><span data-i18n="c1p">И в фильмах на весь экран. Можно выбрать, где прятаться, а где нет.</span></li>
+        <li><b data-i18n="c2t">Не перехватывает ввод</b><span data-i18n="c2p">Печатаете, и всё идёт туда, куда вы печатали. В Alt+Tab его тоже нет.</span></li>
+        <li><b data-i18n="c3t">Без рекламы</b><span data-i18n="c3p">Аккаунт нужен только для друзей и покупки Pro.</span></li>
+        <li><b data-i18n="c4t">Обновляется по кнопке</b><span data-i18n="c4p">DINAM скажет о новой версии, а ставить её или нет, решаете вы.</span></li>
+      </ul>
     </div>
   </section>
 
   <!-- ===== Скачать ===== -->
-  <section id="download" class="wrap download">
-    <h2 class="reveal" data-i18n="dlTitle">Попробуйте — это бесплатно</h2>
-    <div class="dl-card reveal">
+  <section id="download" class="wrap">
+    <div class="get reveal">
       <img src="data:image/png;base64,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" alt="DINAM">
-      <h3>DINAM</h3>
-      <div class="meta" id="meta2" style="margin:0 0 24px" data-i18n="metaDefault">Windows 10 и 11 · бесплатно · без рекламы</div>
-      <div class="cta" style="margin-top:0">
+      <h2 data-i18n="dlTitle">Попробуйте, это бесплатно</h2>
+      <p data-i18n="dlP">Остров, Огонёк, карманы, редактор фото и двое живых обоев бесплатны навсегда. Доки, остальные обои и питомцы входят в Pro, его можно 7 дней пробовать без карты.</p>
+      <div class="cta">
         <a class="btn primary" id="dl2" href="https://github.com/Aqiro/DINAM/releases/latest">
           <svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7.1H3zm8.3 1.1L21 21v-8.6h-9.7zm0-15.2v7.1H21V3z"/></svg>
           <span data-i18n="downloadExe">Скачать установщик</span></a>
-        <a class="btn ghost" href="https://apps.microsoft.com/detail/9NT95Z8RB85J" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#f25022" d="M4 8h7.5v6.5H4z"/><path fill="#7fba00" d="M12.5 8H20v6.5h-7.5z"/><path fill="#00a4ef" d="M4 15.5h7.5V22H4z"/><path fill="#ffb900" d="M12.5 15.5H20V22h-7.5z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M8.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-i18n="storeBtn">Microsoft Store</span></a>
-        <a class="btn ghost" href="https://discord.gg/GudnhNutw2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#8b93ff" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Discord</span></a>
+        <a class="btn ghost" href="https://apps.microsoft.com/detail/9NT95Z8RB85J" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#f25022" d="M4 8h7.5v6.5H4z"/><path fill="#7fba00" d="M12.5 8H20v6.5h-7.5z"/><path fill="#00a4ef" d="M4 15.5h7.5V22H4z"/><path fill="#ffb900" d="M12.5 15.5H20V22h-7.5z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M8.5 7.5V5a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>Microsoft Store</span></a>
+        <a class="btn ghost" href="pricing.html"><span data-i18n="pricing">Цены и Pro</span></a>
       </div>
+      <div class="meta" id="meta2" data-i18n="metaDefault">Windows 10 и 11 · бесплатно · без рекламы</div>
       <p class="req" data-i18n="req">Windows 10 (версия 2004 и новее) или Windows 11, 64-бит. Установка без прав администратора.</p>
     </div>
   </section>
@@ -618,178 +440,9 @@ section.wrap{padding:76px 24px;scroll-margin-top:40px}
     <a href="https://github.com/Aqiro/DINAM/issues" data-i18n="support">Поддержка</a>
     <a href="https://discord.gg/GudnhNutw2" target="_blank" rel="noopener">Discord</a>
     <a href="https://github.com/Aqiro/DINAM/releases" data-i18n="releases">Все версии</a>
-    <span class="sp" data-i18n="made">Сделано для Windows</span>
   </div>
 </footer>
 
-<script>
-// ===================== Тексты RU / EN =====================
-const T = {
-  ru: {},
-  en: {
-    navFeatures: "Features", navDetails: "Details", navFaq: "FAQ", navDownload: "Download",
-    track: "Night City", artist: "Neon", kindMusic: "♪ Music · Spotify", lyrics: "Lyrics",
-    nName: "Alice", nText: "Look how nice this is 🙂", now: "now", pomodoro: "Pomodoro",
-    cloudy: "☁ −3° cloudy",
-    h1a: "A living island", h1b: "for your Windows",
-    lead: "Music, lyrics, notifications, volume, downloads, timers and weather — in a smooth island at the top of your screen. It changes shape to match what's happening on your PC.",
-    download: "Download for free", storeBtn: "Microsoft Store", metaDefault: "Windows 10 & 11 · free · no ads",
-    fTitle: "Everything that matters, in one place",
-    fSub: "Hover over it and the island smoothly expands. Move away and it's a tidy little pill again.",
-    c1t: "Music and video", c1p: "Artwork, track and controls from any player or browser. Seeking and a glow in the artwork's colour.",
-    c2t: "Lyrics", c2p: "Lines move in time with the music, like in Spotify — on a card in the artwork's colour.",
-    c3t: "Notifications", c3p: "Telegram, Discord, mail and more — right in the island. Click to open the app.",
-    c4t: "Volume and gestures", c4p: "A custom indicator instead of the system one. Scroll over the island for volume, sideways for the next track.",
-    c5t: "Quick actions", c5p: "Bluetooth, Do not disturb, night light and speakers or headphones — one click away.",
-    c6t: "Timer and Pomodoro", c6p: "Timer, stopwatch and 25/5 Pomodoro — the countdown is always in sight.",
-    c7t: "Weather and calendar", c7p: "Clock, weather and your next meeting. You choose what shows next to the time.",
-    c8t: "Downloads and copying", c8p: "Browser downloads and File Explorer copies — with size and speed.",
-    c9t: "File shelf", c9p: "Drop a file onto the island and pick it up later in any app.",
-    c10t: "Animated wallpapers", c10p: "Aurora, waves, stars or your own video — right under your desktop icons. Video trimming, pauses in games and on battery.",
-    c11t: "A dock instead of the taskbar", c11p: "A floating dock with icon magnification, or a classic one. Pinned apps, tray, clock and auto-hide.",
-    c12t: "Desktop pockets", c12p: "Folders you can make invisible: hover and your files fan out. Drag files in and out.",
-    c13t: "Your own island themes", c13p: "Color or gradient, border, glow, roundness and font — the island changes as you edit. Share themes as a file.",
-    c14t: "A pet in your island", c14p: "Ember dances to your music, cheers for new messages and grows with you. With Pro — Cloudy, Sprout and Pixel.",
-    c15t: "Configs and backups", c15p: "All your settings in one file: move to a new PC or share your island setup. Backups in one click.",
-    c16t: "Sign in with Discord", c16p: "Optional: your name and avatar in the profile, badges next to your name and the DINAM server for the community.",
-    dTitle: "Crafted with attention to detail",
-    d1t: "Smooth and beautiful", d1a: "Spring animation — no stutter or flicker", d1b: "Black, Graphite and Glass themes, three sizes",
-    d1c: "Your own accent colour or the Windows one", d1d: "Any monitor and any display scaling", d1e: "English and Russian", d1f: "Pill or edge-hugging island shape, and custom cursors",
-    d2t: "Stays out of the way", d2a: "Hides itself in full-screen games and movies", d2b: "Never steals focus and isn't in Alt+Tab",
-    d2c: "Barely uses CPU or memory in the background", d2d: "No ads. Sign-in is optional", d2e: "Updates only when you press the button",
-    dlTitle: "Try it — it's free", downloadExe: "Download installer",
-    req: "Windows 10 (version 2004 or newer) or Windows 11, 64-bit. Installs without admin rights.",
-    qTitle: "FAQ",
-    q1: "Windows says \"Unknown publisher\". Is that OK?",
-    a1: "Yes. The installer doesn't have a paid code-signing certificate yet, so SmartScreen shows a warning. Click \"More info\" → \"Run anyway\". Or install DINAM from Microsoft Store — that version is signed and shows no warning.",
-    q2: "Is it free?", a2: "Yes. The core features are free and registration is optional.",
-    q3: "What data does DINAM collect?",
-    a3: "Most features run on your PC. You can turn off anonymous statistics, and error reports are opt-in. A verified email is required to create an account or buy Pro. Linking Discord is optional. See the privacy policy for details.",
-    q4: "Will it get in the way of games?", a4: "No. When a game or video is full screen, the island hides itself and uses no resources, then comes back.",
-    q5: "How do I uninstall it?", a5: "Like any app: Settings → Apps → Installed apps → DINAM → Uninstall. The uninstaller asks whether to delete your settings.",
-    pricing: "Pricing & Pro", terms: "Terms", refund: "Refunds", privacy: "Privacy policy", support: "Support", releases: "All versions", made: "Made for Windows",
-    lyr: ["The city never sleeps tonight", "And neither do I", "Neon lights on every street", "Leading me back to you", "We were young and so alive", "Dancing till the morning light"],
-    sizeMb: "MB"
-  }
-};
-T.ru.lyr = ["Город не спит этой ночью", "И я не сплю вместе с ним", "Неон горит на каждой улице", "Ведёт меня обратно к тебе", "Мы были молоды и живы", "Танцевали до утра"];
-T.ru.sizeMb = "МБ";
-document.querySelectorAll("[data-i18n]").forEach(el => T.ru[el.dataset.i18n] ??= el.innerHTML);
-
-let lang = localStorage.getItem("lang") || ((navigator.language || "ru").toLowerCase().startsWith("ru") ? "ru" : "en");
-let release = null;
-
-function applyLang(l) {
-  lang = l; localStorage.setItem("lang", l);
-  document.documentElement.lang = l;
-  document.title = l === "ru" ? "DINAM — живой остров для Windows" : "DINAM — a living island for Windows";
-  document.querySelectorAll("[data-i18n]").forEach(el => { const v = T[l][el.dataset.i18n]; if (v != null) el.innerHTML = v; });
-  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
-  renderLyrics(); showRelease(); refreshStudio();
-  tick();
-}
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
-
-// ===================== Последняя версия с GitHub =====================
-function showRelease() {
-  if (!release) return;
-  const mb = Math.round(release.size / 1048576);
-  const text = `${release.version} · ${mb} ${T[lang].sizeMb} · ` + (lang === "ru" ? "Windows 10 и 11 · бесплатно" : "Windows 10 & 11 · free");
-  ["meta1", "meta2"].forEach(id => document.getElementById(id).textContent = text);
-}
-fetch("https://api.github.com/repos/Aqiro/DINAM/releases/latest")
-  .then(r => r.ok ? r.json() : null)
-  .then(j => {
-    const a = j && j.assets.find(x => /^DINAM-Setup-.*\.exe$/.test(x.name));
-    if (!a) return;
-    release = { url: a.browser_download_url, size: a.size, version: j.tag_name };
-    ["dl1", "dl2"].forEach(id => document.getElementById(id).href = release.url);
-    showRelease();
-  }).catch(() => {});
-
-// ===================== Живой остров: пружина, как в программе =====================
-const island = document.getElementById("island");
-const views = [...island.querySelectorAll(".view")];
-// ширина, высота, радиус, свечение, сколько держать (мс)
-const STATES = [
-  { w: 170, h: 38, r: 19, glow: null, ms: 2600 },
-  { w: 270, h: 42, r: 21, glow: "#f0457a", ms: 2600 },
-  { w: 410, h: 262, r: 32, glow: "#f0457a", ms: 5200 },
-  { w: 380, h: 76, r: 30, glow: "#4cc2ff", ms: 3000 },
-  { w: 300, h: 42, r: 21, glow: null, ms: 2400 },
-  { w: 360, h: 176, r: 32, glow: null, ms: 3200 },
-  { w: 250, h: 38, r: 19, glow: "#ff9f0a", ms: 2600 },
-  { w: 388, h: 188, r: 36, glow: null },
-];
-const spring = (v) => ({ x: v, v: 0, target: v });
-const S = { w: spring(388), h: spring(188), r: spring(36) };
-let idx = 0, timer = null, raf = null, last = 0;
-const stiffness = 210, damping = 17; // «Пружинистая»: заметный, но мягкий отскок
-
-function step(t) {
-  const dt = Math.min(0.032, (t - (last || t)) / 1000); last = t;
-  let moving = false;
-  for (const s of Object.values(S)) {
-    const a = stiffness * (s.target - s.x) - damping * s.v;
-    s.v += a * dt; s.x += s.v * dt;
-    if (Math.abs(s.v) > 0.01 || Math.abs(s.target - s.x) > 0.05) moving = true; else { s.x = s.target; s.v = 0; }
-  }
-  island.style.width = S.w.x + "px";
-  island.style.height = S.h.x + "px";
-  island.style.borderRadius = Math.max(4, Math.min(S.r.x, S.h.x / 2)) + "px";
-  raf = moving ? requestAnimationFrame(step) : null;
-  if (!moving) last = 0;
-}
-function go(i) {
-  idx = (i + STATES.length) % STATES.length;
-  const st = STATES[idx];
-  S.w.target = st.w; S.h.target = st.h; S.r.target = st.r;
-  views.forEach((v, k) => v.classList.toggle("on", k === idx));
-  island.style.transition = "box-shadow .7s ease";
-  island.style.boxShadow = st.glow ? `0 0 34px ${st.glow}88, 0 0 2px ${st.glow}` : "0 10px 30px rgba(0,0,0,.5)";
-  views.forEach((v,k)=>v.inert=k!==idx);
-  document.querySelectorAll("#dots button").forEach(d=>d.setAttribute("aria-pressed",String(+d.dataset.state===idx)));
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) for(const s of Object.values(S)){s.x=s.target;s.v=0}
-  if (idx === 2) startLyrics(); else stopLyrics();
-  if (idx === 4) { const v = document.getElementById("vol"), p = document.getElementById("volp"); v.style.width = "40%"; p.textContent = "40";
-    setTimeout(() => { v.style.width = "62%"; p.textContent = "62"; }, 600); setTimeout(() => { v.style.width = "70%"; p.textContent = "70"; }, 1300); }
-  if (!raf) raf = requestAnimationFrame(step);
-}
-const dots = document.getElementById("dots");
-for(const k of [7,3,4,6,5,2,1,0]){
-  const b=document.createElement("button");
-  b.dataset.state=k;
-  b.onclick=()=>go(k);
-  dots.appendChild(b);
-}
-
-// Текст песни: строки едут вверх
-let lyrIdx = 0, lyrTimer = null;
-function renderLyrics() {
-  const box = document.getElementById("lines");
-  box.innerHTML = T[lang].lyr.map((l, k) => `<div class="${k === lyrIdx ? "cur" : ""}">${l}</div>`).join("");
-  box.style.transform = `translateY(${-lyrIdx * 21}px)`;
-}
-function startLyrics() { lyrIdx = 0; renderLyrics(); clearInterval(lyrTimer); lyrTimer = setInterval(() => { lyrIdx = (lyrIdx + 1) % 4; renderLyrics(); }, 1200); }
-function stopLyrics() { clearInterval(lyrTimer); }
-
-// Часы и таймер — настоящие
-function tick() {
-  const d = new Date(), hm = d.toTimeString().slice(0, 5);
-  document.getElementById("clk").textContent = hm; document.getElementById("clk2").textContent = hm;
-  document.querySelector(".timer > span").textContent = hm;
-  const ds = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long" }).format(d);
-  document.getElementById("date").textContent = ds.charAt(0).toUpperCase() + ds.slice(1) + " \u00b7 " + (lang === "ru" ? "\u2601 \u22123\u00b0 \u043e\u0431\u043b\u0430\u0447\u043d\u043e" : T.en.cloudy);
-  const left = 25 * 60 - 1 - (Math.floor(Date.now() / 1000) % (25 * 60));
-  document.getElementById("tmr").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
-}
-tick(); setInterval(tick, 1000);
-
-// Появление блоков при прокрутке
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-</script>
 <script>const byId = id => document.getElementById(id);
 const apiRoot="https://dinam-stats.dinam-app.workers.dev";
 const sessionKey="dinamSession";
@@ -835,11 +488,6 @@ function updateAccountNav(){
   byId("account").textContent=active?(ru?"Профиль":"Profile"):(ru?"Войти":"Sign in");
   byId("account").classList.toggle("signed",active);
 }
-function refreshStudio(){
-  updateAccountNav();
-  for(const button of dots.children)button.textContent=T[lang].modes[button.dataset.state];
-  requestAnimationFrame(drawWaves);
-}
 if(!byId("profile")&&(location.hash==="#account"||location.hash.startsWith("#discord="))){
   location.replace("profile.html"+(location.hash==="#account"?"":location.hash));
 }
@@ -859,7 +507,7 @@ Object.assign(T.ru,{
   appTitle:"Вход в DINAM для Windows",appAllow:"Войти в приложение",appHint:"Подтверждайте вход, только если открыли эту страницу из DINAM на этом компьютере.",
   appExpired:"Запрос устарел. Начните вход заново из приложения.",managePlan:"Управлять подпиской",resume:"Продолжить покупку",
   purchaseHint:"Покупка Pro будет привязана к этому профилю.",addFirst:"Для покупки Pro добавьте и подтвердите почту.",
-  missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
+  missing:"Не подключено",since:"В DINAM с ",free:"Доки, живые обои и новые питомцы доступны в Pro.",trialPlan:"Пробный Pro",upgrade:"Перейти на Pro",plans:"Сравнить тарифы",confirmCode:"Подтвердить",lifetime:"Навсегда",month:"Месяц",year:"Год",until:"Действует до ",
   mailHint:"Для регистрации подтвердите почту кодом из письма. Discord можно привязать позже в профиле.",
   email_required:"Этот Discord не привязан к DINAM. Войдите по почте или создайте аккаунт, затем выберите «Привязать Discord».",
   continue:"Получить код",code:"Код из письма · действует 10 минут",back:"Изменить почту",logout:"Выйти",
@@ -877,7 +525,7 @@ Object.assign(T.en,{
   appTitle:"Sign in to DINAM for Windows",appAllow:"Sign in to the app",appHint:"Only approve if you opened this page from DINAM on this computer.",
   appExpired:"Request expired. Start sign-in again from the app.",managePlan:"Manage subscription",resume:"Continue to checkout",
   purchaseHint:"Pro will be linked to this profile.",addFirst:"Add and verify an email address to buy Pro.",
-  missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
+  missing:"Not connected",since:"Member since ",free:"Unlock docks, live wallpapers and more pets with Pro.",trialPlan:"Pro trial",upgrade:"Upgrade to Pro",plans:"Compare plans",confirmCode:"Confirm",lifetime:"Lifetime",month:"Monthly",year:"Yearly",until:"Active until ",
   mailHint:"Confirm your email with the code we send to create an account. You can link Discord later in your profile.",
   email_required:"This Discord is not linked to DINAM. Sign in or register by email, then choose “Link Discord” in your profile.",
   continue:"Send code",code:"Email code · valid for 10 minutes",back:"Change email",logout:"Sign out",
@@ -891,6 +539,7 @@ Object.assign(T.en,{
 });
 
 let token=sessionStorage.getItem(sessionKey), profile=null, challenge=null, busy=false;
+let live=null,liveTimer=0,liveFailures=0; // real-time channel, see liveStart()
 const editor=window.createProfileEditor?.({T,api,language:()=>lang,current:()=>profile,
   apply:value=>{profile=value;render()},resetSession});
 const notice=byId("notice");
@@ -966,6 +615,7 @@ async function api(path,body){
   return data;
 }
 function resetSession(){
+  liveStop();
   editor?.clear();
   sessionStorage.removeItem(sessionKey);
   token=profile=challenge=null;
@@ -1010,6 +660,7 @@ async function loadProfile(result){
   profile=await readSession();
   if(!profile)throw Error("auth");
   panel("cabinet");
+  liveStart();
 }
 function render(){
   const text=T[lang];
@@ -1058,9 +709,9 @@ function render(){
   byId("emailFirst").hidden=!!email;
   byId("linkDiscord").hidden=!email;
   byId("linkDiscord").textContent=linked?text.unlink:text.link;
-  byId("planName").textContent=user.pro?"DINAM Pro":"DINAM Free";
-  const plan=user.pro;
-  byId("planInfo").textContent=plan?[text[plan.plan],plan.expires?text.until+date(plan.expires):""].filter(Boolean).join(" · "):text.free;
+  const plan=user.pro,trial=!plan&&user.trial*1000>Date.now(); // the free trial is started in DINAM for Windows
+  byId("planName").textContent=plan?"DINAM Pro":trial?text.trialPlan:"DINAM Free";
+  byId("planInfo").textContent=plan?[text[plan.plan],plan.expires?text.until+date(plan.expires):""].filter(Boolean).join(" · "):trial?text.until+date(user.trial):text.free;
   byId("plansLink").textContent=user.pro?text.plans:text.upgrade;
 }
 function panel(name){
@@ -1145,69 +796,69 @@ window.addEventListener("pageshow",event=>{
     openProfile();
   }
 });
-window.addEventListener("focus",async()=>{
-  if(!profile||busy||editor?.editing||byId("cabinet").hidden)return;
+async function syncFromServer(){
+  if(!profile||busy||byId("cabinet").hidden)return;
   const before=profile;
   try{
     const updated=await readSession();
-    if(profile!==before||busy||editor?.editing)return;
+    if(profile!==before||busy)return;
     if(!updated){resetSession();return}
+    // Never replace the base of an open draft; the editor warns and reloads on Cancel.
+    if(editor?.editing){editor.remoteChanged?.(updated.user.profile?.revision);return}
     profile=updated;
     render();
   }catch{} // A temporary connection failure should not discard the current view.
-});
+}
+window.addEventListener("focus",()=>{if(!editor?.editing)syncFromServer()});
+
+// Real-time sync (Cloudflare Durable Object). The hub only says "changed";
+// this tab re-reads /me with its own session. Falls back to focus refreshes.
+function liveStop(){
+  clearTimeout(liveTimer);
+  const socket=live;live=null;
+  if(socket){clearInterval(socket.ping);socket.onclose=null;socket.close(1000)}
+}
+function liveRetry(delay){
+  liveStop();
+  if(!token||!profile)return;
+  liveFailures++;
+  liveTimer=setTimeout(liveStart,delay??Math.min(300000,1000*2**Math.min(liveFailures,9))*(0.75+Math.random()/2));
+}
+async function liveStart(){
+  if(live||!token||!profile||typeof WebSocket!=="function")return;
+  clearTimeout(liveTimer);
+  const owner=token;
+  let ticket;
+  try{({ticket}=await api("/me/live",{}))}
+  // "unavailable": a server without the live channel; focus refreshes still work.
+  catch(e){if(owner===token&&e.message!=="auth")liveRetry(["unavailable","not found"].includes(e.message)?600000:undefined);return}
+  if(owner!==token||live||!profile)return;
+  const socket=new WebSocket(apiRoot.replace(/^http/,"ws")+"/live?ticket="+ticket);
+  let seen=Date.now();
+  live=socket;
+  socket.onopen=()=>{
+    liveFailures=0;
+    // Background tabs throttle timers, so allow a generous silence before reconnecting.
+    socket.ping=setInterval(()=>{if(Date.now()-seen>150000)socket.close();else socket.send("ping")},30000);
+  };
+  socket.onmessage=event=>{
+    seen=Date.now();
+    if(event.data==="pong")return;
+    let type;try{type=JSON.parse(event.data).type}catch{return}
+    if(type==="signed_out"){liveStop();syncFromServer();return}
+    if(type==="replaced"){liveRetry(600000);return}
+    if(type==="hello"||type==="account")syncFromServer();
+  };
+  socket.onclose=()=>{clearInterval(socket.ping);if(live===socket){live=null;liveRetry()}};
+}
+// Let the page enter the back/forward cache; pageshow reconnects through openProfile.
+window.addEventListener("pagehide",liveStop);
 openProfile();
 }
 
 if(document.querySelector(".proPage")){
   new ResizeObserver(drawWaves).observe(document.querySelector(".stage"));
   if(byId("profile"))document.addEventListener("DOMContentLoaded",initProfile);
-}else{
-Object.assign(T.ru,{
-  lead:"Музыка, уведомления и быстрые действия в одном острове у верхнего края экрана.",
-  modes:["Время","Мини-плеер","Текст песни","Уведомления","Громкость","Часы","Помодоро","Музыка"]
-});
-Object.assign(T.en,{
-  lead:"Music, notifications and quick controls in one interactive island at the top of your screen.",
-  h1b:"for Windows",trial:"Try DINAM Pro free for 7 days",login:"Sign in",
-  modes:["Time","Mini player","Lyrics","Notifications","Volume","Clock","Pomodoro","Music"]
-});
-
-// Silent player preview.
-const tracks=[["Afterglow","Neon Coast"],["Indigo","Luna Vale"],["First Light","North Pier"]];
-let songIndex=0, playing=true;
-const seek=byId("seek");
-function progress(){
-  const t=Number(seek.value);
-  byId("elapsed").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-  seek.style.setProperty("--progress",100*t/seek.max+"%");
-}
-function skip(delta){
-  songIndex=(songIndex+delta+tracks.length)%tracks.length;
-  [byId("song").textContent,byId("artist").textContent]=tracks[songIndex];
-  document.querySelector(".art").style.filter=`hue-rotate(${songIndex*105}deg)`;
-  seek.value=0;
-  progress();
-}
-byId("next").onclick=()=>skip(1);
-byId("prev").onclick=()=>skip(-1);
-byId("play").onclick=()=>{
-  playing=!playing;
-  document.querySelector(".player").classList.toggle("paused",!playing);
-  byId("play").querySelector("path").setAttribute("d",playing?"M5 4h5v16H5zm9 0h5v16h-5z":"M6 3v18l15-9Z");
-};
-seek.oninput=progress;
-setInterval(()=>{
-  if(!playing||idx!==7||document.hidden)return;
-  if(seek.value===seek.max)skip(1);
-  else seek.stepUp();
-  progress();
-},1000);
-
-new ResizeObserver(drawWaves).observe(document.querySelector(".hero"));
-progress();
-applyLang(lang==="en"?"en":"ru");
-go(7);
 }
 
 // Two fans of fine, luminous curves, rasterised only when the layout changes.
@@ -1215,7 +866,6 @@ function drawWaves(){
   const canvas=document.getElementById("waves"), stage=document.querySelector(".stage");
   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
   canvas.style.top=stage.offsetTop+(stage.clientHeight-h)/2+"px";
-  if(!document.querySelector(".proPage"))stage.style.transform=`scale(${Math.min(1,stage.clientWidth/425)})`;
   canvas.width=w*d;canvas.height=h*d;
   const c=canvas.getContext("2d");
   c.scale(d*w/1440,d*h/600);
@@ -1239,6 +889,376 @@ function drawWaves(){
     c.restore();
   }
 }
+</script>
+<script>// Главная страница: сцены настоящего острова, питомцы, обои, доки, тексты RU / EN.
+// Ролики сняты с самой программы (media/): верхняя половина кадра — цвет, нижняя — прозрачность.
+(()=>{
+const T={
+  ru:{
+    pageTitle:"DINAM — живой остров для Windows",sizeMb:"МБ",win:"Windows 10 и 11 · бесплатно",
+    pauseOn:"Остановить показ",pauseOff:"Продолжить показ",tabs:"Что умеет остров",themes:"Тема острова",wallpapers:"Обои",docks:"Вид дока",cover:"Цвет обложки",notch:"Из края экрана",
+    scenes:{
+      music:["Музыка","Музыка из любого плеера","Обложка, перемотка и переключение треков. Остров перекрашивается под обложку."],
+      lyrics:["Текст песни","Слова идут вместе с песней","Строки сменяются в такт музыке, подпевать можно не отрываясь от дел."],
+      messages:["Сообщения","Сразу видно, кто написал","Telegram, Discord, почта. Щелчок по острову откроет приложение."],
+      volume:["Громкость","Громкость и яркость","Вместо системного индикатора. Громкость можно крутить колёсиком прямо над островом."],
+      download:["Загрузки","Загрузки из браузера","Размер и скорость на виду. Щелчок покажет готовый файл в папке."],
+      timer:["Помодоро","Таймер и помодоро","25 минут работы, 5 минут отдыха. Отсчёт всегда перед глазами."],
+      clock:["Часы","Время, погода и дела","Когда ничего не играет, остров показывает часы и погоду за окном."],
+      devices:["Устройства","Наушники, заряд, встречи","Остров подскажет, сколько заряда осталось и когда пора на созвон."],
+      pet:["Питомец","И кто-то живой","Огонёк танцует под музыку и радуется новым сообщениям."]
+    },
+    walls:{aurora:"Аврора",waves:"Волны",stars:"Звёзды",silk:"Шёлк"}
+  },
+  en:{
+    pageTitle:"DINAM — a living island for Windows",sizeMb:"MB",win:"Windows 10 & 11 · free",
+    pauseOn:"Pause the demo",pauseOff:"Resume the demo",tabs:"What the island does",themes:"Island theme",wallpapers:"Wallpaper",docks:"Dock style",cover:"Album colour",notch:"From the screen edge",
+    scenes:{
+      music:["Music","Music from any player","Artwork, seeking and track controls. The island takes on the colour of the album."],
+      lyrics:["Lyrics","Words that follow the song","Lines change in time with the music, so you can sing along while you work."],
+      messages:["Messages","See who's writing","Telegram, Discord, mail. Click the island to open the app."],
+      volume:["Volume","Volume and brightness","Instead of the system indicator. Scroll over the island to change the volume."],
+      download:["Downloads","Browser downloads","Size and speed in plain sight. Click to find the finished file."],
+      timer:["Pomodoro","Timer and Pomodoro","25 minutes of work, 5 minutes of rest. The countdown is always in view."],
+      clock:["Clock","Time, weather and to-dos","When nothing is playing, the island shows the time and the weather outside."],
+      devices:["Devices","Headphones, battery, meetings","The island tells you how much charge is left and when your next call starts."],
+      pet:["Pet","And someone alive","Ember dances to your music and cheers for new messages."]
+    },
+    walls:{aurora:"Aurora",waves:"Waves",stars:"Stars",silk:"Silk"},
+    little:[
+      ["File shelf","Drop a file on the island and pick it up later in any app."],
+      ["Gestures","Scroll for volume, scroll sideways for the next track, middle-click to pause."],
+      ["Quick buttons","Bluetooth, Do not disturb, night light, speakers or headphones."],
+      ["File copying","See how much is left, even with the File Explorer window closed."],
+      ["Cursors","Bring your own set: add an archive or drag it into Settings."],
+      ["Window animations","Windows open and minimise smoothly."],
+      ["Friends","Optional: a profile, badges and what your friends are listening to."],
+      ["Your own wallpaper <em>Pro</em>","Any video on your desktop. Trim it right inside DINAM."]
+    ],
+    navFeatures:"Features",navFaq:"FAQ",trial:"Try DINAM Pro free for 7 days",
+    h1a:"A living island",h1b:"for Windows",
+    lead:"Music, messages, downloads and timers in one island at the top of your screen. It changes shape to match what's happening on your PC.",
+    download:"Download for free",metaDefault:"Windows 10 & 11 · free · no ads",real:"This isn't a mock-up: every frame was captured from the app itself.",
+    fTitle:"More than an island",fSub:"Live wallpapers, a dock, pets, screenshots. Each part switches on separately, so take only what you need.",
+    looksT:"Looks the way you like",looksP:"Colour or gradient, border, glow, corners, font. The island changes while you edit, and you can share a theme as a file.",
+    petsT:"A pet lives in your island",petsP:"It dances to music, cheers for messages and grows up with you.",
+    ember:"Ember",cloud:"Cloudy",sprout:"Sprout",pixel:"Pixel",
+    wallsT:"Wallpapers that move",wallsP:"Right under your desktop icons. They pause in games, on battery and whenever you can't see them.",
+    dockT:"A dock instead of the taskbar",dockP:"Icons grow under the cursor and show unread messages and downloads. It comes with its own Start menu and search.",dockFloat:"Floating",dockToon:"Cartoon",
+    phoneT:"A remote on your phone",phoneP:"Point your camera at the QR code and run your PC from the sofa: music, volume, files, screenshots.",
+    pocketT:"Pockets on your desktop",pocketP:"A folder that opens when you hover over it. Make it invisible: the desktop stays clean and your files stay close.",
+    photoT:"Screenshots, recording and a photo editor",photoP:"PrtScn screenshots, screen recording to MP4 and GIF. Then light, filters, cropping, arrows and blur in the same place.",
+    setT:"Make it yours",setP:"Right-click to hide any part of the island, and tune the rest: shape, size, animations, buttons, activities. All your settings fit in one file.",
+    mTitle:"And plenty of useful extras",
+    cTitle:"There when you need it.<br>Gone when you don't.",
+    c1t:"Hides in games",c1p:"And in full-screen films. You choose where it hides and where it stays.",
+    c2t:"Never steals your typing",c2p:"What you type goes where you were typing. It isn't in Alt+Tab either.",
+    c3t:"No ads",c3p:"You only need an account for friends and for buying Pro.",
+    c4t:"Updates when you say so",c4p:"DINAM tells you about a new version. Installing it is up to you.",
+    dlTitle:"Try it, it's free",dlP:"The island, Ember, pockets, the photo editor and two live wallpapers are free forever. Docks and the other wallpapers and pets come with Pro, which you can try for 7 days without a card.",
+    downloadExe:"Download installer",req:"Windows 10 (version 2004 or newer) or Windows 11, 64-bit. Installs without admin rights.",
+    qTitle:"Questions",
+    q1:"Windows says “Unknown publisher”. Is that OK?",
+    a1:"Yes. The installer doesn't have a paid code-signing certificate yet, so SmartScreen shows a warning. Click “More info” → “Run anyway”. Or install DINAM from Microsoft Store: that version is signed and shows no warning.",
+    q2:"Is it free?",a2:"Yes. The core features are free and registration is optional.",
+    q3:"What data does DINAM collect?",
+    a3:"Most features run on your PC. You can turn off anonymous statistics, and error reports are opt-in. A verified email is required to create an account or buy Pro. Linking Discord is optional. See the privacy policy for details.",
+    q4:"Will it get in the way of games?",a4:"No. When a game or video is full screen, the island hides itself and uses no resources, then comes back.",
+    q5:"How do I uninstall it?",a5:"Like any app: Settings → Apps → Installed apps → DINAM → Uninstall. The uninstaller asks whether to delete your settings.",
+    pricing:"Pricing & Pro",terms:"Terms",refund:"Refunds",privacy:"Privacy policy",support:"Support",releases:"All versions"
+  }
+};
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+$$("[data-i18n]").forEach(el=>T.ru[el.dataset.i18n]??=el.innerHTML);
+T.ru.little=$$("#little li").map(li=>[...li.children].map(x=>x.innerHTML));
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let lang=store.get("lang");
+if(lang!=="ru"&&lang!=="en")lang=(navigator.language||"ru").toLowerCase().startsWith("ru")?"ru":"en";
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+
+// ===================== Прозрачное видео =====================
+// Один WebGL на всю страницу: собирает цвет и прозрачность, готовый кадр копируется на обычный холст.
+const mixer=(()=>{
+  const W=1806,H=640,canvas=document.createElement("canvas");
+  canvas.width=W;canvas.height=H;
+  const gl=canvas.getContext("webgl",{alpha:true,antialias:false,depth:false,preserveDrawingBuffer:true});
+  if(!gl)return null;
+  const make=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const program=gl.createProgram();
+  gl.attachShader(program,make(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(program,make(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t;uniform float h;varying vec2 v;
+void main(){float y=(v.y*(h-1.)+.5)/(2.*h);vec3 c=texture2D(t,vec2(v.x,.5+y)).rgb;float a=texture2D(t,vec2(v.x,y)).g;
+a=a<.012?0.:a>.988?1.:a;gl_FragColor=vec4(min(c,vec3(a)),a);}`));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const at=gl.getAttribLocation(program,"p");gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.disable(gl.BLEND);
+  const height=gl.getUniformLocation(program,"h");
+  return (video,target)=>{
+    const w=video.videoWidth,h=video.videoHeight/2;
+    if(!w||video.readyState<2||gl.isContextLost())return false;
+    gl.viewport(0,H-h,w,h);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,video);
+    gl.uniform1f(height,h);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    const c=target.getContext("2d");
+    c.clearRect(0,0,target.width,target.height);
+    c.drawImage(canvas,0,0,w,h,0,0,target.width,target.height);
+    return true;
+  };
+})();
+function clip(src,loop=false){
+  const v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.loop=loop;v.preload="auto";v.src=src;
+  return v;
+}
+const play=v=>v.play()?.catch(()=>{});
+// Рисует кадр, только когда он сменился
+function follow(video,draw){
+  if(video.requestVideoFrameCallback){
+    const next=()=>{draw();video.requestVideoFrameCallback(next)};
+    video.requestVideoFrameCallback(next);
+  }else{
+    let last=-1;
+    const next=()=>{if(video.currentTime!==last){last=video.currentTime;draw()}requestAnimationFrame(next)};
+    requestAnimationFrame(next);
+  }
+}
+// Курсор по точкам [секунда, x, y, видимость]; между точками — мягкий ход
+function place(cursor,path,t,w,h,box){
+  let i=path.findIndex(p=>p[0]>t);if(i<0)i=path.length;
+  const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i)];
+  let k=b[0]>a[0]?(t-a[0])/(b[0]-a[0]):0;k=Math.min(1,Math.max(0,k));k=k*k*(3-2*k);
+  const at=n=>a[n]+(b[n]-a[n])*k,press=path.clicks?.some(c=>Math.abs(t-c)<.09)?.82:1;
+  cursor.style.opacity=at(3);
+  cursor.style.transform=`translate(${at(1)/w*box.clientWidth}px,${at(2)/h*box.clientHeight}px) scale(${press})`;
+}
+
+// ===================== Остров =====================
+const SCENES=["music","lyrics","messages","volume","download","timer","clock","devices","pet"];
+// Сцены, где остров раскрывают мышью: время совпадает со съёмкой (artifacts/site-film/rec/Rec/Site.cs)
+const PATHS={
+  music:[[.15,330,215,0],[.45,290,120,1],[.72,238,34,1],[1.5,240,62,1],[2.35,240,82,1],[3.4,240,82,1],[4.4,168,82,1],[5.7,168,82,1],[6.35,300,215,1],[6.7,330,260,0]],
+  lyrics:[[.15,330,215,0],[.45,290,120,1],[.72,238,34,1],[1.7,322,150,1],[6.3,322,150,1],[7.05,330,285,1],[7.4,340,310,0]],
+  clock:[[1.1,330,215,0],[1.4,290,120,1],[1.72,238,30,1],[2.6,318,96,1],[4.8,318,96,1],[5.35,320,235,1],[5.7,330,270,0]]
+};
+PATHS.music.clicks=[2.55,4.65];
+const isle=byId("isle"),screenBox=byId("screen"),caption=byId("caption"),tabs=byId("tabs");
+const isleCanvas=isle.querySelector("canvas"),isleCursor=isle.querySelector(".cursor");
+const clips={};
+let scene="music",current=null,paused=calm,heroSeen=true;
+const sceneClip=name=>clips[lang+name]??=(()=>{
+  const v=clip(`media/${lang}/${name}.mp4`);
+  v.scene=name;v.lang=lang;
+  v.addEventListener("ended",()=>{if(v===current)show(SCENES[(SCENES.indexOf(name)+1)%SCENES.length])});
+  follow(v,()=>{if(v===current)paint()});
+  return v;
+})();
+function paint(){
+  if(!mixer?.(current,isleCanvas))return;
+  isle.classList.add("live");
+  const t=current.currentTime,path=PATHS[current.scene];
+  if(path&&!calm)place(isleCursor,path,t,460,320,isle);else isleCursor.style.opacity=0;
+  tabs.children[SCENES.indexOf(scene)]?.style.setProperty("--p",current.duration?t/current.duration:0);
+}
+function show(name,byHand=false){
+  const before=current;
+  scene=name;current=sceneClip(name);
+  if(before&&before!==current)before.pause();
+  for(const b of tabs.children){
+    const on=b.dataset.scene===name;
+    b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;
+    if(!on)b.style.removeProperty("--p");
+    // Лента вкладок на телефоне едет за сценой, сама страница — нет
+    if(on&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"});
+  }
+  words(byHand||!before);
+  // Без движения показываем середину сцены: там остров уже раскрыт
+  const from=paused?3:0,start=()=>{if(current?.scene===name&&current.lang===lang){current.currentTime=from;run()}};
+  current.readyState?start():current.addEventListener("loadedmetadata",start,{once:true});
+  if(!paused)sceneClip(SCENES[(SCENES.indexOf(name)+1)%SCENES.length]);
+}
+let wordTimer;
+function words(now){
+  const [,title,text]=T[lang].scenes[scene],set=()=>{caption.children[0].textContent=title;caption.children[1].textContent=text;caption.classList.remove("swap")};
+  clearTimeout(wordTimer);
+  if(now)return set();
+  caption.classList.add("swap");wordTimer=setTimeout(set,280);
+}
+function run(){
+  if(!current)return;
+  if(paused||!heroSeen||document.hidden)current.pause();else play(current);
+}
+for(const name of SCENES){
+  const b=document.createElement("button");
+  b.dataset.scene=name;b.setAttribute("role","tab");b.setAttribute("aria-controls","screen");
+  b.onclick=()=>show(name,true);
+  tabs.append(b);
+}
+tabs.onkeydown=e=>{
+  const step={ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  show(SCENES[(SCENES.indexOf(scene)+step+SCENES.length)%SCENES.length],true);
+  tabs.children[SCENES.indexOf(scene)].focus();
+};
+const wall=screenBox.querySelector(".wall");
+const pause=document.createElement("button");
+pause.className="pause";pause.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>';
+screenBox.append(pause);
+function pauseLook(){
+  pause.setAttribute("aria-label",T[lang][paused?"pauseOff":"pauseOn"]);
+  pause.querySelector("path").setAttribute("d",paused?"M7 4v16l13-8z":"M6 4h4v16H6zm8 0h4v16h-4z");
+}
+pause.onclick=()=>{paused=!paused;pauseLook();run();backdrop()};
+const backdrop=()=>paused||!heroSeen||document.hidden?wall.pause():play(wall);
+
+// ===================== Что видно, то и движется =====================
+const seen=(el,on,margin="0px")=>new IntersectionObserver(es=>on(es.at(-1).isIntersecting),{rootMargin:margin}).observe(el);
+const wakers=[];
+function whileSeen(el,start,stop){
+  let near=false;
+  const sync=()=>near&&!document.hidden?start():stop();
+  seen(el,v=>{near=v;sync()},"120px");
+  wakers.push(sync);
+}
+seen(screenBox,v=>{heroSeen=v;run();backdrop()});
+document.addEventListener("visibilitychange",()=>{run();backdrop();wakers.forEach(f=>f())});
+
+// Питомцы
+for(const canvas of $$("[data-pet]")){
+  const name=canvas.dataset.pet;let v;
+  if(!mixer||calm)continue;
+  whileSeen(canvas,()=>{
+    if(!v){v=clip(`media/pet/${name}.mp4`,true);follow(v,()=>{if(mixer(v,canvas))canvas.style.backgroundImage="none"})}
+    play(v);
+  },()=>v?.pause());
+}
+
+// Док: курсор идёт там же, где шёл при съёмке, значки растут ровно под ним
+{
+  const desk=document.querySelector(".desk"),canvas=desk.querySelector("canvas"),cursor=desk.querySelector(".cursor");
+  const X=t=>242+721*(.12+.74*(1-Math.cos(Math.PI*Math.min(1,Math.max(0,(t-.5)/4.1))))/2);
+  let v;
+  if(mixer&&!calm)whileSeen(desk,()=>{
+    if(!v){
+      v=clip("media/dock.mp4",true);
+      follow(v,()=>{
+        if(!mixer(v,canvas))return;
+        canvas.classList.add("live");
+        const t=v.currentTime,shown=Math.min(1,Math.max(0,(t-.3)/.25))*Math.min(1,Math.max(0,(5.35-t)/.25)),k=canvas.clientWidth/1204;
+        cursor.style.opacity=shown;
+        cursor.style.transform=`translate(${canvas.offsetLeft-canvas.clientWidth/2+X(t)*k}px,${canvas.offsetTop+(118+(1-shown)*22)*k}px)`;
+      });
+    }
+    play(v);
+  },()=>v?.pause());
+  choose(document.querySelector(".seg"),b=>desk.classList.toggle("isToon",b.dataset.dock==="toon"));
+}
+
+// Группа переключателей: щелчок и стрелки
+function choose(group,pick){
+  const items=$$("button",group);
+  const set=(b,focus)=>{
+    for(const x of items){x.setAttribute("aria-checked",x===b);x.tabIndex=x===b?0:-1}
+    if(focus)b.focus();
+    pick(b);
+  };
+  items.forEach((b,i)=>{
+    b.setAttribute("role","radio");
+    b.tabIndex=b.getAttribute("aria-checked")==="true"?0:-1;
+    b.onclick=()=>set(b);
+    b.onkeydown=e=>{
+      const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+      if(step){e.preventDefault();set(items[(i+step+items.length)%items.length],true)}
+    };
+  });
+  return set;
+}
+
+// Темы острова
+const LOOKS=[["black","linear-gradient(135deg,#ff4f9a,#5b2ed6)"],["midnight","linear-gradient(#16234a,#060a18)"],["sunset","linear-gradient(135deg,#4a1838,#ff8a5b)"],["neon","radial-gradient(#0a0618 45%,#7f6bff)"],["forest","linear-gradient(#17402f,#07170f)"],["mocha","linear-gradient(#5a4438,#1a1310)"],["ice","linear-gradient(135deg,#6d7f92,#4e7391)"],["notch",""]];
+const lookName=id=>id==="black"?T[lang].cover:id==="notch"?T[lang].notch:id[0].toUpperCase()+id.slice(1);
+const swatches=document.querySelector(".swatches"),lookPics=$$(".looks .pic img");
+let look="black",front=0;
+for(const [id,colour] of LOOKS){
+  const b=document.createElement("button");
+  b.dataset.look=id;b.setAttribute("aria-checked",id===look);
+  if(id==="notch")b.className="notch";else b.style.setProperty("--c",colour);
+  swatches.append(b);
+}
+function wear(id){
+  look=id;
+  const next=lookPics[1-front],old=lookPics[front],src=`media/${lang}/look-${id}.webp`;
+  const swap=()=>{if(look!==id||next.getAttribute("src")!==src)return;next.classList.add("on");old.classList.remove("on");front=lookPics.indexOf(next)};
+  next.alt="";next.onload=swap;
+  if(next.getAttribute("src")===src&&next.complete)swap();else next.src=src;
+}
+choose(swatches,b=>wear(b.dataset.look));
+
+// Обои
+const view=document.querySelector(".walls .view"),thumbs=document.querySelector(".thumbs"),walls={};
+let wallpaper="waves",wallsSeen=false;
+for(const id of ["waves","aurora","stars","silk"]){
+  const b=document.createElement("button"),img=new Image(58,34),name=document.createElement("span");
+  img.src=`media/wall/${id}.webp`;img.alt="";img.loading="lazy";
+  b.dataset.wall=id;b.setAttribute("aria-checked",id===wallpaper);b.append(img,name);
+  if(id==="stars"||id==="silk")b.insertAdjacentHTML("beforeend","<em>Pro</em>");
+  thumbs.append(b);
+}
+function hang(id){
+  wallpaper=id;
+  const v=walls[id]??=(()=>{const v=clip(`media/wall/${id}.mp4`,true);v.poster=`media/wall/${id}.webp`;v.preload="none";view.append(v);v.offsetWidth;return v})();
+  for(const [key,x] of Object.entries(walls)){x.classList.toggle("on",x===v);if(x!==v)setTimeout(()=>{if(wallpaper!==key)x.pause()},700)}
+  if(wallsSeen&&!calm)play(v);
+}
+whileSeen(view.parentElement,()=>{wallsSeen=true;hang(wallpaper)},()=>{wallsSeen=false;walls[wallpaper]?.pause()});
+choose(thumbs,b=>hang(b.dataset.wall));
+
+// ===================== Последняя версия с GitHub =====================
+let release=null;
+function showRelease(){
+  if(!release)return;
+  const text=`${release.version} · ${Math.round(release.size/1048576)} ${T[lang].sizeMb} · ${T[lang].win}`;
+  for(const id of ["meta1","meta2"])byId(id).textContent=text;
+}
+fetch("https://api.github.com/repos/Aqiro/DINAM/releases/latest").then(r=>r.ok?r.json():null).then(j=>{
+  const a=j?.assets.find(x=>/^DINAM-Setup-.*\.exe$/.test(x.name));
+  if(!a)return;
+  release={url:a.browser_download_url,size:a.size,version:j.tag_name};
+  for(const id of ["dl1","dl2"])byId(id).href=release.url;
+  showRelease();
+}).catch(()=>{});
+
+// ===================== Язык =====================
+function applyLang(l){
+  lang=l;store.set("lang",l);
+  const t=T[l];
+  document.documentElement.lang=l;document.title=t.pageTitle;
+  $$("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(v!=null)el.innerHTML=v});
+  $$(".lang button").forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  $$("img[data-src]").forEach(img=>img.src=`media/${l}/${img.dataset.src}`);
+  $$("button",tabs).forEach(b=>b.textContent=t.scenes[b.dataset.scene][0]);
+  $$("button",thumbs).forEach(b=>b.children[1].textContent=t.walls[b.dataset.wall]);
+  $$("button",swatches).forEach(b=>{b.title=lookName(b.dataset.look);b.setAttribute("aria-label",b.title)});
+  tabs.setAttribute("aria-label",t.tabs);swatches.setAttribute("aria-label",t.themes);
+  thumbs.setAttribute("aria-label",t.wallpapers);document.querySelector(".seg").setAttribute("aria-label",t.docks);
+  byId("little").innerHTML=t.little.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join("");
+  wear(look);showRelease();pauseLook();show(scene,true);
+}
+$$(".lang button").forEach(b=>b.onclick=()=>{if(b.dataset.lang!==lang)applyLang(b.dataset.lang)});
+applyLang(lang);backdrop();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+$$(".reveal").forEach(el=>io.observe(el));
+})();
 </script>
 </body>
 </html>
