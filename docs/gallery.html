@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DINAM — Gallery of themes and setups</title>
+<meta name="title-en" content="DINAM — Gallery of themes and setups">
+<meta name="title-ru" content="DINAM — Галерея тем и сетапов">
+<meta name="description" content="Island themes and desktop setups made by DINAM users. Pick one and put it on your Windows with one button.">
+<meta property="og:title" content="DINAM — Gallery of themes and setups">
+<meta property="og:description" content="Themes and desktop setups made by DINAM users. Put one on your Windows with one button.">
+<meta property="og:image" content="https://dinamapp.com/logo128.png">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="logo128.png">
+<link rel="stylesheet" href="legal.css">
+<link rel="stylesheet" href="studio.css?v=desktop3">
+<link rel="stylesheet" href="gallery.css">
+<script src="legal.js"></script>
+<script defer src="studio.js?v=152b"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body class="proPage galleryPage">
+<header>
+  <div class="nav">
+    <a class="brand" href="./"><img src="logo128.png" alt="">DINAM</a>
+    <nav class="links">
+      <a href="./#features"><span data-l="ru">Возможности</span><span data-l="en">Features</span></a>
+      <a href="gallery.html" aria-current="page"><span data-l="ru">Галерея</span><span data-l="en">Gallery</span></a>
+      <a href="pricing.html">DINAM Pro</a>
+      <a href="https://discord.gg/GudnhNutw2">Discord ↗</a>
+    </nav>
+    <div class="lang"><button data-set="ru">RU</button><button data-set="en">EN</button></div>
+    <a class="login" id="account" href="profile.html">Войти</a>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <div class="proIntro">
+      <canvas id="waves" aria-hidden="true"></canvas>
+      <h1 class="stage"><span data-l="ru">Галерея</span><span data-l="en">Gallery</span></h1>
+      <p><span data-l="ru">Темы острова и сетапы, которые сделали люди. Выберите свой и поставьте одной кнопкой.</span><span data-l="en">Island themes and setups made by people. Pick yours and put it on with one button.</span></p>
+    </div>
+    <div class="bar">
+      <div class="tabs" id="feeds">
+        <button data-feed="top" class="on"><span data-l="ru">Популярное</span><span data-l="en">Popular</span></button>
+        <button data-feed="new"><span data-l="ru">Новое</span><span data-l="en">New</span></button>
+      </div>
+      <div class="tabs" id="kinds">
+        <button data-kind="" class="on"><span data-l="ru">Всё</span><span data-l="en">All</span></button>
+        <button data-kind="theme"><span data-l="ru">Темы</span><span data-l="en">Themes</span></button>
+        <button data-kind="look"><span data-l="ru">Сетапы</span><span data-l="en">Setups</span></button>
+      </div>
+    </div>
+    <div class="works" id="works"></div>
+    <p class="note" id="note" role="status"></p>
+    <button class="btn ghost" id="more" hidden><span data-l="ru">Показать ещё</span><span data-l="en">Show more</span></button>
+  </section>
+
+  <section id="work" hidden>
+    <a class="back" href="#">← <span data-l="ru">Вся галерея</span><span data-l="en">Whole gallery</span></a>
+    <div id="big"></div>
+    <h1 id="title"></h1>
+    <p class="muted" id="facts"></p>
+    <p class="muted" id="author"></p>
+    <div class="actions">
+      <a class="btn primary" id="open"><span data-l="ru">Открыть в DINAM</span><span data-l="en">Open in DINAM</span></a>
+      <a class="btn ghost" href="./"><span data-l="ru">Скачать DINAM</span><span data-l="en">Get DINAM</span></a>
+    </div>
+    <p class="muted"><span data-l="ru">Кнопка работает, если на компьютере стоит DINAM 1.5.4 или новее. Поставить, поставить лайк и подписаться на автора можно в программе.</span><span data-l="en">The button works on a PC with DINAM 1.5.4 or newer. Install it, like it and follow the author in the app.</span></p>
+    <div class="chips" id="chips"></div>
+  </section>
+</main>
+<footer>
+  <span>© 2026 DINAM</span>
+  <a href="pricing.html"><span data-l="ru">Цены и Pro</span><span data-l="en">Pricing</span></a>
+  <a href="terms.html"><span data-l="ru">Условия</span><span data-l="en">Terms</span></a>
+  <a href="privacy.html"><span data-l="ru">Политика конфиденциальности</span><span data-l="en">Privacy</span></a>
+  <a href="mailto:sulmaks123@gmail.com">sulmaks123@gmail.com</a>
+</footer>
+</body>
+</html>
