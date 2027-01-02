@@ -1,6 +1,6 @@
 # DINAM — Privacy Policy / Политика конфиденциальности
 
-*Last updated / Обновлено: December 29, 2026*
+*Last updated / Обновлено: January 2, 2027*
 
 [English](#english) · [Русский](#русский)
 
@@ -41,6 +41,7 @@ To show live activities, the app reads information from Windows. It is processed
 | Screenshots and screen recordings you take | Save them where you expect | Locally (`Pictures\Screenshots`, `Videos\Screen Recordings`) |
 | Photos you open in the photo editor | Edit them; background removal also runs on your computer | Only the copies you save |
 | Steam game sessions (which Steam game is running, from the Steam registry keys) | Show your play time | Totals per day, locally (`%APPDATA%\DINAM\playtime.json`) |
+| For "Week in review" (can be turned off in Settings → Activities): which music played and for how many minutes, minutes at the computer after midnight, how many times you copied something, petted the pet and got a notification — numbers only, no texts | Show you a picture of your week. It leaves your computer only if you share it yourself | Totals per day, locally (`%APPDATA%\DINAM\week.json`), up to 60 days; turning it off deletes the file |
 | To-dos and note you type | Show them under the clock | Locally (`settings.json`) |
 | Files you drop on the shelf | Remember the shelf between launches | Paths only, locally (`%APPDATA%\DINAM\shelf.json`) |
 | Settings (city, calendar link, preferences) | Remember your choices | Locally (`%APPDATA%\DINAM\settings.json`) |
@@ -109,6 +110,7 @@ DINAM («приложение») — утилита для Windows, котора
 | Снимки и записи экрана, которые вы делаете | Сохранить их туда, где вы ждёте | На компьютере (`Изображения\Screenshots`, `Видео\Screen Recordings`) |
 | Фото, открытые в фоторедакторе | Редактирование; удаление фона тоже идёт на вашем компьютере | Только копии, которые вы сохранили |
 | Игровые сессии Steam (какая игра Steam запущена — из ключей реестра Steam) | Показать время в играх | Итоги по дням, на компьютере (`%APPDATA%\DINAM\playtime.json`) |
+| Для «Итогов недели» (можно выключить в «Настройки → Активности»): какая музыка и сколько минут играла, минуты за компьютером после полуночи, сколько раз вы копировали, гладили питомца и сколько пришло уведомлений — только числа, без текстов | Показать картинку о вашей неделе. Она уходит с компьютера, только если вы сами ею поделитесь | Итоги по дням, на компьютере (`%APPDATA%\DINAM\week.json`), до 60 дней; выключили — файл удаляется |
 | Дела и заметка, которые вы пишете | Показать их под часами | На компьютере (`settings.json`) |
 | Файлы, положенные на полку | Помнить полку между запусками | Только пути, на компьютере (`%APPDATA%\DINAM\shelf.json`) |
 | Настройки (город, ссылка календаря и т. п.) | Помнить ваш выбор | На компьютере (`%APPDATA%\DINAM\settings.json`) |
